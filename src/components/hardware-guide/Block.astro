@@ -1,0 +1,151 @@
+---
+import Cell from './Cell.astro';
+import SourceRefs from './SourceRefs.astro';
+import type { Block, NumberedSource } from './types';
+
+interface Props {
+  block: Block;
+  sourceById: Record<string, NumberedSource>;
+}
+const { block, sourceById } = Astro.props;
+const lines = (text: string) => text.split('\n');
+---
+
+{block.type === 'pair' && (
+  <div class="lh-pair">{block.blocks.map((child) => <Astro.self block={child} sourceById={sourceById} />)}</div>
+)}
+
+{block.type === 'options' && (
+  <div class="lh-options">
+    {block.items.map((option) => (
+      <article class:list={['lh-option', `lh-group-${option.group}`, { 'lh-option-pick': option.pick }]}>
+        <div class="lh-option-photo"><img src={option.image} alt={option.imageAlt} width="640" height="406" loading="lazy" /></div>
+        <div class="lh-option-body">
+          <p class="lh-option-rank">{option.rank}</p>
+          <h3>{option.title}</h3>
+          <p class="lh-option-price"><strong>{option.price}</strong><span>{option.priceNote}</span></p>
+          <div class="lh-buy">{option.buy.map((item) => <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a>)}</div>
+          <dl class="lh-facts">{option.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <ul class="lh-proscons">
+            {option.pros.map((item) => <li class="lh-pro"><span aria-hidden="true">+</span><span><span class="lh-sr">장점: </span>{item}</span></li>)}
+            {option.cons.map((item) => <li class="lh-con"><span aria-hidden="true">−</span><span><span class="lh-sr">단점: </span>{item}</span></li>)}
+            {option.notes?.map((item) => <li class="lh-neutral"><span aria-hidden="true">·</span><span>{item}</span></li>)}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+)}
+
+{block.type === 'table' && (
+  <section class="lh-block">
+    {block.title && <h3 class="lh-block-title">{block.title}</h3>}
+    {block.lead && <p class="lh-block-lead">{block.lead}</p>}
+    <div class="lh-table-wrap" tabindex="0" role="region" aria-label={block.title ?? '비교 표'}>
+      <table class:list={['lh-table', { 'lh-table-compact': block.compact }]}>
+        <thead><tr>{block.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+        <tbody>
+          {block.rows.map((row) => (
+            <tr class:list={[row.tone && `lh-row-${row.tone}`]}>
+              {row.cells.map((cell, index) => index === 0 ? <th scope="row"><Cell cell={cell} /></th> : <td><Cell cell={cell} /></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {block.notes && <ul class="lh-notes">{block.notes.map((note) => <li>{note}</li>)}</ul>}
+    <SourceRefs ids={block.sourceIds} sourceById={sourceById} />
+  </section>
+)}
+
+{block.type === 'bars' && (
+  <figure class="lh-chart">
+    <div class="lh-chart-heading"><h3>{block.title}</h3><span>{block.unit}</span></div>
+    {block.legend.length > 1 && <ul class="lh-legend">{block.legend.map((entry) => <li class={`lh-group-${entry.group}`}><i aria-hidden="true"></i>{entry.label}</li>)}</ul>}
+    <div class="lh-bars">
+      {block.items.map((item) => (
+        <div class:list={['lh-bar', `lh-group-${item.group}`]}>
+          <div class="lh-bar-name"><strong>{item.name}</strong>{item.small && <span>{item.small}</span>}</div>
+          <div class="lh-bar-track" aria-hidden="true">{item.value !== undefined && <div class:list={['lh-bar-fill', { 'lh-bar-estimated': item.estimated }]} style={`width:${Math.min(100, item.value / block.max * 100)}%`}></div>}</div>
+          <div class="lh-bar-value">{item.display}</div>
+        </div>
+      ))}
+    </div>
+    <figcaption>
+      {block.note && <p>{block.note}</p>}
+      {block.items.some((item) => item.note) && (
+        <details class="lh-detail"><summary>측정 조건 <span aria-hidden="true">+</span></summary><dl>{block.items.filter((item) => item.note).map((item) => <div><dt>{item.name}{item.small && ` · ${item.small}`}</dt><dd>{item.note}</dd></div>)}</dl></details>
+      )}
+      <SourceRefs ids={block.sourceIds} sourceById={sourceById} />
+    </figcaption>
+  </figure>
+)}
+
+{block.type === 'list' && (
+  <section class="lh-note-card">
+    <h3>{block.title}</h3>
+    <ul class="lh-bullets">{block.items.map((item) => <li>{item}</li>)}</ul>
+    {block.jump && <a class="lh-jump" href={`#${block.jump.tab}`} data-tab-jump={block.jump.tab}>{block.jump.label} →</a>}
+    <SourceRefs ids={block.sourceIds} sourceById={sourceById} />
+  </section>
+)}
+
+{block.type === 'cards' && (
+  <section class="lh-block">
+    {block.title && <h3 class="lh-block-title">{block.title}</h3>}
+    <div class:list={['lh-cards', `lh-cards-${block.columns}`]}>
+      {block.items.map((item) => (
+        <article class="lh-card">
+          {item.kicker && <p class="lh-card-kicker">{item.kicker}</p>}
+          <h4>{item.title}</h4>
+          <p>{item.body}</p>
+          {item.versus && (
+            <div class="lh-versus">
+              {[item.versus.a, item.versus.b].map((side) => <div class={`lh-group-${side.group}`}><strong>{side.label}</strong><span>{side.text}</span></div>)}
+            </div>
+          )}
+          {item.effects && <dl class="lh-effects">{item.effects.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+          <SourceRefs ids={item.sourceIds} sourceById={sourceById} />
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+{block.type === 'flow' && (
+  <section class="lh-block">
+    <h3 class="lh-block-title">{block.title}</h3>
+    <ol class="lh-flow">{block.items.map((item) => <li><strong>{item.title}</strong><span>{item.body}</span><small>{item.small}</small><em>줄이는 법: {item.reduce}</em></li>)}</ol>
+  </section>
+)}
+
+{block.type === 'media' && (
+  <section class="lh-block">
+    <h3 class="lh-block-title">{block.title}</h3>
+    <p class="lh-block-lead">{block.lead}</p>
+    <div class="lh-media-list">
+      {block.items.map((item) => (
+        <figure class="lh-media">
+          <a class="lh-media-screen" href={item.url} target="_blank" rel="noopener noreferrer"><img src={item.poster} alt={item.posterAlt} loading="lazy" /><span aria-hidden="true">원문에서 영상 보기 ↗</span></a>
+          <figcaption>
+            <p class="lh-card-kicker">{item.creator}</p>
+            <h4>{item.title}</h4>
+            <p class="lh-media-caption">{item.caption}</p>
+            <p><strong>비교 조건</strong> {item.conditions}</p>
+            <div class="lh-watch"><strong>여기서 볼 것</strong><ul class="lh-bullets">{item.watch.map((point) => <li>{point}</li>)}</ul></div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <SourceRefs ids={block.sourceIds} sourceById={sourceById} />
+  </section>
+)}
+
+{block.type === 'steps' && (
+  <section class="lh-note-card">
+    <h3>{block.title}</h3>
+    <ol class="lh-steps">{block.items.map((item) => <li><strong>{item.title}.</strong> {item.body}</li>)}</ol>
+    {block.note && <p class="lh-steps-note">{lines(block.note).map((line) => <span>{line}</span>)}</p>}
+    <SourceRefs ids={block.sourceIds} sourceById={sourceById} />
+  </section>
+)}

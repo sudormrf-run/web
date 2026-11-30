@@ -6,6 +6,23 @@
 
 ## Content Structure
 
+### 로컬 AI 하드웨어 구매 방송 노트
+
+`/knowledge/articles/local-ai-hardware/`는 한국어 전용 article입니다. RTX 5090 32GB 다음 장비로
+Mac Studio 256GB·DGX Spark 두 대·RTX PRO 6000 워크스테이션을 비교하는 내용을 10개 탭으로 제공합니다.
+
+- 단일 데이터 원본: `src/data/local-ai-hardware.json` (`meta`·`hook`·`opening`·`tabs[].blocks[]`·`sources`)
+- 렌더링: `src/components/hardware-guide/` — `Block.astro`가 블록 종류(`options`·`table`·`bars`·`cards`·`list`·`flow`·`media`·`steps`·`pair`)를 그립니다. 타입은 `types.ts`.
+- 제품 사진·미리보기·출처 기록: `public/assets/articles/local-ai-hardware/` (`assets-provenance.json`)
+- 최종 확인: `npm run build`, 데스크톱·모바일 탭 이동과 딥링크(`#llm` 등), 전체 인쇄
+
+본문의 `sourceIds`가 `sources`에 없으면 빌드가 실패합니다. 숫자를 고치면 같은 블록의 `sourceIds`도 함께 확인합니다.
+속도는 측정자·엔진·양자화가 서로 다른 공개 실측이므로 막대의 `note`(측정 조건)를 지우지 않습니다.
+가격·재고는 `meta.date` 시점의 판매 페이지 표시가이며, 갱신할 때 `meta.date`와 구매 탭의 문구를 함께 바꿉니다.
+외부 제작자의 비교 영상은 미리보기 한 장만 로컬에 두고 원문 URL로 연결합니다.
+MiniMax H3 공개 가중치 라이선스가 대한민국을 제외한다는 점은 영상 관련 표에서 지우지 않습니다.
+차트 색은 장비에 고정합니다(Mac `#008bf3`, Spark `#da5f00`, RTX PRO 6000 `#199e70`, 보유 RTX 5090 `#9085e9`). 사이트 표면 `#1e1219` 기준 dataviz 검증기를 통과한 조합입니다.
+
 ### 영상 생성 실험 방송 노트
 
 `/knowledge/articles/video-generation-lab/`은 한국어 전용 article입니다. 공개 Instagram 성과,
