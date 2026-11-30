@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">32GB 다음 장비 — 로컬 AI 하드웨어 구매 비교</title>
+  <desc id="description">RTX 5090 32GB 다음에 살 장비를 Mac Studio 256GB, DGX Spark 두 대, RTX PRO 6000 96GB 워크스테이션으로 비교한다.</desc>
+  <defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#fd7318" stroke-opacity=".07"/></pattern></defs>
+  <rect width="1200" height="675" fill="#0d030f"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <path d="M60 72H1140M60 599H1140" stroke="#4a2a33"/>
+  <text x="64" y="52" fill="#c9b8bf" font-family="monospace" font-size="16" letter-spacing="4">SUDO REMOVE / EPISODE NOTES</text>
+  <text x="1138" y="52" text-anchor="end" fill="#fd7318" font-family="monospace" font-size="16">2026.11</text>
+  <text x="62" y="236" fill="#fafafa" font-family="sans-serif" font-size="84" font-weight="800" letter-spacing="-4">32GB 다음 장비.</text>
+  <text x="66" y="296" fill="#c9b8bf" font-family="sans-serif" font-size="25">로컬 LLM과 영상 모델, 뭘 사야 하나.</text>
+  <g font-family="monospace" font-size="15" fill="#c9b8bf" letter-spacing="1">
+    <text x="66" y="385">MAC STUDIO 256GB</text><text x="66" y="437">DGX SPARK × 2</text><text x="66" y="489">RTX PRO 6000 96GB</text>
+  </g>
+  <g>
+    <rect x="330" y="369" width="258" height="20" rx="3" fill="#008bf3"/><text x="602" y="385" fill="#fafafa" font-family="monospace" font-size="17">1,629만 원</text>
+    <rect x="330" y="421" width="304" height="20" rx="3" fill="#da5f00"/><text x="648" y="437" fill="#fafafa" font-family="monospace" font-size="17">1,916만 원</text>
+    <rect x="330" y="473" width="499" height="20" rx="3" fill="#199e70"/><text x="843" y="489" fill="#fafafa" font-family="monospace" font-size="17">3,147만 원</text>
+  </g>
+  <g transform="translate(900 318)"><rect width="230" height="190" fill="#1e1219" stroke="#5a3340"/><text x="115" y="80" text-anchor="middle" fill="#9085e9" font-family="sans-serif" font-size="58" font-weight="800">32GB</text><text x="115" y="116" text-anchor="middle" fill="#c9b8bf" font-family="monospace" font-size="13" letter-spacing="1">RTX 5090 · 지금 장비</text><path d="M26 142H204" stroke="#5a3340" stroke-dasharray="10 7"/><text x="115" y="168" text-anchor="middle" fill="#fd7318" font-family="monospace" font-size="14" letter-spacing="2">→ 256GB ?</text></g>
+  <text x="65" y="641" fill="#8c7780" font-family="monospace" font-size="15" letter-spacing="2">LLM → VIDEO → SPARK VS MAC → WAIT OR BUY</text>
+</svg>

@@ -1,0 +1,14 @@
+---
+import type { NumberedSource } from './types';
+
+interface Props {
+  ids?: string[];
+  sourceById: Record<string, NumberedSource>;
+}
+const { ids = [], sourceById } = Astro.props;
+const refs = ids.map((id) => sourceById[id]).filter(Boolean);
+---
+
+{refs.length > 0 && (
+  <p class="lh-refs">근거 {refs.map((source) => <a href={source.url} target="_blank" rel="noopener noreferrer" title={`${source.title} · ${source.publisher}`} aria-label={`출처 ${source.number}: ${source.title}`}>[{source.number}]</a>)}</p>
+)}

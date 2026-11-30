@@ -1,0 +1,19 @@
+---
+import type { Cell } from './types';
+
+interface Props { cell: Cell }
+const { cell } = Astro.props;
+const statusText = { ok: '가능', alt: '대안 필요', no: '불가', na: '실측 없음' } as const;
+---
+
+{typeof cell === 'string' ? cell : (
+  <div class:list={['lh-cell', { 'lh-cell-media': cell.image }]}>
+    {cell.image && <img src={cell.image} alt={cell.imageAlt ?? ''} width="640" height="406" loading="lazy" />}
+    <div>
+      {cell.status && <span class={`lh-status lh-status-${cell.status}`}><span class="lh-sr">{statusText[cell.status]}: </span>{cell.label}</span>}
+      {cell.main && <strong>{cell.main}</strong>}
+      {cell.small && <small>{cell.small}</small>}
+      {cell.links && <span class="lh-cell-links">{cell.links.map((item) => <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a>)}</span>}
+    </div>
+  </div>
+)}

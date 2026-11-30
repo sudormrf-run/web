@@ -1,0 +1,105 @@
+{
+  "checkedAt": "2026-11-30",
+  "productPhotos": {
+    "method": "Manufacturer product photo, cropped or padded on its original plain background and scaled to width 640 (WebP quality 82). Used as product identification beside a purchase link.",
+    "items": [
+      {
+        "outputFilename": "mac-studio.webp",
+        "width": 640,
+        "height": 408,
+        "bytes": 6938,
+        "sha256": "1b780c76af6c14d34fdeffc107ff85e82d8ed4c13d0455c71664a6b53dbad906",
+        "product": "Apple Mac Studio (2026)",
+        "publisher": "Apple",
+        "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mac-studio-chip-unselect-202608-gallery-1?wid=2000&hei=1281&fmt=jpeg&qlt=90&.v=1786042910172",
+        "sourceUrl": "https://www.apple.com/kr/shop/buy-mac/mac-studio"
+      },
+      {
+        "outputFilename": "asus-ascent-gx10.webp",
+        "width": 640,
+        "height": 406,
+        "bytes": 12134,
+        "sha256": "ede8c80ed2baabfcd91ec897d63ac6db5a1e6fc668e619109f4786f0a31e74f3",
+        "product": "ASUS Ascent GX10",
+        "publisher": "ASUS",
+        "imageUrl": "https://dlcdnwebimgs.asus.com/gain/067222b1-556b-43ce-8704-aae2cdecbd19/w800",
+        "sourceNote": "Image served from the ASUS Ascent GX10 product page."
+      },
+      {
+        "outputFilename": "rtx-pro-6000-max-q.webp",
+        "width": 640,
+        "height": 406,
+        "bytes": 12330,
+        "sha256": "769a0084fa77e2c8ff7e24493e28cab8296516700bf1df1e3dd7fe83e5fc8cef",
+        "product": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "publisher": "PNY",
+        "imageUrl": "https://d2vfia6k6wrouk.cloudfront.net/productimages/82724a8d-729b-4261-b775-b2a4011beb4f/images/nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition-3qtr-top-left.png",
+        "sourceUrl": "https://www.pny.com/nvidia-rtx-pro-6000-blackwell-max-q"
+      }
+    ]
+  },
+  "comparisonPosters": {
+    "method": "One editorial preview frame per external comparison, composed from the creator's clips at a single timestamp and scaled to width 960 (WebP quality 78). The full videos stay on their original hosts and the page links to them.",
+    "items": [
+      {
+        "outputFilename": "poster-same-prompt-six-models.webp",
+        "width": 960,
+        "height": 360,
+        "bytes": 58104,
+        "sha256": "f14b9078dcfb93c75699c2b92c388ff2b75c49f760309f0d957535c2595d3abd",
+        "creator": "Gradually AI (Finn Hillebrandt)",
+        "sourceUrl": "https://www.gradually.ai/en/ai-video-model-comparison/",
+        "timeSeconds": 2.5,
+        "layout": "3 x 2 grid. Top: LTX-2.5, MiniMax H3, Wan 2.2 T2V A14B. Bottom: HunyuanVideo 1.5, Seedance 2.5, Veo 3.1",
+        "clipUrlPattern": "https://www.gradually.ai/videos/video-model-comparison/<model-id>/<prompt-id>.mp4",
+        "conditions": "Text-to-video \"motion and physics\" prompt; publisher-normalised 1280x720, 5 s; generated through vendor APIs"
+      },
+      {
+        "outputFilename": "poster-rtx5090-ltx25-vs-h3.webp",
+        "width": 960,
+        "height": 270,
+        "bytes": 28620,
+        "sha256": "a04fbcb12d8cc79fa098b2ca146a286fbdb901c85f1f8832a6e60f5ea9fea846",
+        "creator": "Chris Perkles",
+        "sourceUrl": "https://chrisperkles.at/en/blog/2026-08-minimax-h3-vs-ltx-2-5",
+        "videoUrl": "https://chrisperkles.at/videos/blog/h3-vs-ltx25-peak_car_04.mp4",
+        "timeSeconds": 2.5,
+        "layout": "Left: LTX-2.5 distilled NVFP4. Right: MiniMax H3 (re-arranged from the creator's top/bottom stack)",
+        "conditions": "One RTX 5090, ComfyUI, same prompt and seed, 1024x576, 20 steps"
+      },
+      {
+        "outputFilename": "poster-h3-steps-vs-precision.webp",
+        "width": 960,
+        "height": 364,
+        "bytes": 24260,
+        "sha256": "3be026dfa42ed3447261fc7e5a6586e1eac80704ead066aa0c1cfcf55961f436",
+        "creator": "yitongl",
+        "sourceUrl": "https://huggingface.co/yitongl/minimax-h3-deltaquant-nvfp4",
+        "videoUrls": [
+          "https://huggingface.co/yitongl/minimax-h3-deltaquant-nvfp4/resolve/main/sbs-nvfp4-cats-seed1101-s6.mp4",
+          "https://huggingface.co/yitongl/minimax-h3-deltaquant-nvfp4/resolve/main/sbs-nvfp4-cats-seed1101-s50.mp4"
+        ],
+        "timeSeconds": 2.5,
+        "layout": "Top row: 6 steps. Bottom row: 50 steps. Columns: BF16, nunchaku NVFP4, DeltaQuant NVFP4",
+        "conditions": "Full MiniMax H3 33B, one RTX 5090, seed 1101, 124 frames"
+      },
+      {
+        "outputFilename": "poster-h3-full-vs-flash.webp",
+        "width": 960,
+        "height": 182,
+        "bytes": 30484,
+        "sha256": "ab64cacc8043120b08e161932bf766f6f2f091b96e1c1f4bfd96fb6377e0bbc6",
+        "creator": "MiniMax-H3-Tiny project (Haoshuai Fu, Bin Chen)",
+        "sourceUrl": "https://fuyi25.github.io/MiniMax-H3-Tiny/",
+        "videoUrls": [
+          "https://fuyi25.github.io/MiniMax-H3-Tiny/static/videos/n8_tiger_general/official33b-50step.mp4",
+          "https://fuyi25.github.io/MiniMax-H3-Tiny/static/videos/n8_tiger_general/hyperflow-8step.mp4",
+          "https://fuyi25.github.io/MiniMax-H3-Tiny/static/videos/n8_tiger_general/hyperflow-4step.mp4"
+        ],
+        "timeSeconds": 3.0,
+        "layout": "Left: MiniMax H3 33B, 50 steps. Middle: HyperFlow H3 Flash, 8 steps. Right: HyperFlow H3 Flash, 4 steps",
+        "conditions": "Same prompt, references and seed per the project page"
+      }
+    ]
+  }
+}

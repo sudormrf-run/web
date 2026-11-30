@@ -1,0 +1,4510 @@
+{
+  "meta": {
+    "slug": "local-ai-hardware",
+    "title": "32GB 다음 장비: 로컬 AI 하드웨어, 뭘 사야 하나",
+    "subtitle": "RTX 5090 한 대로 버티다 막혔다. Mac Studio 256GB, DGX Spark 두 대, RTX PRO 6000 워크스테이션을 같은 모델로 비교하고 실제로 고르는 과정.",
+    "date": "2026-11-30",
+    "coverImage": "/assets/articles/local-ai-hardware/cover.svg",
+    "candidates": [
+      "Mac Studio M5 Ultra 256GB",
+      "DGX Spark × 2",
+      "RTX PRO 6000 96GB"
+    ],
+    "slate": [
+      [
+        "기준 LLM",
+        "GLM-5.3-Flash 4비트"
+      ],
+      [
+        "기준 영상 모델",
+        "MiniMax H3 · LTX-2.5"
+      ],
+      [
+        "가격 확인",
+        "2026-11-30 한국 판매가"
+      ]
+    ],
+    "fx": {
+      "krwPerUsd": 1350,
+      "asOf": "2026-11-30",
+      "spot": "2026-11-26 1,342.7원",
+      "note": "달러 금액은 1달러 = 1,350원으로 환산해 병기한다."
+    }
+  },
+  "hook": {
+    "badge": "오늘의 훅",
+    "title": "\"같은 256GB Mac이 한 세대 만에 899만 원에서 1,629만 원이 됐다\"",
+    "body": "RTX 5090 32GB로는 더 큰 모델이 올라가지 않는다. 메모리 값은 계속 오르고 다음 세대는 2028년 이야기다. 그래서 지금, 무엇을 사야 하나.",
+    "stats": [
+      {
+        "value": "1,629만 원",
+        "label": "Mac Studio 256GB",
+        "note": "GLM 4비트 · 1건 64–94 tok/s",
+        "group": "mac"
+      },
+      {
+        "value": "1,916만 원",
+        "label": "DGX Spark 2대",
+        "note": "GLM 4비트 · 1건 37 tok/s",
+        "group": "spark"
+      },
+      {
+        "value": "3,147만 원",
+        "label": "RTX PRO 6000 96GB 완본체",
+        "note": "영상이 좋아지는 유일한 선택",
+        "group": "pro"
+      }
+    ]
+  },
+  "opening": {
+    "question": "32GB로는 부족하다.\n그래서, 뭘 사야 하나?",
+    "script": "지금 제 책상에는 RTX 5090 한 장짜리 PC가 있습니다. 32GB인데, 요즘 나오는 모델을 돌리기엔 이게 모자랍니다. 그래서 진짜로 사려고 알아봤습니다. 후보는 셋입니다. Mac Studio 256GB, DGX Spark 두 대, 그리고 RTX PRO 6000 워크스테이션. 같은 모델을 세 장비에 올리면 속도가 얼마나 나오는지, 영상은 어디서 막히는지, 기다리면 더 좋은 게 나오는지를 숫자로 보겠습니다.",
+    "bullets": [
+      "LLM 기준 모델은 GLM-5.3-Flash 4비트다.",
+      "영상 기준은 지금 5090에서 돌리는 MiniMax H3와 LTX-2.5다.",
+      "지금 PC에 부품을 더하는 안은 뺐다. 별도 장비만 비교한다."
+    ]
+  },
+  "tabs": [
+    {
+      "id": "verdict",
+      "label": "결론",
+      "detail": "3안과 한눈에 비교",
+      "eyebrow": "01 / THE SHORT ANSWER",
+      "heading": "LLM은 Mac Studio 256GB.\n영상을 지금보다 좋게 만드는 건 96GB 카드뿐.",
+      "lead": "Mac과 Spark는 영상에서 지금 5090보다 느리다. 어느 쪽을 사도 H3·LTX는 5090이 계속 주력이다.",
+      "blocks": [
+        {
+          "type": "options",
+          "items": [
+            {
+              "rank": "1안 · 추천",
+              "pick": true,
+              "group": "mac",
+              "title": "Mac Studio M5 Ultra 256GB",
+              "price": "1,629만 원",
+              "priceNote": "64코어 GPU · 1TB · 출고 11–12주",
+              "image": "/assets/articles/local-ai-hardware/mac-studio.webp",
+              "imageAlt": "Mac Studio 정면 제품 사진",
+              "buy": [
+                {
+                  "label": "Apple에서 256GB 구성 열기",
+                  "url": "https://www.apple.com/kr/shop/buy-mac/mac-studio/m5-ultra-%EC%B9%A9-30%EC%BD%94%EC%96%B4-cpu-64%EC%BD%94%EC%96%B4-gpu-256gb-%EB%A9%94%EB%AA%A8%EB%A6%AC-1tb-%EC%A0%80%EC%9E%A5-%EC%9E%A5%EC%B9%98"
+                },
+                {
+                  "label": "80코어 구성 1,850만",
+                  "url": "https://www.apple.com/kr/shop/buy-mac/mac-studio/m5-ultra-%EC%B9%A9-36%EC%BD%94%EC%96%B4-cpu-80%EC%BD%94%EC%96%B4-gpu-256gb-%EB%A9%94%EB%AA%A8%EB%A6%AC-1tb-%EC%A0%80%EC%9E%A5-%EC%9E%A5%EC%B9%98"
+                },
+                {
+                  "label": "교육 스토어 1,492만",
+                  "url": "https://www.apple.com/kr-edu/shop/buy-mac/mac-studio/m5-ultra-%EC%B9%A9-30%EC%BD%94%EC%96%B4-cpu-64%EC%BD%94%EC%96%B4-gpu-256gb-%EB%A9%94%EB%AA%A8%EB%A6%AC-1tb-%EC%A0%80%EC%9E%A5-%EC%9E%A5%EC%B9%98"
+                }
+              ],
+              "facts": [
+                [
+                  "GLM-5.3-Flash",
+                  "4비트 · 1건 64–94 tok/s"
+                ],
+                [
+                  "동시 8건 합계",
+                  "86–109 tok/s"
+                ],
+                [
+                  "128K 입력 읽기",
+                  "약 70초"
+                ],
+                [
+                  "H3 768p 5초",
+                  "142초 (지금 5090은 35–52초)"
+                ],
+                [
+                  "5090에 안 들어가는 영상",
+                  "해결 안 됨"
+                ]
+              ],
+              "pros": [
+                "4비트 GLM을 가장 싸게, 한 건씩 쓸 때 가장 빠르게 돌린다",
+                "한 대라 관리할 클러스터가 없고 조용하다",
+                "LTX-2.5 1080p 20초·4K처럼 5090 메모리를 넘는 작업을 느리게라도 돌린다"
+              ],
+              "cons": [
+                "MAGI-2 Preview·PAN 2·Cosmos 3 Super 포트가 없고 CUDA 트레이너도 안 된다",
+                "영상은 지금 5090보다 느리다 (H3 약 4배)",
+                "MLX 전용 엔진과 GPU 메모리 상한 조정이 필요하다"
+              ],
+              "notes": [
+                "80코어는 입력 처리만 16~21% 빨라진다"
+              ]
+            },
+            {
+              "rank": "2안 · CUDA로 256GB",
+              "group": "spark",
+              "title": "DGX Spark 2대 (ASUS Ascent GX10 128GB × 2)",
+              "price": "1,916만 원",
+              "priceNote": "2대 + 케이블 · 각 1TB · 당일 출고",
+              "image": "/assets/articles/local-ai-hardware/asus-ascent-gx10.webp",
+              "imageAlt": "ASUS Ascent GX10 정면 제품 사진",
+              "buy": [
+                {
+                  "label": "컴퓨존 GX10 950만",
+                  "url": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1294398"
+                },
+                {
+                  "label": "11번가 936만",
+                  "url": "https://www.11st.co.kr/products/9482870732"
+                },
+                {
+                  "label": "연결 케이블 15.5만",
+                  "url": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1295045"
+                },
+                {
+                  "label": "NVIDIA 정식 1,350만",
+                  "url": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0073266448"
+                }
+              ],
+              "facts": [
+                [
+                  "GLM-5.3-Flash",
+                  "4비트 · 1건 37 tok/s (제작자 수치 60)"
+                ],
+                [
+                  "동시 8건 합계",
+                  "76–131 tok/s"
+                ],
+                [
+                  "128K 입력 읽기",
+                  "75초"
+                ],
+                [
+                  "H3 768p 5초",
+                  "292초 (지금 5090은 35–52초)"
+                ],
+                [
+                  "5090에 안 들어가는 영상",
+                  "메모리는 되지만 실측 없음"
+                ]
+              ],
+              "pros": [
+                "256GB CUDA 중 가장 싸다. NVIDIA 공식 vLLM 레시피가 있다",
+                "동시 요청에 강하다. 8건이면 Mac과 합계가 같아진다",
+                "공식 4대까지 확장된다 (2→4대 속도 1.5배)"
+              ],
+              "cons": [
+                "한 건씩 쓸 때 답변 속도가 Mac의 40~60%다",
+                "영상·LoRA 학습은 지금 5090보다 느리다 (학습 3.2배)",
+                "클러스터와 Arm Linux를 직접 관리해야 한다. 커널 업데이트 장애·전원 꺼짐 보고가 있다"
+              ]
+            },
+            {
+              "rank": "3안 · 영상이 우선이면",
+              "group": "pro",
+              "title": "RTX PRO 6000 96GB 워크스테이션 (별도 완본체)",
+              "price": "3,147만 원",
+              "priceNote": "카드 1장 · RAM 64GB · 2TB · 약 3일",
+              "image": "/assets/articles/local-ai-hardware/rtx-pro-6000-max-q.webp",
+              "imageAlt": "NVIDIA RTX PRO 6000 Blackwell Max-Q 카드 제품 사진",
+              "buy": [
+                {
+                  "label": "팝콘PC 1장 완본체",
+                  "url": "https://www.popcornpc.co.kr/shop/system_detail.html?pd_no=112767"
+                },
+                {
+                  "label": "Dell Pro Max T2 3,325만",
+                  "url": "https://price.enuri.com/catalog/147101966"
+                },
+                {
+                  "label": "HP Z2 3,330만",
+                  "url": "https://price.enuri.com/catalog/143520917"
+                },
+                {
+                  "label": "2장 완본체 7,100만",
+                  "url": "https://item.gmarket.co.kr/Item?goodsCode=4564732300"
+                }
+              ],
+              "facts": [
+                [
+                  "GLM-5.3-Flash",
+                  "2비트 96 tok/s · 3비트급 81"
+                ],
+                [
+                  "동시 4건 합계",
+                  "142 tok/s"
+                ],
+                [
+                  "128K 입력 읽기",
+                  "49초"
+                ],
+                [
+                  "H3 768p 5초",
+                  "33–37초 · 10초 클립도 41–87초"
+                ],
+                [
+                  "5090에 안 들어가는 영상",
+                  "MAGI-2 · PAN 2 원본 · Cosmos 3 Super"
+                ]
+              ],
+              "pros": [
+                "영상이 실제로 좋아지는 유일한 선택이다. LTX 1080p 10초를 원본 정밀도로 90초",
+                "x86 CUDA라 지금 쓰는 ComfyUI 워크플로가 그대로 옮겨진다",
+                "LTX-2.5 표준 LoRA 학습(80GB 권장)이 된다"
+              ],
+              "cons": [
+                "가장 비싸다. Mac 256GB의 약 2배",
+                "GLM 4비트가 안 들어간다. 2비트는 품질 손실이 있다",
+                "4비트 GLM까지 하려면 카드 2장 완본체 7,100만 원"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "구성",
+            "가격",
+            "GLM-5.3-Flash",
+            "1건 tok/s",
+            "동시 8건 합계",
+            "128K 읽기",
+            "H3 768p 5초",
+            "LTX-2.5 720p 5초",
+            "원본 H3 50스텝",
+            "5090에 안 들어가는 영상 모델"
+          ],
+          "rows": [
+            {
+              "cells": [
+                {
+                  "main": "지금: RTX 5090 32GB",
+                  "small": "H3 32GB 포팅 버전 사용 중"
+                },
+                "보유",
+                {
+                  "status": "no",
+                  "label": "불가"
+                },
+                "—",
+                "—",
+                "—",
+                {
+                  "main": "35–52초"
+                },
+                {
+                  "main": "29초"
+                },
+                {
+                  "status": "alt",
+                  "label": "블록 오프로드",
+                  "main": "약 15분"
+                },
+                {
+                  "status": "no",
+                  "label": "불가"
+                }
+              ],
+              "tone": "own"
+            },
+            {
+              "cells": [
+                "1안 Mac Studio 256GB",
+                {
+                  "main": "1,629만"
+                },
+                {
+                  "status": "ok",
+                  "label": "4비트"
+                },
+                {
+                  "main": "64–94"
+                },
+                "86–109",
+                "약 70초",
+                "142초",
+                "30–92초",
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "no",
+                  "label": "포트 없음"
+                }
+              ],
+              "tone": "pick"
+            },
+            {
+              "cells": [
+                "2안 DGX Spark 2대",
+                {
+                  "main": "1,916만"
+                },
+                {
+                  "status": "ok",
+                  "label": "4비트"
+                },
+                {
+                  "main": "37",
+                  "small": "제작자 수치 60"
+                },
+                "76–131",
+                "75초",
+                "292초",
+                "74–80초",
+                {
+                  "status": "alt",
+                  "label": "FP8로 가능",
+                  "main": "1,650초"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "3안 RTX PRO 6000 1장 완본체",
+                {
+                  "main": "3,147만"
+                },
+                {
+                  "status": "alt",
+                  "label": "2비트 · 3비트급"
+                },
+                {
+                  "main": "96",
+                  "small": "3비트급 81"
+                },
+                {
+                  "small": "4건 기준 142"
+                },
+                {
+                  "main": "49초"
+                },
+                {
+                  "main": "33–37초"
+                },
+                {
+                  "main": "17초"
+                },
+                {
+                  "status": "na",
+                  "label": "1장 실측 없음"
+                },
+                {
+                  "status": "ok",
+                  "label": "가능",
+                  "small": "MAGI-2는 스텝 축소"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "참고: RTX PRO 6000 2장 완본체",
+                "7,100만",
+                {
+                  "status": "ok",
+                  "label": "4비트"
+                },
+                {
+                  "main": "165"
+                },
+                {
+                  "main": "304–760"
+                },
+                {
+                  "main": "30초"
+                },
+                "—",
+                "—",
+                {
+                  "status": "ok",
+                  "label": "가능",
+                  "main": "285초"
+                },
+                {
+                  "status": "ok",
+                  "label": "가능"
+                }
+              ]
+            }
+          ],
+          "title": "한눈에 비교",
+          "lead": "첫 줄이 지금 쓰는 5090이다. 속도는 서로 다른 사람이 서로 다른 엔진으로 잰 값이라 방향을 보는 용도다.",
+          "sourceIds": [
+            "s001",
+            "s017",
+            "s013",
+            "s005",
+            "s006"
+          ]
+        },
+        {
+          "type": "pair",
+          "blocks": [
+            {
+              "type": "list",
+              "title": "결정을 바꾸는 사실",
+              "items": [
+                "MiniMax H3와 파생 모델은 라이선스가 대한민국을 제외한다. 한국에서 공개용으로 쓸 수 있는 상위 공개 모델은 LTX-2.5다.",
+                "LTX-2.5, H3, PAN 2, Kandinsky 6은 양자화로 이미 5090에서 돌아간다. 경로가 없는 건 MAGI-2 Preview와 Cosmos 3 Super다.",
+                "Mac의 256GB 중 모델에 쓸 수 있는 건 설정을 바꾼 뒤 220~240GiB, Spark 2대는 합계 190~210GiB다."
+              ],
+              "jump": {
+                "tab": "video",
+                "label": "영상 탭에서 자세히"
+              }
+            },
+            {
+              "type": "list",
+              "title": "기다리면 나아지나",
+              "items": [
+                "다음 Mac Studio는 M7 Ultra, 2028년 상반기 루머다. M6 Ultra는 없다.",
+                "같은 256GB가 한 세대 사이 899만 원에서 1,629만 원이 됐다.",
+                "지금 주문해도 출고가 11~12주라 내년 2월 중하순에 받는다."
+              ],
+              "jump": {
+                "tab": "wait",
+                "label": "대기 판단 자세히"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "label": "LLM 속도",
+      "detail": "GLM-5.3-Flash",
+      "eyebrow": "02 / ONE MODEL, EVERY BOX",
+      "heading": "같은 모델, 같은 4비트.\nMac이 Spark 두 대보다 1.4~3.4배 빠르다.",
+      "lead": "GLM-5.3-Flash(320B)를 4비트로 올리려면 180~200GB가 필요하다. 긴 입력을 처음 읽는 시간은 두 장비가 비슷하다.",
+      "blocks": [
+        {
+          "type": "pair",
+          "blocks": [
+            {
+              "type": "bars",
+              "title": "답변 생성 속도",
+              "unit": "요청 1건 · tok/s · 높을수록 빠름",
+              "max": 170,
+              "items": [
+                {
+                  "name": "RTX PRO 6000 2장",
+                  "display": "165",
+                  "group": "pro",
+                  "small": "4비트 · 전부 VRAM",
+                  "value": 165,
+                  "note": "Helix 실측 164.8 tok/s (SGLang NVFP4, TP2, 드래프트 사용). 드래프트 없이 89.6, 더 작은 팩으로 179.5. 완본체 7,100만 원"
+                },
+                {
+                  "name": "RTX PRO 6000 1장",
+                  "display": "96",
+                  "group": "pro",
+                  "small": "2비트 · 전부 VRAM",
+                  "value": 95.6,
+                  "note": "제작자 실측: 산문 95.6 / 코드 167.8 tok/s (2.01bpw 85.6GB, VRAM 67.5GiB). 2비트라 품질 손실이 있고 원본 대비 과제 벤치마크는 없다. 3비트급 116GB 팩 + 호스트 RAM 61GB는 81 tok/s (커뮤니티)"
+                },
+                {
+                  "name": "Mac 256GB · 80코어",
+                  "display": "94",
+                  "group": "mac",
+                  "small": "4비트",
+                  "value": 94.0,
+                  "note": "Tom's Hardware 실측 (TensorFold MLX-4bit-MTP). 입력 0 → 131K에서 94.0 → 96.5 tok/s, 524K에서 79.4. 같은 Mac에서 llama.cpp를 쓰면 46 tok/s"
+                },
+                {
+                  "name": "Mac 256GB · 64코어",
+                  "display": "64–71",
+                  "group": "mac",
+                  "small": "4비트",
+                  "value": 64.4,
+                  "note": "커뮤니티 제출 (oMLX oQ4e-mtp). 4K 64.4 / 64K 71.1 / 195K 65.4 tok/s · 피크 184GB. 80코어와 디코드는 같고 입력 처리만 16–21% 느리다"
+                },
+                {
+                  "name": "RTX PRO 6000 1장 + RAM 253GB",
+                  "display": "49",
+                  "group": "pro",
+                  "small": "4비트급 156GB 팩",
+                  "value": 48.8,
+                  "note": "Project Maya 커뮤니티 실측 48.8 tok/s. RAM 92GB(DDR4)에서는 39.6 tok/s"
+                },
+                {
+                  "name": "DGX Spark 2대",
+                  "display": "37",
+                  "group": "spark",
+                  "small": "4비트 · TP2",
+                  "value": 36.5,
+                  "note": "Tom's Hardware 독립 실측 36.5 tok/s (깊이별 28–42). 레시피 제작자 자체 수치는 산문 61.8, vLLM NVFP4 독립 실측은 27–31"
+                },
+                {
+                  "name": "DGX Spark 1대",
+                  "display": "21–30",
+                  "group": "spark",
+                  "small": "2비트만 가능",
+                  "value": 25,
+                  "note": "다른 사용자들의 재현 21.2–29.7 tok/s (EXL3 2.05bpw). llama.cpp Q2는 15–18 tok/s. 포럼에서 반복·품질 저하 보고"
+                }
+              ],
+              "legend": [
+                {
+                  "group": "pro",
+                  "label": "RTX PRO 6000"
+                },
+                {
+                  "group": "mac",
+                  "label": "Mac"
+                },
+                {
+                  "group": "spark",
+                  "label": "DGX Spark"
+                }
+              ],
+              "sourceIds": [
+                "s001",
+                "s006",
+                "s005",
+                "s017",
+                "s004",
+                "s010"
+              ]
+            },
+            {
+              "type": "bars",
+              "title": "긴 입력을 처음 읽는 시간",
+              "unit": "새 입력 약 128K 토큰 · 첫 토큰까지 초 · 낮을수록 빠름",
+              "max": 160,
+              "items": [
+                {
+                  "name": "RTX PRO 6000 2장",
+                  "display": "30초",
+                  "group": "pro",
+                  "small": "4비트급",
+                  "value": 30.5,
+                  "note": "128,000 토큰 30.48초 (EXL3 K3 127GiB 팩, TP2)"
+                },
+                {
+                  "name": "RTX PRO 6000 1장",
+                  "display": "49초",
+                  "group": "pro",
+                  "small": "2비트",
+                  "value": 49.0,
+                  "note": "128K 49.04초 · 2,670 tok/s"
+                },
+                {
+                  "name": "Mac 256GB · 80코어",
+                  "display": "66초",
+                  "group": "mac",
+                  "small": "4비트",
+                  "value": 66.3,
+                  "note": "Tom's Hardware: 131K 66.3초, 262K 137초, 524K 295초"
+                },
+                {
+                  "name": "Mac 256GB · 64코어",
+                  "display": "약 70초",
+                  "group": "mac",
+                  "small": "4비트",
+                  "value": 69.5,
+                  "note": "64K에서 1,885 tok/s → 131K 약 70초 (속도에서 계산). 실측은 195K에서 110.7초",
+                  "estimated": true
+                },
+                {
+                  "name": "DGX Spark 2대",
+                  "display": "75초",
+                  "group": "spark",
+                  "small": "4비트 · TP2",
+                  "value": 75.2,
+                  "note": "Tom's Hardware: 131K 75.2초, 262K 154초, 524K 327초"
+                },
+                {
+                  "name": "DGX Spark 1대",
+                  "display": "약 150초",
+                  "group": "spark",
+                  "small": "2비트",
+                  "value": 151,
+                  "note": "100K에서 118.3초 실측 (846 tok/s) → 128K 약 150초 (속도에서 계산)",
+                  "estimated": true
+                }
+              ],
+              "legend": [
+                {
+                  "group": "pro",
+                  "label": "RTX PRO 6000"
+                },
+                {
+                  "group": "mac",
+                  "label": "Mac"
+                },
+                {
+                  "group": "spark",
+                  "label": "DGX Spark"
+                }
+              ],
+              "note": "빗금 막대는 공개된 처리 속도에서 계산한 값이다.",
+              "sourceIds": [
+                "s001",
+                "s007",
+                "s005",
+                "s017",
+                "s009"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "입력 깊이",
+            "Mac 256GB 80코어 · TensorFold MLX 4비트",
+            "DGX Spark 2대 · TensorFold EXL3 4bpw",
+            "Mac 256GB 80코어 · llama.cpp Q4_K_XL"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "0",
+                {
+                  "main": "1.1초",
+                  "small": "94 tok/s"
+                },
+                {
+                  "small": "1.3초 · 37 tok/s"
+                },
+                {
+                  "small": "3.3초 · 46 tok/s"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "32K",
+                {
+                  "main": "17초",
+                  "small": "96 tok/s"
+                },
+                {
+                  "small": "20초 · 38 tok/s"
+                },
+                {
+                  "small": "61초 · 44 tok/s"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "131K",
+                {
+                  "main": "66초",
+                  "small": "97 tok/s"
+                },
+                {
+                  "small": "75초 · 38 tok/s"
+                },
+                {
+                  "small": "239초 · 37 tok/s"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "262K",
+                {
+                  "main": "137초",
+                  "small": "90 tok/s"
+                },
+                {
+                  "small": "154초 · 63 tok/s"
+                },
+                {
+                  "small": "485초 · 35 tok/s"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "524K",
+                {
+                  "main": "295초",
+                  "small": "79 tok/s"
+                },
+                {
+                  "small": "327초 · 42 tok/s"
+                },
+                "미실행"
+              ]
+            }
+          ],
+          "title": "같은 테스터가 Mac과 Spark 2대를 나란히 측정",
+          "lead": "Tom's Hardware 11월 10일 · 첫 토큰까지 시간과 디코드 속도. Mac은 MLX 전용 엔진을 써야 한다. llama.cpp로 돌리면 Spark 2대가 2.5~3.2배 먼저 답을 시작한다.",
+          "sourceIds": [
+            "s001",
+            "s002"
+          ],
+          "notes": [
+            "두 번째 테스터(Elite Test Engineering)는 입력 처리 동률, 디코드 Mac 48–57 대 Spark 27–31 tok/s로 측정했다."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "장비",
+            "가격",
+            "GLM-5.3-Flash",
+            "실행 방법",
+            "디코드 tok/s",
+            "128K 첫 토큰",
+            "동시 4건 합계",
+            "메모리"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "RTX PRO 6000 1장 완본체",
+                {
+                  "small": "3,147만 · 호스트 RAM 64GB"
+                },
+                {
+                  "status": "alt",
+                  "label": "2비트 VRAM / 3비트급 +RAM"
+                },
+                {
+                  "small": "2.01bpw 85.6GB 전부 VRAM, 또는 116GB 팩 + RAM 61GB"
+                },
+                {
+                  "main": "96",
+                  "small": "3비트급은 81"
+                },
+                {
+                  "main": "49초"
+                },
+                "142",
+                {
+                  "small": "VRAM 67.5GiB · 131K 검증"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "RTX PRO 6000 2장",
+                {
+                  "small": "7,100만 · 완본체"
+                },
+                {
+                  "status": "ok",
+                  "label": "4비트"
+                },
+                {
+                  "small": "NVFP4 · SGLang/vLLM TP2"
+                },
+                {
+                  "main": "165",
+                  "small": "드래프트 없이 90"
+                },
+                {
+                  "main": "30초"
+                },
+                "388–493",
+                {
+                  "small": "카드당 97GiB · 1M 토큰 검증"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "DGX Spark 1대",
+                {
+                  "small": "950만"
+                },
+                {
+                  "status": "alt",
+                  "label": "2비트만"
+                },
+                {
+                  "small": "Q2_K_XL 109GB llama.cpp 또는 EXL3 2.05bpw"
+                },
+                {
+                  "main": "15–30"
+                },
+                "약 150초",
+                "46",
+                {
+                  "small": "110/121GiB · 100K 검증 · 불안정 보고"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "DGX Spark 2대",
+                {
+                  "small": "1,916만 · GX10 2대 + 케이블"
+                },
+                {
+                  "status": "ok",
+                  "label": "4비트"
+                },
+                {
+                  "small": "EXL3 4bpw 176GB · TensorFold TP2. 공식은 NVIDIA FP4 + vLLM"
+                },
+                {
+                  "main": "37",
+                  "small": "제작자 수치 62"
+                },
+                {
+                  "main": "75초"
+                },
+                {
+                  "small": "103 (제작자)"
+                },
+                {
+                  "small": "KV 258만 토큰 · 1M 토큰 검증"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "DGX Spark 4대",
+                {
+                  "small": "3,800만 + 스위치(국내 품절)"
+                },
+                {
+                  "status": "ok",
+                  "label": "4비트"
+                },
+                {
+                  "small": "NVFP4 · vLLM TP4"
+                },
+                {
+                  "main": "45–56"
+                },
+                "약 62초",
+                "—",
+                {
+                  "small": "KV 840만 토큰"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "Mac Studio 256GB · 64코어",
+                {
+                  "small": "1,629만"
+                },
+                {
+                  "status": "ok",
+                  "label": "4비트"
+                },
+                {
+                  "small": "MLX 4비트 · oMLX/TensorFold · MTP 드래프트"
+                },
+                {
+                  "main": "64–71"
+                },
+                "약 70초",
+                "121",
+                {
+                  "small": "피크 184GB · 1M 토큰 검증"
+                }
+              ],
+              "tone": "pick"
+            },
+            {
+              "cells": [
+                "Mac Studio 256GB · 80코어",
+                {
+                  "small": "1,850만"
+                },
+                {
+                  "status": "ok",
+                  "label": "4비트"
+                },
+                {
+                  "small": "MLX 4비트 · TensorFold · MTP 드래프트"
+                },
+                {
+                  "main": "94"
+                },
+                {
+                  "main": "66초"
+                },
+                {
+                  "small": "87 (MTP 없이)"
+                },
+                {
+                  "small": "피크 193GB · 524K 검증"
+                }
+              ],
+              "tone": "pick"
+            },
+            {
+              "cells": [
+                "Mac Studio 512GB",
+                {
+                  "small": "3,805만"
+                },
+                {
+                  "status": "ok",
+                  "label": "4비트 · 6비트"
+                },
+                {
+                  "small": "4비트는 256GB와 같은 속도. Q6 292GB도 가능"
+                },
+                {
+                  "main": "63–74",
+                  "small": "Q6은 49"
+                },
+                "약 60초",
+                {
+                  "small": "78 (Q6)"
+                },
+                {
+                  "small": "6비트 피크 278GiB"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "DGX Station GB300",
+                {
+                  "small": "1억 8,500만"
+                },
+                {
+                  "status": "ok",
+                  "label": "4비트"
+                },
+                {
+                  "small": "NVFP4 · SGLang/vLLM · GPU 1개"
+                },
+                {
+                  "main": "126–146",
+                  "small": "드래프트 187–231"
+                },
+                {
+                  "main": "약 5초"
+                },
+                "334–402",
+                {
+                  "small": "KV 593만 토큰 · 968K 검증"
+                }
+              ]
+            }
+          ],
+          "title": "장비별 실행 방법과 속도",
+          "lead": "색이 들어간 줄이 4비트가 가장 싸게 돌아가는 구성이다.",
+          "sourceIds": [
+            "s005",
+            "s004",
+            "s006",
+            "s007",
+            "s011",
+            "s012",
+            "s016",
+            "s017",
+            "s001",
+            "s018",
+            "s019",
+            "s020"
+          ],
+          "compact": true
+        },
+        {
+          "type": "pair",
+          "blocks": [
+            {
+              "type": "bars",
+              "title": "양자화를 낮추면 잃는 것",
+              "unit": "원본과 같은 토큰을 고른 비율 · Unsloth GGUF",
+              "max": 100,
+              "items": [
+                {
+                  "name": "6비트 · 292GB",
+                  "display": "95%",
+                  "group": "plain",
+                  "small": "Mac 512GB",
+                  "value": 95.23,
+                  "note": "UD-Q6_K_XL · KLD 0.019"
+                },
+                {
+                  "name": "4비트 · 200GB",
+                  "display": "92%",
+                  "group": "plain",
+                  "small": "Mac 256GB · Spark 2대 · PRO 2장",
+                  "value": 92.22,
+                  "note": "UD-Q4_K_XL · KLD 0.049. Red Hat 4비트 빌드는 FP8 대비 5개 벤치에서 동급, DeepSWE만 59.3 대 68.1"
+                },
+                {
+                  "name": "3비트 · 148GB",
+                  "display": "86%",
+                  "group": "plain",
+                  "small": "PRO 6000 1장 + 큰 RAM",
+                  "value": 86.25,
+                  "note": "UD-Q3_K_XL · KLD 0.160"
+                },
+                {
+                  "name": "3비트 · 120GB",
+                  "display": "82%",
+                  "group": "plain",
+                  "small": "PRO 6000 1장 + RAM 64GB",
+                  "value": 81.63,
+                  "note": "UD-IQ3_XXS · KLD 0.284"
+                },
+                {
+                  "name": "2비트 · 109GB",
+                  "display": "78%",
+                  "group": "plain",
+                  "small": "Spark 1대 · PRO 6000 1장",
+                  "value": 78.34,
+                  "note": "UD-Q2_K_XL · KLD 0.380. 포럼에서 반복 루프·품질 저하 보고"
+                }
+              ],
+              "legend": [],
+              "note": "2~3비트를 원본과 과제 단위로 비교한 벤치마크는 없다.",
+              "sourceIds": [
+                "s021",
+                "s022"
+              ]
+            },
+            {
+              "type": "list",
+              "title": "GLM-5.3-Flash가 256GB에서 최선인가",
+              "items": [
+                "종합 지수는 GLM 28, Qwen3.8-Flash-Next 28, MiniMax M3.1 Flash 29로 사실상 동률이다.",
+                "DeepSeek V4.1 Flash는 32지만 256GB에는 2비트로만 들어가고 Mac에서 느리다.",
+                "Qwen3.8-Flash-Next 8비트는 같은 Mac에서 1M 입력을 5.3분에 읽는다. GLM은 13분이다.",
+                "한 사용자의 9개 과제 테스트(3비트 GLM)에서는 Qwen 108점, GLM 98점이었다."
+              ],
+              "sourceIds": [
+                "s023",
+                "s003",
+                "s026"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batch",
+      "label": "여럿이 쓰면",
+      "detail": "배치 · TTFT",
+      "eyebrow": "03 / ONE USER OR EIGHT",
+      "heading": "혼자 쓰면 Mac.\n여덟 건을 동시에 넣으면 동률.",
+      "lead": "앞 탭의 숫자는 모두 요청 1건 기준이다. 요청을 묶으면 합계 tok/s는 오르지만 요청 하나하나는 느려지고, 긴 새 입력은 묶어도 소용이 없다.",
+      "blocks": [
+        {
+          "type": "bars",
+          "title": "여덟 건을 동시에 넣으면",
+          "unit": "동시 8건 합계 · tok/s · 짧거나 캐시된 입력",
+          "max": 800,
+          "items": [
+            {
+              "name": "RTX PRO 6000 2장",
+              "display": "304–760",
+              "group": "pro",
+              "small": "1건일 때 83–165",
+              "value": 304,
+              "note": "드래프트 없는 vLLM 304 · 더 작은 팩 + 드래프트 760"
+            },
+            {
+              "name": "DGX Spark 2대",
+              "display": "76–131",
+              "group": "spark",
+              "small": "1건일 때 25–60",
+              "value": 76,
+              "note": "독립 vLLM 측정 76 · 제작자 TensorFold 131 (코드는 167)"
+            },
+            {
+              "name": "Mac 256GB",
+              "display": "86–109",
+              "group": "mac",
+              "small": "1건일 때 56–103",
+              "value": 86,
+              "note": "oMLX 86 (MTP 끔) · TensorFold 109 (2차 인용). 새 긴 입력(20K) 8건은 합계 27 tok/s로 1건과 같다"
+            }
+          ],
+          "legend": [
+            {
+              "group": "pro",
+              "label": "RTX PRO 6000"
+            },
+            {
+              "group": "spark",
+              "label": "DGX Spark"
+            },
+            {
+              "group": "mac",
+              "label": "Mac"
+            }
+          ],
+          "note": "막대는 범위의 낮은 쪽 값이다. 한 건씩 쓸 때는 Mac이 Spark 2대보다 1.5~3배 빠르지만, 8건을 동시에 넣으면 차이가 없어진다.",
+          "sourceIds": [
+            "s024",
+            "s028",
+            "s013",
+            "s015",
+            "s008"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "장비 · 조건",
+            "1건",
+            "동시 2건",
+            "동시 4건",
+            "동시 8건",
+            "8건일 때 배율",
+            "첫 토큰 대기 (1건 → 8건)"
+          ],
+          "rows": [
+            {
+              "cells": [
+                {
+                  "main": "Mac 256GB",
+                  "small": "oMLX 4비트 · 짧은 입력 1K · MTP 끔"
+                },
+                {
+                  "main": "56"
+                },
+                "46",
+                "66",
+                {
+                  "main": "86"
+                },
+                "1.5배",
+                "0.8초 → 10초"
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "Mac 256GB",
+                  "small": "같은 조건 · 새 입력 20K"
+                },
+                {
+                  "main": "26"
+                },
+                "22",
+                "24",
+                {
+                  "main": "27"
+                },
+                "1.0배",
+                "10초 → 108초"
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "Mac 256GB",
+                  "small": "TensorFold · MTP 켬"
+                },
+                {
+                  "main": "91–103"
+                },
+                "116–137",
+                {
+                  "small": "118–153 (3건까지, 4번째는 대기)"
+                },
+                {
+                  "small": "109 (2차 인용)"
+                },
+                "약 1.3–1.5배",
+                "0.1–0.3초"
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "DGX Spark 2대",
+                  "small": "TensorFold + 드래프트 · 제작자 측정"
+                },
+                {
+                  "main": "60"
+                },
+                "79",
+                "109",
+                {
+                  "main": "131"
+                },
+                "2.2배",
+                "0.17초 → 0.41초"
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "DGX Spark 2대",
+                  "small": "vLLM NVFP4 · 독립 측정"
+                },
+                {
+                  "main": "25"
+                },
+                "26",
+                "58",
+                {
+                  "main": "76"
+                },
+                "3.0배",
+                "0.25초 → 미공개"
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "RTX PRO 6000 1장",
+                  "small": "2비트 + 드래프트"
+                },
+                {
+                  "main": "120"
+                },
+                "116",
+                "142",
+                "—",
+                "1.2배 (4건)",
+                "미공개"
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "RTX PRO 6000 2장",
+                  "small": "vLLM NVFP4 · 드래프트 없음"
+                },
+                {
+                  "main": "83"
+                },
+                "—",
+                "214",
+                {
+                  "main": "304"
+                },
+                "3.7배",
+                "1.35초 (4건) → 2.1초"
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "RTX PRO 6000 2장",
+                  "small": "SGLang NVFP4 + 드래프트 · 동시 4건 제한"
+                },
+                {
+                  "main": "154"
+                },
+                "246",
+                "388",
+                "358",
+                "2.3배",
+                "0.11초 → 1.4초"
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "DGX Station GB300",
+                  "small": "드래프트 없음"
+                },
+                {
+                  "main": "126–135"
+                },
+                "236",
+                "334–376",
+                {
+                  "main": "483–648"
+                },
+                "3.8–4.8배",
+                "0.06초 → 0.2초"
+              ]
+            }
+          ],
+          "title": "한 건씩 쓸 때와 여러 건을 묶을 때",
+          "lead": "칸은 합계 tok/s다. 같은 장비에 요청을 동시에 넣었을 때 합계와 첫 토큰 대기가 어떻게 바뀌는지 본다.",
+          "sourceIds": [
+            "s024",
+            "s028",
+            "s013",
+            "s015",
+            "s005",
+            "s008",
+            "s006",
+            "s019"
+          ],
+          "compact": true
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "배치하면 왜 합계가 오르나",
+              "body": "토큰 하나를 만들 때마다 활성 가중치를 메모리에서 한 번 읽는다. 계산보다 이 읽기가 병목이라, 여러 요청을 묶으면 한 번 읽은 가중치를 모두가 나눠 쓴다. 대신 각 요청은 느려지고 합계만 오른다.",
+              "effects": [
+                [
+                  "Mac 1건 → 8건",
+                  "요청당 61 → 14 tok/s, 합계 56 → 86"
+                ]
+              ],
+              "sourceIds": [
+                "s025",
+                "s029"
+              ]
+            },
+            {
+              "title": "GLM과 Mac에서는 왜 덜 오르나",
+              "body": "GLM-5.3-Flash는 토큰마다 288개 전문가 중 8개만 쓰는 MoE 모델이다. 요청마다 다른 전문가를 고르기 때문에 묶어도 읽는 양이 줄지 않는다. Mac은 MLX 엔진의 배치가 덜 성숙했고, 빠른 1건 속도를 내는 MTP 드래프트가 이미 여유분을 쓴다.",
+              "effects": [
+                [
+                  "같은 Mac · 8건",
+                  "Qwen 8비트 2.2배, GLM 1.5배"
+                ]
+              ],
+              "sourceIds": [
+                "s030",
+                "s024"
+              ]
+            },
+            {
+              "title": "긴 새 입력은 배치가 안 된다",
+              "body": "입력을 읽는 단계(prefill)는 이미 수천 토큰을 병렬로 계산하는 연산 병목이다. 두 번째 입력이 쓸 여유가 없어 차례로 읽게 된다. 문서를 대량 처리할 때는 동시성보다 입력 처리 속도가 처리량을 정한다.",
+              "effects": [
+                [
+                  "Mac · 20K 문서",
+                  "1건 184개/시간, 8건 191개/시간"
+                ],
+                [
+                  "Spark 2대 · 200K 두 건",
+                  "첫 토큰 139초 → 210초"
+                ]
+              ],
+              "sourceIds": [
+                "s025",
+                "s015",
+                "s031"
+              ]
+            },
+            {
+              "title": "TTFT는 대기 + 입력 처리",
+              "body": "첫 토큰까지 시간은 앞 요청을 기다리는 시간과 캐시에 없는 입력을 읽는 시간의 합이다. 대화가 이어질 때는 이전 입력이 KV 캐시에 남아 있어 새로 추가된 부분만 읽는다.",
+              "effects": [
+                [
+                  "Mac · 100K 대화",
+                  "처음 53초 → 다음 턴 1.4–3.1초"
+                ],
+                [
+                  "PRO 6000 · 128K",
+                  "처음 49초 → 반복 0.9초"
+                ]
+              ],
+              "sourceIds": [
+                "s027",
+                "s005"
+              ]
+            },
+            {
+              "title": "드래프트(MTP)는 혼자 쓸 때 이득",
+              "body": "작은 예측기가 토큰 몇 개를 미리 제안하고 큰 모델이 한 번에 검증한다. 1건일 때는 크게 빨라지지만 배치와 같은 여유분을 쓰기 때문에 동시 요청이 많으면 이득이 사라지거나 손해다.",
+              "effects": [
+                [
+                  "Spark 2대 1건",
+                  "14.6 → 26.5 tok/s"
+                ],
+                [
+                  "Spark 1대 8건",
+                  "41 → 24 tok/s"
+                ]
+              ],
+              "sourceIds": [
+                "s015",
+                "s011"
+              ]
+            },
+            {
+              "title": "혼자 쓸 때 배치가 의미 있는 경우",
+              "body": "채팅 하나, 도구를 차례로 부르는 코딩 에이전트는 1건 속도 그대로다. 하위 에이전트 여러 개를 병렬로 돌릴 때만 합계가 의미 있다. 동시 슬롯을 늘리면 슬롯마다 KV 메모리를 잡아 쓸 수 있는 컨텍스트가 줄어든다.",
+              "effects": [
+                [
+                  "Spark 2대 슬롯 4 → 8",
+                  "공유 컨텍스트 200만+ → 약 150만 토큰"
+                ]
+              ],
+              "sourceIds": [
+                "s013"
+              ]
+            }
+          ],
+          "columns": 3,
+          "title": "왜 이렇게 되나"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "256GB의 실제",
+      "detail": "통합 메모리 가용량",
+      "eyebrow": "04 / WHAT 256GB REALLY MEANS",
+      "heading": "256GB라고\n256GB를 다 쓰는 건 아니다.",
+      "lead": "Mac은 기본 설정에서 GPU가 약 192GiB까지만 쓴다. Spark 두 대는 합계 190~210GiB이고 둘로 나뉘어 있다.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "장비",
+            "표기",
+            "시스템이 내주는 양",
+            "모델에 쓸 수 있는 양",
+            "GLM 4비트 가중치",
+            "컨텍스트·캐시에 남는 양"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Mac Studio 256GB",
+                {
+                  "small": "256GB = 256GiB"
+                },
+                {
+                  "small": "GPU 기본 상한 약 75%, 약 192GiB"
+                },
+                {
+                  "main": "220–240GiB",
+                  "small": "상한을 직접 올린 뒤 · macOS에 16–36GiB"
+                },
+                "170–177GiB",
+                {
+                  "main": "43–70GiB",
+                  "small": "1M 토큰 풀을 잡고 27.7GiB 여유 (실측)"
+                }
+              ],
+              "tone": "pick"
+            },
+            {
+              "cells": [
+                "DGX Spark 2대",
+                {
+                  "small": "128GB × 2"
+                },
+                {
+                  "small": "노드당 119.5–121.5GiB. DGX OS 7.5.0에서 112GiB로 줄어든 사례"
+                },
+                {
+                  "main": "노드당 95–105GiB",
+                  "small": "합계 190–210GiB · 둘로 나뉜 풀"
+                },
+                {
+                  "small": "164–166GiB · 노드당 83GiB"
+                },
+                {
+                  "main": "노드당 12.5GiB KV + 3.6GiB 캐시",
+                  "small": "FP8 KV 210만 토큰 · 대기 중 여유 7–10GiB"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "RTX PRO 6000 2장",
+                {
+                  "small": "96GB × 2"
+                },
+                {
+                  "small": "카드당 95.6GiB"
+                },
+                {
+                  "main": "카드당 약 94GiB",
+                  "small": "두 카드는 합쳐지지 않는다"
+                },
+                {
+                  "small": "166–179GiB · 카드당 83–89GiB"
+                },
+                {
+                  "main": "카드당 5.5–7GiB",
+                  "small": "KV 4GiB 설정은 OOM · 180만 토큰 풀"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "RTX PRO 6000 1장",
+                {
+                  "small": "96GB"
+                },
+                {
+                  "small": "95.6GiB"
+                },
+                "약 94GiB",
+                {
+                  "small": "4비트 불가 · 2비트 67.5GiB + RAM 6GiB"
+                },
+                {
+                  "small": "19GiB · INT4 KV 105만 토큰"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "DGX Station GB300",
+                {
+                  "small": "HBM 288GB"
+                },
+                {
+                  "small": "CUDA에 250.7GiB"
+                },
+                "약 253GB",
+                "182–191GB",
+                {
+                  "small": "약 87GB · FP8 KV 272만–593만 토큰"
+                }
+              ]
+            }
+          ],
+          "title": "표기 용량에서 실제로 남는 양",
+          "lead": "표기 용량에서 OS와 예약분을 빼고, 가중치를 올린 뒤 남는 양이 컨텍스트와 캐시에 쓰인다.",
+          "sourceIds": [
+            "s028",
+            "s024",
+            "s032",
+            "s013",
+            "s033",
+            "s008",
+            "s029",
+            "s036"
+          ]
+        },
+        {
+          "type": "pair",
+          "blocks": [
+            {
+              "type": "list",
+              "title": "Mac에서 실제로 걸리는 것",
+              "items": [
+                "macOS는 GPU가 고정할 수 있는 메모리를 기본 약 75%로 제한한다. 4비트 GLM은 183–191GiB를 고정해야 해서 기본값으로는 로드가 실패하거나 속도가 7–107 tok/s로 흔들린다.",
+                "테스터들은 iogpu.wired_limit_mb를 225,000–245,760으로 올려 쓴다.",
+                "한계 근처에서는 메모리 압축이 123–145GiB까지 차오르거나, 데몬 약 300개가 강제 종료되거나, 커널 패닉이 난 사례가 있다.",
+                "KV 캐시는 FP8 기준 10만 토큰당 약 0.6–0.75GiB, 16비트는 1.3–1.5GiB다 (풀 크기에서 계산).",
+                "기본 상한 75%는 커뮤니티 자료 기준이다. Apple 문서에서는 확인하지 못했다."
+              ],
+              "sourceIds": [
+                "s028",
+                "s024",
+                "s035",
+                "s034"
+              ]
+            },
+            {
+              "type": "list",
+              "title": "Spark와 PRO 6000에서는",
+              "items": [
+                "Spark 2대는 256GB 한 덩어리가 아니다. NVIDIA 레시피도 두 노드가 하나의 평평한 풀처럼 동작하지 않는다고 적는다.",
+                "Spark는 통합 메모리라 가중치 오프로드가 의미가 없다. 헤드리스로 쓰면 디스플레이 예약 1.5GiB와 데스크톱 2–3GB가 돌아온다.",
+                "RTX PRO 6000 두 장도 풀이 합쳐지지 않는다. 각 카드가 제 몫의 가중치와 버퍼를 따로 들고 있어야 한다."
+              ],
+              "sourceIds": [
+                "s033",
+                "s032",
+                "s008"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "label": "영상",
+      "detail": "H3 · LTX-2.5 기준",
+      "eyebrow": "05 / VIDEO ON BIGGER BOXES",
+      "heading": "새 장비 어느 것도\n지금 5090보다 영상이 빠르지 않다.",
+      "lead": "LTX-2.5, H3, PAN 2, Kandinsky 6은 양자화로 이미 5090에서 돌아간다. 원본 H3 50스텝도 15분이면 된다. 안 되는 건 MAGI-2 Preview와 Cosmos 3 Super다.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "같은 H3를 돌리면",
+            "지금 RTX 5090",
+            "Mac 256GB",
+            "DGX Spark 2대",
+            "RTX PRO 6000 1장",
+            "PRO 6000 2장 · DGX Station"
+          ],
+          "rows": [
+            {
+              "cells": [
+                {
+                  "main": "증류 4–8스텝 · 768p 5초",
+                  "small": "지금 쓰는 방식"
+                },
+                {
+                  "status": "ok",
+                  "label": "기준",
+                  "main": "35–52초",
+                  "small": "NVFP4"
+                },
+                {
+                  "status": "ok",
+                  "label": "느림",
+                  "main": "142초",
+                  "small": "MLX 6스텝"
+                },
+                {
+                  "status": "ok",
+                  "label": "느림",
+                  "main": "292초",
+                  "small": "FastH3 분할"
+                },
+                {
+                  "status": "ok",
+                  "label": "비슷",
+                  "main": "33–37초"
+                },
+                {
+                  "status": "ok",
+                  "label": "가장 빠름",
+                  "main": "7–11초",
+                  "small": "DGX Station"
+                }
+              ],
+              "tone": "own"
+            },
+            {
+              "cells": [
+                "768p 10초",
+                {
+                  "status": "na",
+                  "label": "실측 없음",
+                  "small": "15초는 청크 어텐션으로 518초"
+                },
+                {
+                  "status": "alt",
+                  "label": "8초 클립",
+                  "main": "364–709초"
+                },
+                {
+                  "status": "alt",
+                  "label": "720p 20스텝",
+                  "main": "23분"
+                },
+                {
+                  "status": "ok",
+                  "label": "한 번에",
+                  "main": "41–87초",
+                  "small": "피크 79.6GB"
+                },
+                {
+                  "status": "ok",
+                  "label": "한 번에",
+                  "main": "18–28초",
+                  "small": "DGX Station"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "원본 BF16 · 50스텝 · 5초",
+                {
+                  "status": "alt",
+                  "label": "블록 오프로드",
+                  "main": "약 15분",
+                  "small": "디노이즈 889초 · VRAM 11GB + RAM 40GB"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "alt",
+                  "label": "FP8로",
+                  "main": "1,650초"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "ok",
+                  "label": "전부 VRAM",
+                  "main": "285초 / 117–126초",
+                  "small": "2장 / Station"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "1080p급 10초",
+                {
+                  "status": "alt",
+                  "label": "패치 필요",
+                  "main": "11분 50초",
+                  "small": "2K 리젠은 5초에 4분 10초"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                }
+              ]
+            }
+          ],
+          "title": "지금 5090에서 돌리는 H3를 기준으로",
+          "lead": "5090에 맞춘 H3는 보통 pruned NVFP4·INT8 가중치에 4~8스텝 증류를 붙인 구성이다. 같은 H3를 다른 장비에서 돌리면 무엇이 달라지는지 본다.",
+          "sourceIds": [
+            "s048",
+            "s055",
+            "s054",
+            "s049",
+            "s050",
+            "s051",
+            "s053",
+            "s065",
+            "s056"
+          ]
+        },
+        {
+          "type": "pair",
+          "blocks": [
+            {
+              "type": "bars",
+              "title": "MiniMax H3 · 1344×768 · 5초",
+              "unit": "몇 스텝 증류 · 초 · 낮을수록 빠름",
+              "max": 360,
+              "items": [
+                {
+                  "name": "RTX PRO 6000",
+                  "display": "33–37초",
+                  "group": "pro",
+                  "small": "NVFP4 · 8스텝",
+                  "value": 34.5,
+                  "note": "FastH3 Trim 32.5초 / V2 36.5초 (warm, 오디오 포함). 10초 클립도 41–87초, 피크 79.6GB"
+                },
+                {
+                  "name": "RTX 5090 (보유)",
+                  "display": "35–52초",
+                  "group": "own",
+                  "small": "NVFP4 · 4–8스텝",
+                  "value": 38.6,
+                  "note": "FastH3 35.4–38.6초 (warm) · ComfyUI 4스텝 41.5초 warm / 51.5초 cold"
+                },
+                {
+                  "name": "Mac 256GB",
+                  "display": "142초",
+                  "group": "mac",
+                  "small": "MLX 최적화 · 6스텝",
+                  "value": 142,
+                  "note": "M5 Ultra 256GB 1366×768 6스텝 142초 (기본 236초). 앱 사용자 중앙값은 96GB 모델에서 500초"
+                },
+                {
+                  "name": "DGX Spark 2대",
+                  "display": "292초",
+                  "group": "spark",
+                  "small": "FastH3 · 분할",
+                  "value": 292,
+                  "note": "FastH3 2대 292초 (같은 글의 1대 374초). ComfyUI fp8 20스텝은 538–565초"
+                },
+                {
+                  "name": "DGX Spark 1대",
+                  "display": "340초",
+                  "group": "spark",
+                  "small": "FastH3 · 8스텝",
+                  "value": 340,
+                  "note": "FastH3 Trim 8스텝 340초 · ComfyUI 4스텝은 230초"
+                }
+              ],
+              "legend": [
+                {
+                  "group": "pro",
+                  "label": "RTX PRO 6000"
+                },
+                {
+                  "group": "own",
+                  "label": "RTX 5090 (보유)"
+                },
+                {
+                  "group": "mac",
+                  "label": "Mac"
+                },
+                {
+                  "group": "spark",
+                  "label": "DGX Spark"
+                }
+              ],
+              "note": "H3 공개 가중치 라이선스는 대한민국을 적용 지역에서 제외한다.",
+              "sourceIds": [
+                "s048",
+                "s055",
+                "s052",
+                "s047"
+              ]
+            },
+            {
+              "type": "list",
+              "title": "큰 장비가 H3에서 바꾸는 것",
+              "items": [
+                "화질: 블라인드 투표에서 차이를 만든 건 양자화가 아니라 스텝을 줄이는 방식이었다. 기본 4스텝 Turbo LoRA는 28스텝 원본보다 뚜렷이 낮았고, 8스텝 FastH3는 거의 같았고, 커뮤니티 6스텝 LoRA는 오히려 높았다.",
+                "\"pruned\" 파일은 사실상 무손실이다. 66GB를 40GB로 줄이면서 오차가 BF16 반올림보다 약 250배 작다.",
+                "원본 50스텝도 지금 5090에서 돌아간다. 큰 장비는 15분을 2~5분으로 줄여줄 뿐이다.",
+                "메모리가 실제로 바꾸는 건 길이다. 10~15초 클립을 패치 없이 한 번에 돌리는 건 96GB부터다."
+              ],
+              "sourceIds": [
+                "s063",
+                "s065",
+                "s066",
+                "s056"
+              ],
+              "jump": {
+                "tab": "quality",
+                "label": "스텝·증류·양자화별 화질 비교"
+              }
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "blocks": [
+            {
+              "type": "bars",
+              "title": "LTX-2.5 · 1280×704 · 5초",
+              "unit": "클립 1개 생성 시간 · 초 · 낮을수록 빠름",
+              "max": 110,
+              "items": [
+                {
+                  "name": "RTX PRO 6000",
+                  "display": "17초",
+                  "group": "pro",
+                  "small": "BF16 · 전부 VRAM",
+                  "value": 16.9,
+                  "note": "EcoHash 실측 16.9초 (Diffusers distilled 8+3, 오디오 포함, warm). 1920×1088 5초 40.5초, 10초 90초. Server Edition 카드 기준"
+                },
+                {
+                  "name": "RTX 5090 (보유)",
+                  "display": "29초",
+                  "group": "own",
+                  "small": "INT8",
+                  "value": 28.7,
+                  "note": "ai-muninn 실측 28.67초 (ComfyUI INT8, 8+3, 오디오 포함, 전체 흐름). 1280×736 10초는 48.75초"
+                },
+                {
+                  "name": "Mac 256GB · 80코어",
+                  "display": "30초",
+                  "group": "mac",
+                  "small": "최적화 팩",
+                  "value": 30.2,
+                  "note": "ComfyUI Apple Silicon 최적화 팩 30.18초 (8+3, warm 평균)"
+                },
+                {
+                  "name": "DGX Spark 2대",
+                  "display": "74–80초",
+                  "group": "spark",
+                  "small": "INT8 · 분할",
+                  "value": 77,
+                  "note": "DGX Monarch 80.1초 / 독립 재현 74.2초. 2대로 나눠도 1.28–1.30배"
+                },
+                {
+                  "name": "Mac 256GB · 64코어",
+                  "display": "92초",
+                  "group": "mac",
+                  "small": "기본 ComfyUI",
+                  "value": 92,
+                  "note": "fireside-labs 실측 92초 (ComfyUI INT8). 1920×1088 5초는 244초"
+                },
+                {
+                  "name": "DGX Spark 1대",
+                  "display": "96–102초",
+                  "group": "spark",
+                  "small": "INT8",
+                  "value": 99,
+                  "note": "DGX Monarch 102.3초 / 독립 재현 96.2초"
+                }
+              ],
+              "legend": [
+                {
+                  "group": "pro",
+                  "label": "RTX PRO 6000"
+                },
+                {
+                  "group": "own",
+                  "label": "RTX 5090 (보유)"
+                },
+                {
+                  "group": "mac",
+                  "label": "Mac"
+                },
+                {
+                  "group": "spark",
+                  "label": "DGX Spark"
+                }
+              ],
+              "sourceIds": [
+                "s041",
+                "s040",
+                "s045",
+                "s046",
+                "s044"
+              ]
+            },
+            {
+              "type": "list",
+              "title": "LTX-2.5가 한국에서 주력인 이유",
+              "items": [
+                "H3와 그 파생 모델은 라이선스가 대한민국을 제외한다. 공개 가중치 중 한국에서 공개용으로 쓸 수 있는 상위 모델이 LTX-2.5다.",
+                "지금 5090에서 1080p 10초까지 한 번에 돌아간다. 가중치 스트리밍은 10~25% 느려질 뿐 결과 픽셀은 같다.",
+                "96GB 카드는 원본 정밀도로 1080p 10초를 90초에 만든다. Mac은 720p 30~92초, 1080p 5초 244초다."
+              ],
+              "sourceIds": [
+                "s047",
+                "s042",
+                "s041",
+                "s046"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "media",
+          "title": "같은 프롬프트로 나란히 보기",
+          "lead": "외부 제작자의 비교 영상이다. 미리보기 한 장만 싣고 영상은 원문에서 본다.",
+          "items": [
+            {
+              "title": "같은 프롬프트, 여섯 모델",
+              "creator": "Gradually.ai",
+              "url": "https://www.gradually.ai/en/ai-video-model-comparison/",
+              "poster": "/assets/articles/local-ai-hardware/poster-same-prompt-six-models.webp",
+              "posterAlt": "빗길을 달리는 자전거 배달원 장면을 여섯 모델이 생성한 결과의 미리보기. 윗줄 LTX-2.5, MiniMax H3, Wan 2.2. 아랫줄 HunyuanVideo 1.5, Seedance 2.5, Veo 3.1",
+              "caption": "윗줄 LTX-2.5 · MiniMax H3 · Wan 2.2 A14B, 아랫줄 HunyuanVideo 1.5 · Seedance 2.5 · Veo 3.1",
+              "conditions": "같은 프롬프트, 첫 결과, 재시도 없음. 게시자가 1280×720 · 5초로 맞춘 클립이고 각 사 API에서 생성했다. 로컬 양자화 결과와는 다를 수 있다.",
+              "watch": [
+                "두 손이 핸들에 계속 있는가",
+                "자전거 형태와 우산의 움직임이 물리적으로 맞는가",
+                "공개 모델(윗줄)과 비공개 모델(아랫줄 오른쪽 둘)의 차이"
+              ]
+            },
+            {
+              "title": "RTX 5090 한 장에서 LTX-2.5 vs MiniMax H3",
+              "creator": "Chris Perkles",
+              "url": "https://chrisperkles.at/en/blog/2026-08-minimax-h3-vs-ltx-2-5",
+              "poster": "/assets/articles/local-ai-hardware/poster-rtx5090-ltx25-vs-h3.webp",
+              "posterAlt": "알프스 헤어핀 도로를 달리는 자동차 장면. 왼쪽 LTX-2.5, 오른쪽 MiniMax H3",
+              "caption": "왼쪽 LTX-2.5 distilled NVFP4, 오른쪽 MiniMax H3",
+              "conditions": "ComfyUI, 같은 프롬프트와 시드, 1024×576 · 20스텝. 클립당 중앙값은 LTX-2.5 105초, H3 220초.",
+              "watch": [
+                "카메라가 지시대로 뒤에서 따라가는가",
+                "같은 장비에서 걸린 시간 차이 (약 2배)"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "s037",
+            "s038"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "모델",
+            "32GB · 지금 RTX 5090",
+            "96GB · RTX PRO 6000",
+            "128GB 통합 · DGX Spark 1대",
+            "192GB · PRO 6000 2장",
+            "256GB 통합 · Mac M5 Ultra",
+            "256GB · DGX Spark 2대"
+          ],
+          "rows": [
+            {
+              "cells": [
+                {
+                  "main": "LTX-2.5",
+                  "small": "원본 71GB"
+                },
+                {
+                  "status": "ok",
+                  "label": "양자화로 가능",
+                  "main": "1080p 10초",
+                  "small": "INT8·NVFP4 · 20초는 3분할"
+                },
+                {
+                  "status": "ok",
+                  "label": "원본 그대로",
+                  "main": "1080p 10초 90초",
+                  "small": "BF16 전부 VRAM"
+                },
+                {
+                  "status": "ok",
+                  "label": "양자화",
+                  "main": "720p 5초 96초",
+                  "small": "4K 5초 574초"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "ok",
+                  "label": "가능",
+                  "main": "1080p 5초 244초",
+                  "small": "20초는 3분할"
+                },
+                {
+                  "status": "ok",
+                  "label": "분할",
+                  "main": "720p 5초 74–80초",
+                  "small": "1대보다 1.3배"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "MiniMax H3",
+                  "small": "원본 144GB"
+                },
+                {
+                  "status": "alt",
+                  "label": "NVFP4 + 증류",
+                  "main": "768p 5초 35–52초",
+                  "small": "15초는 청크 어텐션 518초"
+                },
+                {
+                  "status": "ok",
+                  "label": "NVFP4 전부 VRAM",
+                  "main": "768p 10초 41–87초",
+                  "small": "피크 79.6GB"
+                },
+                {
+                  "status": "alt",
+                  "label": "FP8 필수",
+                  "main": "768p 5초 230–340초",
+                  "small": "원본은 135GiB라 불가"
+                },
+                {
+                  "status": "ok",
+                  "label": "원본 50스텝",
+                  "main": "768p 5초 285초",
+                  "small": "호스트 RAM 200GiB+"
+                },
+                {
+                  "status": "ok",
+                  "label": "MLX 포트",
+                  "main": "768p 8초 364–709초",
+                  "small": "커뮤니티"
+                },
+                {
+                  "status": "ok",
+                  "label": "FP8 50스텝",
+                  "main": "768p 5초 1,650초",
+                  "small": "증류는 292초"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "MAGI-2 Preview",
+                  "small": "원본 307GB"
+                },
+                {
+                  "status": "no",
+                  "label": "방법 없음",
+                  "small": "부분 오프로드 불가"
+                },
+                {
+                  "status": "alt",
+                  "label": "NVFP4 + 스텝 축소",
+                  "main": "1080p 10초 18분 31초",
+                  "small": "공식 100+5 대신 3+5스텝"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "ok",
+                  "label": "540p 100스텝",
+                  "main": "스텝당 11.7초",
+                  "small": "NVFP4 60–64GiB/장"
+                },
+                {
+                  "status": "no",
+                  "label": "포트 없음",
+                  "small": "원본이 256GB보다 크다"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "PAN 2",
+                  "small": "원본 86GB"
+                },
+                {
+                  "status": "ok",
+                  "label": "양자화로 가능",
+                  "main": "720p 5초 220–262초",
+                  "small": "10초 602–672초"
+                },
+                {
+                  "status": "ok",
+                  "label": "원본 + 오프로드",
+                  "main": "720p 10초 18분",
+                  "small": "호스트 RAM 156GiB"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "ok",
+                  "label": "원본 분할",
+                  "main": "720p 10초 10분"
+                },
+                {
+                  "status": "no",
+                  "label": "포트 없음"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "Cosmos 3 Super",
+                  "small": "원본 133GB"
+                },
+                {
+                  "status": "no",
+                  "label": "방법 없음",
+                  "small": "커뮤니티 NF4도 48GB부터"
+                },
+                {
+                  "status": "ok",
+                  "label": "FP8",
+                  "main": "720p 7.9초 590초"
+                },
+                {
+                  "status": "alt",
+                  "label": "FP8 · 매우 느림",
+                  "main": "4,887초",
+                  "small": "영상→영상 실측"
+                },
+                {
+                  "status": "ok",
+                  "label": "원본 분할",
+                  "main": "766초"
+                },
+                {
+                  "status": "no",
+                  "label": "포트 없음"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "Cosmos 3 Nano",
+                  "small": "원본 35GB"
+                },
+                {
+                  "status": "alt",
+                  "label": "원본 + CPU 오프로드",
+                  "main": "720p 7.9초 1,017초"
+                },
+                {
+                  "status": "ok",
+                  "label": "FP8",
+                  "main": "171–386초"
+                },
+                {
+                  "status": "ok",
+                  "label": "FP8",
+                  "main": "1,360–1,730초"
+                },
+                {
+                  "status": "na",
+                  "label": "필요 없음"
+                },
+                {
+                  "status": "alt",
+                  "label": "커뮤니티 MLX",
+                  "small": "M5 Ultra 실측 없음"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "Kandinsky 6.0 Pro",
+                  "small": "원본 81–90GB"
+                },
+                {
+                  "status": "ok",
+                  "label": "블록 오프로드",
+                  "main": "Full HD 5초 270초",
+                  "small": "NVFP4는 31% 더 빠르다"
+                },
+                {
+                  "status": "ok",
+                  "label": "전부 VRAM 72.8GiB",
+                  "small": "증류 실측 없음"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                },
+                {
+                  "status": "no",
+                  "label": "Lite만 포트"
+                },
+                {
+                  "status": "na",
+                  "label": "실측 없음"
+                }
+              ]
+            }
+          ],
+          "title": "메모리별로 어디까지 돌아가나",
+          "lead": "H3는 768p, PAN 2와 Cosmos 3는 720p가 최대라서 각 모델의 기본 해상도로 적었다.",
+          "sourceIds": [
+            "s042",
+            "s041",
+            "s043",
+            "s053",
+            "s049",
+            "s050",
+            "s051",
+            "s054",
+            "s057",
+            "s058",
+            "s059",
+            "s060",
+            "s061",
+            "s062"
+          ],
+          "notes": [
+            "LTX-2.5 32GB: Lightricks 공식 표에서 720p 10초는 한 번에, 1080p 10초는 가중치 스트리밍으로 한 번에, 1080p 20초는 3분할, 4K 10초는 7분할(약 26분).",
+            "MAGI-2 Preview 96GB: 피크 87.9–90.2GiB, 호스트 RAM 64GB 여유 필요. 가중치 상대 오차 8.1–8.4%(FP8은 2.6%)이고 품질은 업로더 육안 평가뿐이다.",
+            "PAN 2 32GB: NVFP4 피크 20.4GB / INT8 30.1GB. 원본 대비 LPIPS는 INT8 0.100, NVFP4 0.205."
+          ],
+          "compact": true
+        },
+        {
+          "type": "table",
+          "columns": [
+            "모델",
+            "32GB에서 막히는 것",
+            "가장 좋은 대안",
+            "치르는 값"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "LTX-2.5",
+                "원본(71GB), 720p 15초 한 번에",
+                "공식 INT8/NVFP4 + 가중치 스트리밍, 긴 클립은 분할 창",
+                "720p 5초 29초. 1080p 20초는 3분할, 4K 10초는 약 26분"
+              ]
+            },
+            {
+              "cells": [
+                "MiniMax H3",
+                "원본을 VRAM에 전부, 10초 이상",
+                "NVFP4 + 8스텝 증류(4스텝보다 화질 손실이 작다). 길게는 청크 어텐션, 원본이 필요하면 블록 오프로드",
+                "5초 35–52초, 15초 518초, 원본 50스텝은 약 15분. 한국은 라이선스 제외"
+              ]
+            },
+            {
+              "cells": [
+                "PAN 2",
+                "원본(86GB)",
+                "화질 우선은 INT8, 속도 우선은 NVFP4",
+                "원본 대비 LPIPS 0.100 / 0.205. 5초 262초 / 220초"
+              ]
+            },
+            {
+              "cells": [
+                "Kandinsky 6.0 Pro",
+                "전부 VRAM(72.8GiB)",
+                "블록 오프로드 또는 NVFP4, Full HD는 업스케일 패스",
+                "Full HD 5초 270초"
+              ]
+            },
+            {
+              "cells": [
+                "Cosmos 3 Nano",
+                "FP8 실측 없음",
+                "원본 + CPU 오프로드 (RAM 128GB급)",
+                "7.9초 클립에 1,017초"
+              ]
+            },
+            {
+              "cells": [
+                "MAGI-2 Preview · Cosmos 3 Super",
+                "32GB 경로 자체가 없다",
+                "96GB 카드: MAGI-2는 NVFP4 + 3+5스텝, Cosmos 3 Super는 FP8",
+                "1080p 10초 18분 31초. 공식 스텝의 품질은 워크스테이션 실측이 없다"
+              ]
+            }
+          ],
+          "title": "5090에서 안 돌아갈 때 최적 대안",
+          "sourceIds": [
+            "s042",
+            "s053",
+            "s065",
+            "s058",
+            "s062",
+            "s061",
+            "s057",
+            "s060"
+          ],
+          "notes": [
+            "한 장비에서 여러 클립을 동시에 생성한 공개 실측은 없다. 확인한 서버들은 클립을 하나씩 대기열로 처리한다."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "모델",
+            "크기",
+            "원본 파일",
+            "가장 작은 실용 양자화",
+            "기본 출력",
+            "소리",
+            "화질 순위 (AA T2V Elo)",
+            "한국에서 사용"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "LTX-2.5",
+                {
+                  "small": "22B + Gemma 4 12B"
+                },
+                "71GB",
+                {
+                  "small": "NVFP4 37GB · INT8 40GB"
+                },
+                {
+                  "small": "16:9 · 최대 4K(분할) · 5·10초 · 24fps"
+                },
+                "있음",
+                "938",
+                {
+                  "status": "ok",
+                  "label": "가능",
+                  "small": "연매출 $10M(약 135억 원) 미만 무료"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "MiniMax H3",
+                {
+                  "small": "33B + Qwen3-VL 32B"
+                },
+                "144GB",
+                {
+                  "small": "NVFP4 33.5GiB · INT8 DiT 21GB + 인코더 27GB"
+                },
+                {
+                  "small": "1344×768 · 4–15초 · 24fps"
+                },
+                "있음",
+                {
+                  "main": "1164"
+                },
+                {
+                  "status": "no",
+                  "label": "라이선스 제외",
+                  "small": "한국·미국·EU·영국"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "MAGI-2 Preview",
+                {
+                  "small": "114B + Qwen3.5 27B"
+                },
+                "307GB",
+                {
+                  "small": "NVFP4 DiT 72GB + 리파이너 13.5GB"
+                },
+                {
+                  "small": "10초 고정 · 896×512 초안 → 1920×1088"
+                },
+                "있음",
+                "1040",
+                {
+                  "status": "ok",
+                  "label": "Apache-2.0"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "PAN 2",
+                {
+                  "small": "29.2B + Qwen3.5 9B"
+                },
+                "86GB",
+                {
+                  "small": "NVFP4 27GB · INT8 38GB"
+                },
+                {
+                  "small": "1248×704 · 5·10·20초 · 24fps"
+                },
+                "없음",
+                "미등재",
+                {
+                  "status": "ok",
+                  "label": "Apache-2.0"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "Cosmos 3 Super",
+                "64B",
+                "133GB",
+                "FP8 70GB",
+                {
+                  "small": "최대 1280×720 · 7.9초 기준"
+                },
+                "선택",
+                "미등재",
+                {
+                  "status": "ok",
+                  "label": "OpenMDW"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "Cosmos 3 Nano",
+                "16B",
+                "35GB",
+                "FP8 21GB",
+                {
+                  "small": "최대 1280×720"
+                },
+                "선택",
+                "미등재",
+                {
+                  "status": "ok",
+                  "label": "OpenMDW"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "Kandinsky 6.0 Pro",
+                "29B",
+                "81–90GB",
+                "NVFP4 DiT 20GB",
+                {
+                  "small": "864×480 · 5초 · 업스케일로 Full HD"
+                },
+                "있음",
+                "미등재",
+                {
+                  "status": "ok",
+                  "label": "MIT"
+                }
+              ]
+            }
+          ],
+          "title": "모델 크기와 출력",
+          "sourceIds": [
+            "s039",
+            "s047"
+          ],
+          "notes": [
+            "Wan 3.0은 공개 가중치가 없다. 공개 가중치 1~3위는 H3와 H3 파생 모델이고 모두 같은 라이선스다."
+          ],
+          "compact": true
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "label": "화질은 어디서",
+      "detail": "스텝 · 증류 · 양자화",
+      "eyebrow": "06 / WHERE QUALITY IS LOST",
+      "heading": "화질은 양자화가 아니라\n스텝을 줄이는 방식에서 갈린다.",
+      "lead": "양자화는 같은 품질의 다른 장면을 만든다. 원본 H3 50스텝도 지금 5090에서 돌아가므로(5초에 약 15분), 큰 장비를 사기 전에 그 결과를 직접 볼 수 있다.",
+      "blocks": [
+        {
+          "type": "flow",
+          "title": "영상 한 편이 만들어지는 순서",
+          "items": [
+            {
+              "title": "1. 프롬프트 읽기",
+              "body": "텍스트 인코더",
+              "small": "H3는 Qwen3-VL 32B, LTX는 Gemma 4 12B. 한 번만 실행",
+              "reduce": "인코더 양자화"
+            },
+            {
+              "title": "2. 노이즈 걷어내기",
+              "body": "트랜스포머(DiT)를 스텝 수만큼 반복",
+              "small": "시간과 메모리의 대부분",
+              "reduce": "스텝 증류 · 양자화 · 오프로드 · 캐시"
+            },
+            {
+              "title": "3. 키우기",
+              "body": "업스케일러·리파이너",
+              "small": "LTX 8+3, MAGI-2 초안+리파인",
+              "reduce": "낮은 해상도로 초안"
+            },
+            {
+              "title": "4. 픽셀로 풀기",
+              "body": "VAE 디코더",
+              "small": "긴·큰 영상에서 메모리 피크",
+              "reduce": "타일 디코드 · 가벼운 디코더"
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "blocks": [
+            {
+              "type": "bars",
+              "title": "H3: 스텝을 줄이는 방식별 화질",
+              "unit": "28스텝 원본과 블라인드 대결에서 선택된 비율 · 텍스트→영상 · 50%가 동률",
+              "max": 60,
+              "items": [
+                {
+                  "name": "커뮤니티 6스텝 LoRA",
+                  "display": "54–55%",
+                  "group": "plain",
+                  "small": "larryvrh v4 · Parasyte",
+                  "value": 55.5,
+                  "note": "Elo +27~+38 (이미지→영상 +62~+68). 같은 프롬프트·같은 시드 노이즈, 1344×768 5초"
+                },
+                {
+                  "name": "LightX2V 8스텝 v1.0",
+                  "display": "51%",
+                  "group": "plain",
+                  "small": "네이티브 해상도 파일",
+                  "value": 50.6,
+                  "note": "Elo +4 (이미지→영상 +48)"
+                },
+                {
+                  "name": "28스텝 원본",
+                  "display": "50%",
+                  "group": "own",
+                  "small": "기준",
+                  "value": 50,
+                  "note": "MiniMax H3 base 28스텝, Elo 1057"
+                },
+                {
+                  "name": "FastH3 8스텝 V2",
+                  "display": "47%",
+                  "group": "own",
+                  "small": "5090 포팅에서 흔한 구성",
+                  "value": 47.2,
+                  "note": "Elo −20, 신뢰구간이 원본과 겹친다 (1,978표)"
+                },
+                {
+                  "name": "MiniMax H3-Max API",
+                  "display": "45%",
+                  "group": "plain",
+                  "small": "제조사 호스팅",
+                  "value": 45.1,
+                  "note": "Elo −34 (이미지→영상은 +37). 자체 노이즈 사용"
+                },
+                {
+                  "name": "FastH3 v1 4스텝",
+                  "display": "38%",
+                  "group": "plain",
+                  "value": 37.9,
+                  "note": "Elo −86"
+                },
+                {
+                  "name": "기본 4스텝 Turbo LoRA",
+                  "display": "37%",
+                  "group": "own",
+                  "small": "Comfy 기본 제공 파일",
+                  "value": 36.6,
+                  "note": "Elo −95 (413표, 구간이 넓다) · 이미지→영상 −44 (3,261표)"
+                },
+                {
+                  "name": "3스텝 (TaoMate)",
+                  "display": "30%",
+                  "group": "plain",
+                  "value": 29.5,
+                  "note": "Elo −151"
+                }
+              ],
+              "legend": [
+                {
+                  "group": "own",
+                  "label": "RTX 5090 (보유)"
+                }
+              ],
+              "note": "비율은 Elo 차이에서 계산했다. 총 59,064표. 기준이 50스텝이 아니라 28스텝이고, 양자화는 비교하지 않았다. 보라색은 기준과 5090에서 흔히 쓰는 구성이다.",
+              "sourceIds": [
+                "s063",
+                "s064"
+              ]
+            },
+            {
+              "type": "bars",
+              "title": "LTX-2.5: 양자화별로 원본과 달라지는 정도",
+              "unit": "BF16 대비 LPIPS · 낮을수록 원본에 가깝다",
+              "max": 0.6,
+              "items": [
+                {
+                  "name": "측정 바닥",
+                  "display": "0.265",
+                  "group": "own",
+                  "small": "같은 BF16을 컴파일만 바꿔 실행",
+                  "value": 0.265,
+                  "note": "양자화를 하지 않아도 이만큼 달라진다. 이보다 낮은 값은 구분할 수 없다."
+                },
+                {
+                  "name": "GGUF Q8_0 · 23GB",
+                  "display": "0.242",
+                  "group": "plain",
+                  "value": 0.242,
+                  "note": "PSNR 21.6dB"
+                },
+                {
+                  "name": "INT8 ConvRot · 21.5GB",
+                  "display": "0.265",
+                  "group": "plain",
+                  "small": "공식 양자화",
+                  "value": 0.265,
+                  "note": "PSNR 20.2dB · 바닥과 같다"
+                },
+                {
+                  "name": "GGUF Q6_K · 18GB",
+                  "display": "0.274",
+                  "group": "plain",
+                  "value": 0.274
+                },
+                {
+                  "name": "GGUF Q4_K_M · 14GB",
+                  "display": "0.352",
+                  "group": "plain",
+                  "value": 0.352,
+                  "note": "PSNR 18.1dB"
+                },
+                {
+                  "name": "FP8 · 19GB",
+                  "display": "0.366",
+                  "group": "plain",
+                  "value": 0.366,
+                  "note": "8비트 중 가장 약하다. Comfy-Org도 INT8을 못 쓸 때만 권장"
+                },
+                {
+                  "name": "GGUF Q2_K · 8.5GB",
+                  "display": "0.567",
+                  "group": "plain",
+                  "value": 0.567,
+                  "note": "화면 전체에 뿌연 막이 낀다는 리뷰"
+                }
+              ],
+              "legend": [
+                {
+                  "group": "own",
+                  "label": "RTX 5090 (보유)"
+                }
+              ],
+              "note": "같은 시드에서 생성기가 작은 수치 차이를 다른 장면으로 키우기 때문에, 바닥(보라색)보다 뚜렷이 나쁠 때만 의미가 있다.",
+              "sourceIds": [
+                "s068",
+                "s069"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "media",
+          "title": "눈으로 보기",
+          "lead": "외부 테스터의 같은 시드 비교다. 미리보기 한 장만 싣고 영상은 원문에서 본다.",
+          "items": [
+            {
+              "title": "RTX 5090에서 원본 H3: 6스텝 vs 50스텝 × 정밀도",
+              "creator": "yitongl",
+              "url": "https://huggingface.co/yitongl/minimax-h3-deltaquant-nvfp4",
+              "poster": "/assets/articles/local-ai-hardware/poster-h3-steps-vs-precision.webp",
+              "posterAlt": "침대 옆 고양이 장면 여섯 칸. 윗줄 6스텝은 어둡고 흐리고 아랫줄 50스텝은 선명하다. 가로로는 BF16, 4비트 두 가지",
+              "caption": "윗줄 6스텝, 아랫줄 50스텝. 왼쪽부터 BF16 · 4비트 A · 4비트 B",
+              "conditions": "원본 H3 33B(증류 없음), RTX 5090 한 장, 같은 시드, 1344×768 · 5초. BF16은 블록 오프로드로 실행했다.",
+              "watch": [
+                "세로 방향(스텝): 6스텝은 어둡고 흐리다",
+                "가로 방향(정밀도): 구도만 다르고 선명도는 같다"
+              ]
+            },
+            {
+              "title": "원본 H3 50스텝 vs 압축 H3 몇 스텝",
+              "creator": "MiniMax-H3-Tiny 프로젝트",
+              "url": "https://fuyi25.github.io/MiniMax-H3-Tiny/",
+              "poster": "/assets/articles/local-ai-hardware/poster-h3-full-vs-flash.webp",
+              "posterAlt": "갑옷 입은 호랑이 장군 장면 세 칸. 왼쪽 원본 H3 50스텝, 가운데 HyperFlow H3 Flash 8스텝, 오른쪽 4스텝",
+              "caption": "왼쪽 원본 H3 33B 50스텝 · 가운데 HyperFlow H3 Flash 14B 8스텝 · 오른쪽 4스텝",
+              "conditions": "같은 프롬프트·참조·시드. 가운데와 오른쪽은 블록을 줄이고 INT8로 양자화한 압축 모델이다. 작은 웹 인코딩이라 미세한 세부는 판단하기 어렵다.",
+              "watch": [
+                "구도는 달라지지만 뚜렷한 화질 손실이 보이는가"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "s065",
+            "s081"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "모델",
+            "바꾼 것",
+            "결과",
+            "누가"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "MiniMax H3",
+                "BF16 vs 4비트 NVFP4 · 50스텝 · RTX 5090",
+                "블라인드로 구분 불가. 구도만 다르다. 3개 장면 중 하나는 4비트가 약간 부드럽다",
+                "독립 테스터"
+              ]
+            },
+            {
+              "cells": [
+                "MiniMax H3",
+                "BF16 vs INT8 ConvRot · 같은 시드 · M5 Ultra",
+                "일관된 BF16 우위 없음. INT8이 26% 빠르다",
+                "독립 테스터"
+              ]
+            },
+            {
+              "cells": [
+                "MiniMax H3",
+                "INT8 ConvRot vs FP8",
+                "원본과의 유사도 0.989 대 0.958 (바닥 0.994)",
+                "양자화 제작자"
+              ]
+            },
+            {
+              "cells": [
+                "PAN 2",
+                "INT8 · NVFP4 보정 · NVFP4 단순 반올림",
+                "LPIPS 0.100 / 0.205 / 0.283",
+                "양자화 제작자"
+              ]
+            },
+            {
+              "cells": [
+                "LTX-2.5",
+                "증류 8+3 vs 원본 dev 40스텝",
+                "원본이 일관되게 낫지 않다. 289초 대 73초",
+                "독립 테스터"
+              ]
+            },
+            {
+              "cells": [
+                "LTX-2.5",
+                "Fast vs Pro (블라인드 아레나)",
+                "938 대 932 Elo, 차이 없음",
+                "Artificial Analysis"
+              ]
+            },
+            {
+              "cells": [
+                "Kandinsky 6 Pro",
+                "50스텝 vs 증류 10스텝",
+                "사람 평가 51% 대 49%",
+                "제조사"
+              ]
+            },
+            {
+              "cells": [
+                "Wan 2.2",
+                "20스텝 vs 4스텝 Lightning LoRA",
+                "판정 품질은 유지, 움직임 0.88 → 0.44 px/프레임",
+                "독립 테스터"
+              ]
+            },
+            {
+              "cells": [
+                "Wan 2.2",
+                "fp16 · fp8 · GGUF Q8~Q3",
+                "쓸 만한 클립 비율 87 · 83 · 84~87%, Q3만 77%",
+                "독립 테스터"
+              ]
+            },
+            {
+              "cells": [
+                "MAGI-2 Preview",
+                "공식 100+5스텝 vs 3+5스텝",
+                "품질 근거 없음. 증류 버전은 \"곧 공개\"",
+                "—"
+              ]
+            }
+          ],
+          "title": "다른 모델에서 확인된 것",
+          "sourceIds": [
+            "s065",
+            "s067",
+            "s066",
+            "s058",
+            "s039",
+            "s072",
+            "s070",
+            "s071",
+            "s057"
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "스텝 (sampling steps)",
+              "body": "노이즈에서 시작해 트랜스포머를 한 번 통과할 때마다 조금씩 깨끗해진다. 시간은 스텝 수에 거의 비례한다. 적은 스텝용으로 학습하지 않은 모델을 그냥 줄이면 어둡고 흐려진다.",
+              "effects": [
+                [
+                  "아끼는 것",
+                  "H3 768p 5초 · PRO 6000: 28스텝 280초 → 8스텝 90초 → 4스텝 45초"
+                ],
+                [
+                  "치르는 값",
+                  "원본 H3를 6스텝으로: 선명도 48 → 8.5"
+                ]
+              ],
+              "sourceIds": [
+                "s063",
+                "s065"
+              ]
+            },
+            {
+              "title": "스텝 증류 (Distilled · Turbo · Fast · Lightning)",
+              "body": "원본이 20~100스텝에 하던 일을 3~10스텝에 하도록 다시 학습한 모델이나 LoRA다. 스텝 수가 고정되고, 같은 시드라도 원본과 다른 장면이 나온다.",
+              "effects": [
+                [
+                  "아끼는 것",
+                  "H3 3~6배, Kandinsky 6 768초 → 175초"
+                ],
+                [
+                  "치르는 값",
+                  "방식마다 다르다. 어려운 동작·세부·소리가 약해지거나(FastH3 카드), 움직임이 절반으로 줄기도 한다(Wan 2.2)"
+                ]
+              ],
+              "sourceIds": [
+                "s073",
+                "s070",
+                "s076"
+              ]
+            },
+            {
+              "title": "CFG와 네거티브 프롬프트",
+              "body": "CFG는 스텝마다 모델을 두 번 돌려 프롬프트를 강하게 따르게 하는 기법이다. 증류 모델은 CFG 1로 돌아서 한 번만 계산하고, 네거티브 프롬프트는 무시된다.",
+              "effects": [
+                [
+                  "H3는 예외",
+                  "원본부터 CFG 증류 모델이라 잃는 게 없다"
+                ],
+                [
+                  "LTX-2.5 증류",
+                  "두 단계 모두 CFG 1. 올려도 좋아지지 않는다"
+                ]
+              ],
+              "sourceIds": [
+                "s077",
+                "s075"
+              ]
+            },
+            {
+              "title": "양자화 (BF16 · FP8 · INT8 · NVFP4 · GGUF)",
+              "body": "가중치를 더 적은 비트로 저장한다. BF16이 원본이고, INT8 ConvRot은 절반, NVFP4는 약 4.5비트로 1/3.6 크기다. NVFP4는 RTX 50·PRO 6000·Spark에서만 빠르다. GGUF는 Mac에서도 돌지만 더 느리다.",
+              "effects": [
+                [
+                  "아끼는 것",
+                  "H3 40GB → 21GB(INT8) → 12GiB(NVFP4)"
+                ],
+                [
+                  "치르는 값",
+                  "같은 품질의 다른 장면. 망가지는 건 Q2·Q3, 보정 없는 4비트"
+                ]
+              ],
+              "sourceIds": [
+                "s066",
+                "s078",
+                "s074"
+              ]
+            },
+            {
+              "title": "pruned · Trim · Tiny",
+              "body": "이름은 비슷하지만 다르다. Comfy의 pruned H3는 타임스텝 전용 계층을 표로 바꾼 것이라 결과가 같다. FastH3 Trim과 H3-Tiny는 50개 블록 중 8개를 실제로 뺀다.",
+              "effects": [
+                [
+                  "pruned",
+                  "66GB → 40GB, 오차 1.45e-5"
+                ],
+                [
+                  "Trim",
+                  "복잡한 장면에서 세부가 줄 수 있다 (제작자)"
+                ]
+              ],
+              "sourceIds": [
+                "s066",
+                "s048",
+                "s081"
+              ]
+            },
+            {
+              "title": "텍스트 인코더 양자화",
+              "body": "프롬프트를 읽는 언어 모델이 영상 모델보다 큰 경우가 많다. 한 번만 실행되므로 메모리와 로딩 시간을 아끼고 생성 시간은 그대로다.",
+              "effects": [
+                [
+                  "아끼는 것",
+                  "H3 인코더 51.5GB → 27GB → 15.7GB"
+                ],
+                [
+                  "치르는 값",
+                  "프롬프트를 조금 다르게 읽는다. LPIPS 0.099, 드물게 인물 옷·역할이 바뀐다"
+                ]
+              ],
+              "sourceIds": [
+                "s083"
+              ]
+            },
+            {
+              "title": "가중치 스트리밍 · 블록 스왑 · 오프로드",
+              "body": "트랜스포머 일부만 GPU에 두고 나머지는 시스템 RAM에서 스텝마다 가져온다. VRAM을 RAM으로 바꾸는 방법이고, 결과는 같고 시간만 늘어난다. Mac·Spark는 메모리가 하나라 효과가 없다.",
+              "effects": [
+                [
+                  "LTX-2.5",
+                  "10~25% 느림, 픽셀 동일"
+                ],
+                [
+                  "H3 원본",
+                  "VRAM 11GB + RAM 40GB, 구현에 따라 889초 또는 1,902초"
+                ]
+              ],
+              "sourceIds": [
+                "s042",
+                "s065"
+              ]
+            },
+            {
+              "title": "VAE 타일 · 청크 어텐션",
+              "body": "타일 디코드는 픽셀로 푸는 단계를 조각내 메모리 피크를 낮춘다. 범용 타일러는 이음매가 보일 수 있다. 청크 어텐션은 같은 계산을 나눠 하는 것이라 결과가 정확히 같다.",
+              "effects": [
+                [
+                  "청크 어텐션",
+                  "5090에서 15초 H3가 OOM 대신 완료"
+                ],
+                [
+                  "가벼운 디코더",
+                  "H3 104초 → 1초, 머리카락·천·배경이 흐려진다"
+                ]
+              ],
+              "sourceIds": [
+                "s053",
+                "s074"
+              ]
+            },
+            {
+              "title": "2단계 생성 (초안 → 리파인)",
+              "body": "절반 해상도로 먼저 만들고 잠재 공간에서 키운 뒤 몇 스텝 더 돌려 세부를 채운다. LTX-2.5는 처음부터 이 방식(8+3스텝)으로 설계됐다.",
+              "effects": [
+                [
+                  "아끼는 것",
+                  "H3 초안 + LTX 리파인: 51.5초 → 40.3초"
+                ],
+                [
+                  "치르는 값",
+                  "강하게 걸면 얼굴이 다시 그려진다. 단순 업스케일과 달리 구도가 바뀔 수 있다"
+                ]
+              ],
+              "sourceIds": [
+                "s075",
+                "s079"
+              ]
+            },
+            {
+              "title": "캐시 가속 (TeaCache · MagCache · Spectrum)",
+              "body": "이웃한 스텝의 결과가 거의 같을 때 이전 계산을 재사용한다. 스텝이 많은 원본 모델에서만 효과가 있고, 몇 스텝 증류 모델에는 건너뛸 게 없다.",
+              "effects": [
+                [
+                  "아끼는 것",
+                  "1.6~2.7배 (Wan 2.1), H3에서는 1.3~1.4배"
+                ],
+                [
+                  "치르는 값",
+                  "원본 대비 LPIPS 0.10~0.24"
+                ]
+              ],
+              "sourceIds": [
+                "s080"
+              ]
+            },
+            {
+              "title": "길이 · 해상도",
+              "body": "트랜스포머는 압축된 프레임의 작은 조각마다 토큰 하나를 보고, 모든 토큰을 서로 비교한다. 그래서 비용이 토큰 수의 제곱으로 는다. 32GB에서는 계산보다 메모리가 먼저 막힌다.",
+              "effects": [
+                [
+                  "H3 768p",
+                  "5초 3.8만 토큰 → 15초 10.9만 토큰, 시간은 4배"
+                ],
+                [
+                  "5090 한계",
+                  "픽셀 1.41배에 시간 11.2배 (시스템 메모리로 넘칠 때)"
+                ]
+              ],
+              "sourceIds": [
+                "s082",
+                "s053"
+              ]
+            }
+          ],
+          "columns": 3,
+          "title": "용어"
+        },
+        {
+          "type": "steps",
+          "title": "내 5090에서 직접 비교하는 법",
+          "items": [
+            {
+              "title": "프롬프트 12~20개 고정",
+              "body": "대사 있는 얼굴, 손, 빠른 동작, 액체, 군중, 글자, 카메라 이동을 넣는다."
+            },
+            {
+              "title": "시드 3개 고정",
+              "body": "모든 설정에 같은 시드를 쓴다."
+            },
+            {
+              "title": "한 번에 하나만 바꾼다",
+              "body": "스텝 방식, 정밀도, 디코더를 따로 돌린다."
+            },
+            {
+              "title": "바닥부터 잰다",
+              "body": "품질과 무관한 변경(어텐션 백엔드)만으로 얼마나 달라지는지 먼저 확인한다."
+            },
+            {
+              "title": "라벨을 가리고 좌우를 섞어 본다",
+              "body": "소리 크기가 투표를 좌우하니 화면만 볼 때는 음소거한다."
+            },
+            {
+              "title": "기준 영상은 밤새 뽑는다",
+              "body": "원본 H3 BF16 50스텝은 5090에서 5초에 약 15분이다."
+            }
+          ],
+          "note": "같은 시드에서 정밀도만 바꿨을 때는 LPIPS·SSIM·PSNR로 원본과의 거리를 잴 수 있다. 스텝 수나 증류 모델이 바뀌면 다른 장면이 나오므로 이 지표는 의미가 없고, VBench 같은 무참조 지표나 블라인드 A/B를 써야 한다.",
+          "sourceIds": [
+            "s084",
+            "s085",
+            "s064"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spark-mac",
+      "label": "Spark vs Mac",
+      "detail": "확장 · CUDA · 파인튜닝",
+      "eyebrow": "07 / SAME 256GB, DIFFERENT MACHINES",
+      "heading": "Spark 두 대는 느리다.\n그럼 뭐가 좋은가?",
+      "lead": "CUDA 전용 모델이 돌아가고 4대까지 늘릴 수 있다. 파인튜닝은 기대만큼 빠르지 않다.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "항목",
+            "Mac Studio M5 Ultra 256GB",
+            "DGX Spark 2대 (256GB)",
+            "RTX PRO 6000 96GB 완본체"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "가격",
+                {
+                  "main": "1,629만",
+                  "small": "80코어 1,850만"
+                },
+                {
+                  "main": "1,916만",
+                  "small": "GX10 2대 + 케이블"
+                },
+                {
+                  "main": "3,147만",
+                  "small": "1장 · 2장은 7,100만"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "GLM-5.3-Flash 4비트",
+                {
+                  "status": "ok",
+                  "label": "가장 빠름",
+                  "main": "64–94 tok/s"
+                },
+                {
+                  "status": "ok",
+                  "label": "가능",
+                  "main": "37 tok/s"
+                },
+                {
+                  "status": "alt",
+                  "label": "2비트 · 3비트급",
+                  "main": "96 / 81 tok/s"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "CUDA 전용 영상 모델",
+                {
+                  "status": "no",
+                  "label": "없음",
+                  "small": "MAGI-2 · PAN 2 등"
+                },
+                {
+                  "status": "ok",
+                  "label": "실행",
+                  "small": "5090보다 느리다"
+                },
+                {
+                  "status": "ok",
+                  "label": "가장 빠름"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "영상 LoRA 학습",
+                {
+                  "status": "no",
+                  "label": "트레이너 제한"
+                },
+                {
+                  "status": "alt",
+                  "label": "가능하나 느림",
+                  "small": "5090의 1/3 속도"
+                },
+                {
+                  "status": "ok",
+                  "label": "80GB 설정 가능"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "확장",
+                {
+                  "status": "alt",
+                  "label": "Mac 추가",
+                  "small": "대당 1,629만"
+                },
+                {
+                  "status": "ok",
+                  "label": "4대까지",
+                  "small": "스위치 필요"
+                },
+                {
+                  "status": "alt",
+                  "label": "카드 추가",
+                  "small": "2장이면 4비트 165 tok/s"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "관리 부담",
+                {
+                  "status": "ok",
+                  "label": "낮음"
+                },
+                {
+                  "status": "alt",
+                  "label": "클러스터 · Arm"
+                },
+                {
+                  "status": "ok",
+                  "label": "일반 x86 PC"
+                }
+              ]
+            }
+          ],
+          "title": "세 후보를 항목별로"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "한 건씩은 1.4~3.4배 느리고, 8건을 동시에 넣으면 합계가 같아진다",
+              "body": "같은 테스터, 같은 GLM-5.3-Flash 4비트 기준이다. 긴 입력을 읽는 시간은 10~18% 차이다.",
+              "kicker": "Spark 2대가 Mac 256GB보다 많이 느린가",
+              "sourceIds": [
+                "s001"
+              ],
+              "versus": {
+                "a": {
+                  "label": "Mac 256GB",
+                  "group": "mac",
+                  "text": "94 tok/s · 131K 66초"
+                },
+                "b": {
+                  "label": "Spark 2대",
+                  "group": "spark",
+                  "text": "37 tok/s · 131K 75초"
+                }
+              }
+            },
+            {
+              "title": "Spark는 공식 4대까지. 2→4대에서 속도 1.5배, 컨텍스트 풀 4배",
+              "body": "4대부터는 200GbE 스위치가 필요한데 국내 두 모델 모두 품절이다. 작은 모델은 4대가 오히려 느렸다.",
+              "kicker": "나중에 확장할 수 있나",
+              "sourceIds": [
+                "s086",
+                "s014",
+                "s087",
+                "s088",
+                "s089"
+              ],
+              "versus": {
+                "a": {
+                  "label": "Mac 256GB",
+                  "group": "mac",
+                  "text": "Thunderbolt 5 RDMA로 4대 2.6~3.0배 (Apple 자체 수치). 한 대 추가 1,629만 원"
+                },
+                "b": {
+                  "label": "Spark 2대",
+                  "group": "spark",
+                  "text": "2대 추가 1,900만 원 + 스위치 265만 원. NVIDIA 도구는 4대까지"
+                }
+              }
+            },
+            {
+              "title": "Mac에 없는 영상 모델과 최적화 엔진이 돌아간다",
+              "body": "MAGI-2 Preview, PAN 2, Kandinsky 6 Pro, Cosmos 3 Super는 Mac 경로가 없다. NVFP4·Sol Engine·TensorRT·vLLM-Omni도 CUDA 전용이다. 단 Spark는 x86이 아니라 Arm이라 일부 휠과 Docker 이미지를 직접 빌드해야 한다.",
+              "kicker": "CUDA라서 좋은 점",
+              "sourceIds": [
+                "s095",
+                "s098"
+              ],
+              "versus": {
+                "a": {
+                  "label": "Mac 256GB",
+                  "group": "mac",
+                  "text": "인기 모델은 커뮤니티 MLX 포트 0~2일. 제조사 공식 지원은 LTX Desktop뿐"
+                },
+                "b": {
+                  "label": "Spark 2대",
+                  "group": "spark",
+                  "text": "출시 당일 제조사 빌드. onnxruntime-gpu 등은 소스 빌드"
+                }
+              }
+            },
+            {
+              "title": "Spark는 느려서 장점이 좁다",
+              "body": "같은 사람이 같은 영상 LoRA를 돌렸을 때 Spark는 5090보다 스텝당 3.2배 느렸다. NVIDIA가 홍보한 처리량은 사용자 재현에서 7~8배 낮게 나왔다. 32GB에 안 들어가는 작업(LTX-2.5 표준 설정 80GB, 70B QLoRA)을 밤새 돌리는 용도만 남는다. 같은 일을 PRO 6000 96GB가 더 빨리 한다.",
+              "kicker": "파인튜닝용으로 쓸 만한가",
+              "sourceIds": [
+                "s090",
+                "s091",
+                "s092",
+                "s094",
+                "s093"
+              ],
+              "versus": {
+                "a": {
+                  "label": "Mac 256GB",
+                  "group": "mac",
+                  "text": "공식 LTX 트레이너 실행 불가. M5 Ultra 학습 실측 없음"
+                },
+                "b": {
+                  "label": "Spark 2대",
+                  "group": "spark",
+                  "text": "Wan 2.2 5B LoRA 21.3초/스텝 (5090은 6.6초). FLUX.1 LoRA 3.4시간"
+                }
+              }
+            },
+            {
+              "title": "많이 쓰는 모델은 된다. 큰 최신 모델은 없다",
+              "body": "LTX-2.5, MiniMax H3, FLUX 3 Klein, Qwen-Image 2.1은 MLX로 돌아간다. H3 768p 5초 기준 M5 Ultra는 5090보다 약 4배 느리고 Spark 1대보다 2.4배 빠르다.",
+              "kicker": "Mac에 영상·이미지 모델이 잘 포팅돼 있나",
+              "sourceIds": [
+                "s055",
+                "s048"
+              ],
+              "versus": {
+                "a": {
+                  "label": "Mac 256GB",
+                  "group": "mac",
+                  "text": "H3 768p 5초 142초. LTX-2.5 720p 5초 30초"
+                },
+                "b": {
+                  "label": "Spark 2대",
+                  "group": "spark",
+                  "text": "H3 768p 5초 340초 (1대). 480p는 2대 분할로 1.6배"
+                }
+              }
+            },
+            {
+              "title": "한 모델을 나눠 돌리는 건 안 된다. 두 대가 역할을 나눈다",
+              "body": "llama.cpp RPC로 서로 다른 장비를 묶으면 디코드가 11→6 tok/s로 오히려 느려졌다. 실제로는 새 장비가 큰 LLM을 맡고, 5090은 영상·이미지와 작은 모델을 계속 맡는다. 같은 네트워크에 두기만 하면 된다.",
+              "kicker": "지금 5090과 묶어 쓸 수 있나",
+              "sourceIds": [
+                "s099",
+                "s100"
+              ]
+            },
+            {
+              "title": "Mac은 한 대, Spark 2대는 클러스터 관리가 따라온다",
+              "body": "DGX OS 커널 업데이트가 2대 클러스터의 RoCE 통신을 깨서 롤백한 사례가 있고, 지속 부하에서 전원이 꺼진다는 보고가 반복된다. NVIDIA는 개별 기기 문제로 보고 RMA로 처리한다.",
+              "kicker": "관리와 안정성",
+              "sourceIds": [
+                "s096",
+                "s097"
+              ],
+              "versus": {
+                "a": {
+                  "label": "Mac 256GB",
+                  "group": "mac",
+                  "text": "피크 약 300W. 조용하다. 일반 작업용으로도 쓴다"
+                },
+                "b": {
+                  "label": "Spark 2대",
+                  "group": "spark",
+                  "text": "2대 약 300W. 37.5dBA. Arm Linux, 주로 원격 접속"
+                }
+              }
+            }
+          ],
+          "columns": 2,
+          "title": "질문별 답"
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "label": "기다릴까",
+      "detail": "다음 Mac · 메모리 값",
+      "eyebrow": "08 / BUY NOW OR WAIT",
+      "heading": "6~12개월 기다려서\n얻을 하드웨어는 없다.",
+      "lead": "진짜 후속은 2028년이고, 그사이 위험은 가격과 재고다. Apple은 지난 9개월 사이 Mac 가격을 한 번 올렸고, 이전 모델의 512GB와 256GB 옵션을 판매 중에 없앴다.",
+      "blocks": [
+        {
+          "type": "pair",
+          "blocks": [
+            {
+              "type": "bars",
+              "title": "같은 메모리, 한 세대 뒤 가격",
+              "unit": "Mac Studio 한국 가격 · 만 원",
+              "max": 4000,
+              "items": [
+                {
+                  "name": "256GB · M3 Ultra (2025)",
+                  "display": "899만",
+                  "group": "plain",
+                  "small": "출시가",
+                  "value": 899,
+                  "note": "96GB 기본 659만 + 256GB 옵션 240만 (보관된 Apple 한국 페이지에서 합산)"
+                },
+                {
+                  "name": "256GB · M5 Ultra (2026)",
+                  "display": "1,629만",
+                  "group": "mac",
+                  "small": "현재가",
+                  "value": 1629,
+                  "note": "출시 후 10주간 변동 없음 (+81%). 메모리 옵션 GB당 1.5만 → 4.25만 원"
+                },
+                {
+                  "name": "512GB · M3 Ultra (2025)",
+                  "display": "1,484만",
+                  "group": "plain",
+                  "small": "출시가",
+                  "value": 1484,
+                  "note": "80코어 필수 구성 합산"
+                },
+                {
+                  "name": "512GB · M5 Ultra (2026)",
+                  "display": "3,805만",
+                  "group": "mac",
+                  "small": "현재가",
+                  "value": 3805,
+                  "note": "+156% · 256→512GB 옵션 GB당 7.6만 원"
+                }
+              ],
+              "legend": [
+                {
+                  "group": "mac",
+                  "label": "Mac"
+                }
+              ],
+              "note": "M3 Ultra 가격은 보관된 Apple 한국 옵션가를 합산한 값이다.",
+              "sourceIds": [
+                "s111",
+                "s105",
+                "s106"
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "세대",
+                "GPU 코어",
+                "메모리 대역폭",
+                "최대 메모리",
+                "LLM 답변 속도",
+                "입력 처리"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "M2 Ultra → M3 Ultra",
+                    "76 → 80",
+                    "800 → 819GB/s",
+                    "192 → 512GB",
+                    "−5%",
+                    "+9%"
+                  ]
+                },
+                {
+                  "cells": [
+                    "M3 Ultra → M5 Ultra",
+                    {
+                      "small": "80 → 80 · 코어마다 가속기 추가"
+                    },
+                    {
+                      "small": "819GB/s → 1.2TB/s · 실측 +50%"
+                    },
+                    "512GB 유지",
+                    {
+                      "main": "+42~66%"
+                    },
+                    {
+                      "main": "2.2~3.9배"
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "main": "M5 Ultra → M7 Ultra",
+                      "small": "루머"
+                    },
+                    "미공개",
+                    {
+                      "small": "미공개 · 기본 칩은 +57% 루머"
+                    },
+                    {
+                      "small": "최대 1.5TB 지원 · 실제 판매 여부 불명"
+                    },
+                    {
+                      "small": "1.3~1.6배 추정 (대역폭이 그만큼 오를 때)"
+                    },
+                    "미상"
+                  ]
+                }
+              ],
+              "title": "세대가 바뀔 때마다 얻은 것",
+              "sourceIds": [
+                "s102",
+                "s103",
+                "s104",
+                "s109"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "기다리는 기간",
+            "근거가 있는 것",
+            "추측인 것"
+          ],
+          "rows": [
+            {
+              "cells": [
+                {
+                  "main": "6개월",
+                  "small": "2027년 5월쯤"
+                },
+                "이 기간에 보도된 Mac Studio·Spark·RTX PRO 신제품이 없다. D램 계약가는 느려지지만 계속 오른다. 지금 주문도 11~12주가 걸린다.",
+                "M5 Ultra 256GB 가격이나 재고가 바뀔지. 출시 후 10주간은 그대로였다."
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "12개월",
+                  "small": "2027년 11월쯤"
+                },
+                "M7 Pro/Max가 2027년 말 MacBook Pro로 먼저 나온다는 보도. 128GB를 넘는 제품은 보도가 없다. TrendForce는 2027년 하반기 D램 가격 보합을 본다.",
+                "2027년 말 M7 Max Mac Studio, Apple의 가격 인하. 이번 주기에 Apple은 인상만 했다."
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "18개월 이상",
+                  "small": "2028년 중반~"
+                },
+                "M7 Ultra Mac Studio 2028년 상반기, 새 냉각 구조 (Bloomberg). Vera Rubin Spark(LPDDR6)도 2027~2028. TrendForce 기본 시나리오는 2028년 1분기부터 D램 하락.",
+                "1.5TB 구성이 실제로 나올지, 대역폭 향상, 더 싼 메모리. SK하이닉스는 2030년까지 공급 부족을 예상한다."
+              ]
+            }
+          ],
+          "title": "얼마나 기다리면 무엇이 달라지나",
+          "sourceIds": [
+            "s107",
+            "s108",
+            "s110",
+            "s101"
+          ],
+          "notes": [
+            "로드맵은 모두 Bloomberg 한 곳에서 나온 루머다.",
+            "미국 DGX Spark 128GB는 1년 사이 $3,999(약 540만 원)에서 약 $6,950(약 938만 원)이 됐다. 한국은 사전예약 715만 원에서 1,350만 원이 됐다.",
+            "RTX PRO 6000 후속은 발표가 없다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buy",
+      "label": "구매 · 읽는 법",
+      "detail": "한국 판매 페이지",
+      "eyebrow": "09 / WHERE TO BUY",
+      "heading": "어디서, 얼마에 사나.",
+      "lead": "세 후보 모두 한국에서 바로 주문할 수 있다. Mac은 출고까지 11~12주가 걸린다.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "제품",
+            "가격",
+            "재고·출고",
+            "구매 페이지"
+          ],
+          "rows": [
+            {
+              "cells": [
+                {
+                  "main": "Mac Studio M5 Ultra 64코어 GPU · 256GB · 1TB",
+                  "image": "/assets/articles/local-ai-hardware/mac-studio.webp",
+                  "imageAlt": "Mac Studio"
+                },
+                {
+                  "main": "1,629만 원",
+                  "small": "교육 1,491.9만"
+                },
+                "출고 11–12주",
+                {
+                  "links": [
+                    {
+                      "label": "Apple 한국",
+                      "url": "https://www.apple.com/kr/shop/buy-mac/mac-studio/m5-ultra-%EC%B9%A9-30%EC%BD%94%EC%96%B4-cpu-64%EC%BD%94%EC%96%B4-gpu-256gb-%EB%A9%94%EB%AA%A8%EB%A6%AC-1tb-%EC%A0%80%EC%9E%A5-%EC%9E%A5%EC%B9%98"
+                    },
+                    {
+                      "label": "교육 스토어",
+                      "url": "https://www.apple.com/kr-edu/shop/buy-mac/mac-studio/m5-ultra-%EC%B9%A9-30%EC%BD%94%EC%96%B4-cpu-64%EC%BD%94%EC%96%B4-gpu-256gb-%EB%A9%94%EB%AA%A8%EB%A6%AC-1tb-%EC%A0%80%EC%9E%A5-%EC%9E%A5%EC%B9%98"
+                    }
+                  ]
+                }
+              ],
+              "tone": "pick"
+            },
+            {
+              "cells": [
+                {
+                  "main": "Mac Studio M5 Ultra 80코어 GPU · 256GB · 1TB",
+                  "image": "/assets/articles/local-ai-hardware/mac-studio.webp",
+                  "imageAlt": "Mac Studio"
+                },
+                {
+                  "small": "1,850만 원 · 교육 1,690.8만"
+                },
+                "출고 11–12주",
+                {
+                  "links": [
+                    {
+                      "label": "Apple 한국",
+                      "url": "https://www.apple.com/kr/shop/buy-mac/mac-studio/m5-ultra-%EC%B9%A9-36%EC%BD%94%EC%96%B4-cpu-80%EC%BD%94%EC%96%B4-gpu-256gb-%EB%A9%94%EB%AA%A8%EB%A6%AC-1tb-%EC%A0%80%EC%9E%A5-%EC%9E%A5%EC%B9%98"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "ASUS Ascent GX10 128GB · 1TB",
+                  "small": "보증 1+2년",
+                  "image": "/assets/articles/local-ai-hardware/asus-ascent-gx10.webp",
+                  "imageAlt": "ASUS Ascent GX10"
+                },
+                {
+                  "main": "950만 원",
+                  "small": "11번가·옥션 936만"
+                },
+                "당일 출고",
+                {
+                  "links": [
+                    {
+                      "label": "컴퓨존",
+                      "url": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1294398"
+                    },
+                    {
+                      "label": "11번가",
+                      "url": "https://www.11st.co.kr/products/9482870732"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "GIGABYTE AI TOP ATOM 128GB · 2TB",
+                  "small": "보증 3년"
+                },
+                "988만 원",
+                "재고",
+                {
+                  "links": [
+                    {
+                      "label": "컴퓨존",
+                      "url": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1399217"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "MSI EdgeXpert 128GB · 4TB",
+                  "small": "보증 3년"
+                },
+                "1,155만 원",
+                "재고",
+                {
+                  "links": [
+                    {
+                      "label": "컴퓨존",
+                      "url": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1333864"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                "NVIDIA DGX Spark 128GB · 4TB 정식",
+                "1,350만 원",
+                "주문 가능",
+                {
+                  "links": [
+                    {
+                      "label": "하이마트",
+                      "url": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0073266448"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                "QSFP 케이블 (Spark 2대 연결)",
+                "15.5만 원",
+                "재고",
+                {
+                  "links": [
+                    {
+                      "label": "컴퓨존",
+                      "url": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1295045"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "main": "RTX PRO 6000 Max-Q 1장 완본체",
+                  "small": "Core Ultra 270K Plus · RAM 64GB · 2TB · 보증 3년",
+                  "image": "/assets/articles/local-ai-hardware/rtx-pro-6000-max-q.webp",
+                  "imageAlt": "RTX PRO 6000 Max-Q"
+                },
+                {
+                  "main": "3,147만 원"
+                },
+                "약 3일",
+                {
+                  "links": [
+                    {
+                      "label": "팝콘PC",
+                      "url": "https://www.popcornpc.co.kr/shop/system_detail.html?pd_no=112767"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                "Dell Pro Max T2 · PRO 6000 1장 · RAM 64GB",
+                "3,325만 원",
+                "가격비교 표시가",
+                {
+                  "links": [
+                    {
+                      "label": "에누리",
+                      "url": "https://price.enuri.com/catalog/147101966"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                "HP Z2 G1i · PRO 6000 1장 · RAM 64GB · 2TB",
+                "3,330만 원",
+                "가격비교 표시가",
+                {
+                  "links": [
+                    {
+                      "label": "에누리",
+                      "url": "https://price.enuri.com/catalog/143520917"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                "RTX PRO 6000 Max-Q 2장 완본체 · ECC 128GB",
+                "7,100만 원",
+                "주문제작 · 11월 30일 재확인 못 함",
+                {
+                  "links": [
+                    {
+                      "label": "G마켓",
+                      "url": "https://item.gmarket.co.kr/Item?goodsCode=4564732300"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "title": "한국 구매 페이지",
+          "lead": "2026년 11월 30일 판매 페이지 표시가다. 결제와 실제 출고는 확인하지 않았다. Apple 256GB 구성은 국내 공인 리셀러에 없고 Apple 스토어에서만 주문된다."
+        },
+        {
+          "type": "list",
+          "title": "이 자료를 읽는 법",
+          "items": [
+            "속도는 서로 다른 사람이 서로 다른 엔진·양자화로 잰 값이다. 같은 테스터의 직접 비교는 Tom's Hardware의 Mac 대 Spark 2대, FastH3의 5090·PRO 6000·Spark뿐이다.",
+            "Tom's Hardware 수치는 차트에서 직접 읽었고, 나머지는 원문 페이지에서 추출한 값이라 인용 전 링크 확인이 필요하다.",
+            "제작자가 직접 잰 수치는 독립 재현에서 더 낮게 나왔다 (Spark 2대 62 → 37 tok/s).",
+            "PRO 6000 영상 수치 일부는 Server Edition 기준이라 Max-Q에서는 더 느릴 수 있다.",
+            "원본 H3 50스텝과 32GB 구성을 직접 비교한 블라인드 테스트는 없다. 투표 기준선은 28스텝이다.",
+            "달러 환산은 1달러 = 1,350원으로 고정했다 (11월 26일 1,342.7원에서 반올림)."
+          ],
+          "sourceIds": [
+            "s001",
+            "s048",
+            "s063"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s001",
+      "title": "Mac Studio M5 Ultra 로컬 AI 성능 심층 테스트 (Mac vs GB10 2대)",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/going-deep-on-local-ai-performance-with-apples-mac-studio-with-m5-ultra-inference-engine-recipes-mandatory-for-bigger-models-as-mlx-stack-matures"
+    },
+    {
+      "id": "s002",
+      "title": "GLM-5.3-Flash: DGX Spark 클러스터 vs Mac Studio (2차)",
+      "publisher": "Elite Test Engineering",
+      "url": "https://elitetestengineering.substack.com/p/glm-53-flash-dgx-spark-cluster-vs-482"
+    },
+    {
+      "id": "s003",
+      "title": "RTX 5090 + RAM 128GB에서 대형 LLM 4종 비교",
+      "publisher": "DEV Community",
+      "url": "https://dev.to/seppegadeyne/four-big-local-llms-on-one-rtx-5090-and-128-gb-of-ram-benchmarked-side-by-side-2h8j"
+    },
+    {
+      "id": "s004",
+      "title": "Project Maya README (커뮤니티 실측 표)",
+      "publisher": "GitHub",
+      "url": "https://raw.githubusercontent.com/mw00/project-maya/main/README.md"
+    },
+    {
+      "id": "s005",
+      "title": "GLM-5.3-Flash on RTX PRO 6000 1장 (gr8 2비트)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/bertholomus/glm-5.3-flash-exlr8-gr8-pro6000"
+    },
+    {
+      "id": "s006",
+      "title": "GLM-5.3-Flash TP2 on RTX PRO 6000 2장 (SGLang)",
+      "publisher": "Helix",
+      "url": "https://helix.ml/blog/glm53-flash-tp2-rtx-pro-6000"
+    },
+    {
+      "id": "s007",
+      "title": "GLM-5.3-Flash on RTX PRO 6000 2장 (EXL3 K3, 장문 TTFT)",
+      "publisher": "GitHub",
+      "url": "https://github.com/samuelcardillo/glm-5.3-flash-2x-rtx-pro-6000-blackwell"
+    },
+    {
+      "id": "s008",
+      "title": "GLM-5.3-Flash NVFP4 W4A16 on RTX PRO 6000 2장 (vLLM)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/12fn/GLM-5.3-Flash-NVFP4-W4A16-2x-RTX-PRO-6000"
+    },
+    {
+      "id": "s009",
+      "title": "GLM-5.3-Flash on DGX Spark 1대 (EXL3 2.05bpw)",
+      "publisher": "GitHub",
+      "url": "https://github.com/gitcommit90/glm-5.3-one-spark"
+    },
+    {
+      "id": "s010",
+      "title": "DGX Spark 1대 60 tok/s 주장에 대한 사용자 재현",
+      "publisher": "NVIDIA 개발자 포럼",
+      "url": "https://forums.developer.nvidia.com/t/60-tok-s-glm-5-3-flash-on-a-single-dgx-spark/382140"
+    },
+    {
+      "id": "s011",
+      "title": "DGX Spark 1대에서 GLM-5.3-Flash 첫 실행",
+      "publisher": "Classmethod",
+      "url": "https://dev.classmethod.jp/en/articles/dgx-spark-glm-5-3-flash-first-touch/"
+    },
+    {
+      "id": "s012",
+      "title": "GLM-5.3-Flash EXL3 4bpw TensorFold (Spark 2대)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold"
+    },
+    {
+      "id": "s013",
+      "title": "GLM-5.3-Flash on DGX Spark 2대: TensorFold 레시피",
+      "publisher": "GitHub",
+      "url": "https://github.com/MiaAI-Lab/GLM-5.3-Flash-EXL3-2x-DGX-Sparks-TensorFold"
+    },
+    {
+      "id": "s014",
+      "title": "GLM-5.3-Flash on DGX Spark 2대 → 4대",
+      "publisher": "GitHub",
+      "url": "https://github.com/MiaAI-Lab/GLM-5.3-Flash-DGX-Sparks-1104#performance-at-four-sparks"
+    },
+    {
+      "id": "s015",
+      "title": "DGX Spark 2대 vLLM NVFP4 실측",
+      "publisher": "Classmethod",
+      "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-glm-5-3-flash-nvfp4-vllm/"
+    },
+    {
+      "id": "s016",
+      "title": "GLM-5.3-Flash 장비별 벤치마크 모음",
+      "publisher": "Petronella",
+      "url": "https://petronellatech.com/ai/llm-benchmarks/models/glm-5-3-flash/"
+    },
+    {
+      "id": "s017",
+      "title": "oMLX 벤치마크: M5 Ultra 64코어 256GB, GLM-5.3-Flash 4비트",
+      "publisher": "oMLX 벤치마크",
+      "url": "https://omlx.ai/benchmarks/performance/2gfk7aox"
+    },
+    {
+      "id": "s018",
+      "title": "oMLX 벤치마크: M5 Ultra 512GB, GLM-5.3-Flash 4비트",
+      "publisher": "oMLX 벤치마크",
+      "url": "https://omlx.ai/benchmarks/performance/t3y7ffcr"
+    },
+    {
+      "id": "s019",
+      "title": "DGX Station GB300 벤치마크: GLM-5.3-Flash",
+      "publisher": "GitHub",
+      "url": "https://github.com/catid/dgx_station_benchmarks/blob/main/glm-5.3-flash/README.md"
+    },
+    {
+      "id": "s020",
+      "title": "DGX Station GB300에서 1M 컨텍스트 서빙",
+      "publisher": "Petronella",
+      "url": "https://petronellatech.com/blog/serve-glm-5-3-flash-with-full-1m-context-on-one-dgx-station-gb300/"
+    },
+    {
+      "id": "s021",
+      "title": "GLM-5.3-Flash GGUF 양자화별 정확도",
+      "publisher": "Unsloth",
+      "url": "https://unsloth.ai/docs/models/glm-5.3-flash.md"
+    },
+    {
+      "id": "s022",
+      "title": "GLM-5.3-Flash MXFP4 4비트 vs FP8 벤치마크",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/RedHatAI/GLM-5.3-Flash-MXFP4xFP8"
+    },
+    {
+      "id": "s023",
+      "title": "Artificial Analysis 모델 리더보드",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+      "id": "s024",
+      "title": "M5 Ultra LLM 벤치마크: 동시 요청",
+      "publisher": "fireside-labs",
+      "url": "https://github.com/fireside-labs/m5-ultra-llm-benchmarks#parallel-requests"
+    },
+    {
+      "id": "s025",
+      "title": "M5 Ultra LLM 벤치마크: 해설",
+      "publisher": "fireside-labs",
+      "url": "https://github.com/fireside-labs/m5-ultra-llm-benchmarks/blob/main/WRITEUP.md"
+    },
+    {
+      "id": "s026",
+      "title": "M5 Ultra LLM 벤치마크: 1M 토큰",
+      "publisher": "fireside-labs",
+      "url": "https://github.com/fireside-labs/m5-ultra-llm-benchmarks#1m-tokens-all-three"
+    },
+    {
+      "id": "s027",
+      "title": "M5 Ultra 장문 컨텍스트 원자료 (JSONL)",
+      "publisher": "fireside-labs",
+      "url": "https://raw.githubusercontent.com/fireside-labs/m5-ultra-llm-benchmarks/main/results/longctx/20260930-233731-glm53-oq4e-omlx.jsonl"
+    },
+    {
+      "id": "s028",
+      "title": "GLM-5.3-Flash MLX 4비트 on M5 Ultra (TensorFold, 메모리 상한)",
+      "publisher": "GitHub",
+      "url": "https://github.com/BobClawblaw/glm53-flash-mlx4bit-m5-ultra"
+    },
+    {
+      "id": "s029",
+      "title": "RTX PRO 6000 Blackwell로 LLM 직접 서빙",
+      "publisher": "DataPacket",
+      "url": "https://www.datapacket.com/blog/self-hosted-llm-inference-rtx-pro-6000-blackwell"
+    },
+    {
+      "id": "s030",
+      "title": "MoE 모델의 배치와 지연 연구",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2511.02237"
+    },
+    {
+      "id": "s031",
+      "title": "vLLM 최적화 문서 (chunked prefill)",
+      "publisher": "vLLM",
+      "url": "https://docs.vllm.ai/en/latest/configuration/optimization/"
+    },
+    {
+      "id": "s032",
+      "title": "DGX OS 7.5.0 이후 가용 메모리 7.2GiB 감소",
+      "publisher": "NVIDIA 개발자 포럼",
+      "url": "https://forums.developer.nvidia.com/t/dgx-os-7-5-0-ota-uefi-5-36-0acum027-7-2-gib-less-ram-available-at-boot/383222"
+    },
+    {
+      "id": "s033",
+      "title": "NVIDIA GLM-5.3-Flash FP4-Local 모델 카드",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/GLM-5.3-Flash-FP4-Local"
+    },
+    {
+      "id": "s034",
+      "title": "512GB M5 Ultra Mac Studio에서 LLM 직접 호스팅",
+      "publisher": "Pinggy",
+      "url": "https://pinggy.io/blog/self_hosted_llms_on_512gb_m5_ultra_mac_studio/"
+    },
+    {
+      "id": "s035",
+      "title": "MLX set_wired_limit 문서",
+      "publisher": "MLX 문서",
+      "url": "https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.set_wired_limit.html"
+    },
+    {
+      "id": "s036",
+      "title": "GB300 GLM-5.3-Flash 레시피",
+      "publisher": "GitHub",
+      "url": "https://github.com/J-M-Recipes/gb300-glm-flash-recipe"
+    },
+    {
+      "id": "s037",
+      "title": "AI 영상 모델 비교: 같은 프롬프트, 모델별 결과",
+      "publisher": "Gradually.ai",
+      "url": "https://www.gradually.ai/en/ai-video-model-comparison/"
+    },
+    {
+      "id": "s038",
+      "title": "MiniMax H3 vs LTX-2.5: RTX 5090에서 같은 프롬프트 126개 클립",
+      "publisher": "Chris Perkles",
+      "url": "https://chrisperkles.at/en/blog/2026-08-minimax-h3-vs-ltx-2-5"
+    },
+    {
+      "id": "s039",
+      "title": "Artificial Analysis 영상 리더보드 (공개 가중치)",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video/open-weights"
+    },
+    {
+      "id": "s040",
+      "title": "LTX-2.5 vs MiniMax H3 on RTX 5090 1장",
+      "publisher": "ai-muninn",
+      "url": "https://ai-muninn.com/en/blog/ltx25-vs-minimax-h3-rtx5090"
+    },
+    {
+      "id": "s041",
+      "title": "LTX-2.5 on RTX PRO 6000 벤치마크",
+      "publisher": "EcoHash",
+      "url": "https://ecohash.com/blog/ltx-2-5-rtx-pro-6000-benchmark"
+    },
+    {
+      "id": "s042",
+      "title": "LTX Desktop 하드웨어 호환성 표",
+      "publisher": "Lightricks",
+      "url": "https://github.com/Lightricks/LTX-Desktop/blob/main/docs/hardware-compatibility.md"
+    },
+    {
+      "id": "s043",
+      "title": "NVIDIA Sol Engine for LTX-2.5",
+      "publisher": "NVIDIA Labs",
+      "url": "https://nvlabs.github.io/Sana/Sol-Engine/LTX25/"
+    },
+    {
+      "id": "s044",
+      "title": "DGX Monarch: Spark 2대 ComfyUI 벤치마크",
+      "publisher": "GitHub",
+      "url": "https://github.com/Deen-Media/dgx-monarch/blob/main/docs/BENCHMARKS.md"
+    },
+    {
+      "id": "s045",
+      "title": "M5 Ultra 80코어 LTX-2.5 (ComfyUI Apple Silicon 최적화)",
+      "publisher": "GitHub",
+      "url": "https://github.com/luix93/ComfyUI-AppleSilicon-Optimized/blob/main/benchmarks/m5-ultra-ltx25-followup.md"
+    },
+    {
+      "id": "s046",
+      "title": "M5 Ultra 64코어 LTX-2.5 (ComfyUI)",
+      "publisher": "fireside-labs",
+      "url": "https://github.com/fireside-labs/m5-ultra-llm-benchmarks/blob/main/WRITEUP.md#6-bonus-ltx-25-video-in-comfyui"
+    },
+    {
+      "id": "s047",
+      "title": "MiniMax H3 Community License",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE"
+    },
+    {
+      "id": "s048",
+      "title": "FastH3: 소비자 하드웨어 실측 (5090 · PRO 6000 · Spark)",
+      "publisher": "Hao AI Lab",
+      "url": "https://haoailab.com/blogs/fasth3-rtx/"
+    },
+    {
+      "id": "s049",
+      "title": "FastVideo on RTX PRO 6000 (H3 10초)",
+      "publisher": "Hao AI Lab",
+      "url": "https://haoailab.com/FastVideo/inference/fasth3_rtx_pro_6000/"
+    },
+    {
+      "id": "s050",
+      "title": "vLLM-Omni: H3 BF16 on RTX PRO 6000 2장",
+      "publisher": "GitHub",
+      "url": "https://github.com/vllm-project/vllm-omni/blob/main/recipes/MiniMaxAI/MiniMax-H3-RTX-PRO-6000.md#capacity-requirements"
+    },
+    {
+      "id": "s051",
+      "title": "vLLM-Omni: H3 on DGX Spark",
+      "publisher": "GitHub",
+      "url": "https://github.com/vllm-project/vllm-omni/blob/main/recipes/MiniMaxAI/MiniMax-H3-Spark-GB10.md"
+    },
+    {
+      "id": "s052",
+      "title": "H3 + LTX 2단계 on DGX Spark",
+      "publisher": "ai-muninn",
+      "url": "https://ai-muninn.com/en/blog/h3-ltx-two-stage-dgx-spark"
+    },
+    {
+      "id": "s053",
+      "title": "RTX 5090 H3 설정: OOM 복구와 청크 어텐션",
+      "publisher": "ai-muninn",
+      "url": "https://ai-muninn.com/en/blog/minimax-h3-rtx5090-config-stack"
+    },
+    {
+      "id": "s054",
+      "title": "MiniMax H3 MLX (TensorFold, Mac)",
+      "publisher": "GitHub",
+      "url": "https://github.com/drowzeys/keys-Mac-TensorFold-MiniMax-H3-MLX#readme"
+    },
+    {
+      "id": "s055",
+      "title": "MiniMax H3 on Mac Studio M5 Ultra 256GB",
+      "publisher": "BestHub",
+      "url": "https://www.besthub.dev/articles/minimax-h3-on-mac-studio-m5-ultra-256gb-ram-fits-33b-model-but-45x-slower-than-rtx-4090-9d9a6e15cc66"
+    },
+    {
+      "id": "s056",
+      "title": "FastH3 on DGX Station GB300",
+      "publisher": "GitHub",
+      "url": "https://github.com/chronarion/fasth3-gb300"
+    },
+    {
+      "id": "s057",
+      "title": "MAGI-2 Preview NVFP4 (커뮤니티)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/colinb83/MAGI-2-preview-NVFP4"
+    },
+    {
+      "id": "s058",
+      "title": "PAN 2 NVFP4 for ComfyUI (5090 실측)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/BennyDaBall/PAN2-NVFP4-ComfyUI"
+    },
+    {
+      "id": "s059",
+      "title": "vLLM-Omni: PAN 2 on RTX PRO 6000",
+      "publisher": "GitHub",
+      "url": "https://github.com/vllm-project/vllm-omni/blob/main/recipes/IFM/PAN2-RTX-PRO-6000.md#capacity"
+    },
+    {
+      "id": "s060",
+      "title": "Cosmos 3 Super FP8 추론 벤치마크",
+      "publisher": "NVIDIA",
+      "url": "https://github.com/NVIDIA/cosmos/blob/main/docs/reference/inference_benchmarks/cosmos3-super-fp8-generator.md"
+    },
+    {
+      "id": "s061",
+      "title": "Cosmos 3를 로컬 장비에서 실행",
+      "publisher": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/how-to-run-nvidia-cosmos-3-on-local-ai-devices-using-hugging-face-diffusers/"
+    },
+    {
+      "id": "s062",
+      "title": "Kandinsky 6 성능: RTX 5090",
+      "publisher": "GitHub",
+      "url": "https://github.com/kandinskylab/kandinsky-6/blob/main/docs/performance/rtx-5090.md"
+    },
+    {
+      "id": "s063",
+      "title": "H3 Acceleration Arena (블라인드 투표)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/spaces/multimodalart/h3-acceleration-arena"
+    },
+    {
+      "id": "s064",
+      "title": "H3 Acceleration Arena 설계 노트",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/spaces/multimodalart/h3-acceleration-arena/blob/main/arena/DESIGN.md"
+    },
+    {
+      "id": "s065",
+      "title": "H3 BF16 vs NVFP4, 6 vs 50스텝 on RTX 5090",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/yitongl/minimax-h3-deltaquant-nvfp4"
+    },
+    {
+      "id": "s066",
+      "title": "MiniMax H3 Pruned: 포맷별 측정",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/multimodalart/MiniMax-H3-Pruned"
+    },
+    {
+      "id": "s067",
+      "title": "H3 on Mac: INT8 vs BF16 같은 시드 비교",
+      "publisher": "Dream Pixel Forge",
+      "url": "https://www.dreampixelforge.com/blog/minimax-h3-mac-int8-bf16"
+    },
+    {
+      "id": "s068",
+      "title": "LTX-2.5 GGUF 양자화 사다리",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/unsloth/LTX-2.5-GGUF"
+    },
+    {
+      "id": "s069",
+      "title": "LTX-2.5 FP8 · INT8 vs BF16",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/unsloth/LTX-2.5-FP8"
+    },
+    {
+      "id": "s070",
+      "title": "Wan 2.2 Lightning: 같은 시드, 다른 영상",
+      "publisher": "Jarvislabs",
+      "url": "https://jarvislabs.ai/blog/wan-2-2-lightning-different-video"
+    },
+    {
+      "id": "s071",
+      "title": "Wan 2.2: 어떤 모델 파일을 쓸까",
+      "publisher": "Jarvislabs",
+      "url": "https://jarvislabs.ai/blog/wan-2-2-which-model-file"
+    },
+    {
+      "id": "s072",
+      "title": "Kandinsky 6.0 기술 보고서",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2610.05608"
+    },
+    {
+      "id": "s073",
+      "title": "FastH3 8-Step V2 모델 카드",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2"
+    },
+    {
+      "id": "s074",
+      "title": "FastH3 v2.1: NVFP4와 디코더",
+      "publisher": "Hao AI Lab",
+      "url": "https://haoailab.com/blogs/fasth3-v21/"
+    },
+    {
+      "id": "s075",
+      "title": "LTX-2.5 2단계 생성 가이드",
+      "publisher": "Lightricks",
+      "url": "https://docs.ltx.io/open-source-model/usage-guides/two-stage-generation"
+    },
+    {
+      "id": "s076",
+      "title": "모델 증류란 무엇인가",
+      "publisher": "Lightricks",
+      "url": "https://ltx.io/blog/what-is-model-distillation"
+    },
+    {
+      "id": "s077",
+      "title": "MiniMax H3 모델 카드",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+    },
+    {
+      "id": "s078",
+      "title": "Comfy-Org MiniMax H3 재패키지",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3"
+    },
+    {
+      "id": "s079",
+      "title": "H3 초안 + LTX-2.5 리파인 on RTX 5090",
+      "publisher": "ai-muninn",
+      "url": "https://ai-muninn.com/en/blog/minimax-h3-ltx-hybrid-refine-rtx5090"
+    },
+    {
+      "id": "s080",
+      "title": "MagCache 논문 (캐시 가속 비교표)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2506.09045"
+    },
+    {
+      "id": "s081",
+      "title": "MiniMax-H3-Tiny 비교 갤러리",
+      "publisher": "MiniMax-H3-Tiny 프로젝트",
+      "url": "https://fuyi25.github.io/MiniMax-H3-Tiny/"
+    },
+    {
+      "id": "s082",
+      "title": "Pika H3 Flex: 길이와 토큰 수",
+      "publisher": "Hao AI Lab",
+      "url": "https://haoailab.com/blogs/pika-h3-flex/"
+    },
+    {
+      "id": "s083",
+      "title": "H3 텍스트 인코더 4비트 vs BF16",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/6block/MiniMax-H3-Qwen3-VL-NVFP4"
+    },
+    {
+      "id": "s084",
+      "title": "VBench",
+      "publisher": "GitHub",
+      "url": "https://github.com/Vchitect/VBench"
+    },
+    {
+      "id": "s085",
+      "title": "LPIPS (PerceptualSimilarity)",
+      "publisher": "GitHub",
+      "url": "https://github.com/richzhang/PerceptualSimilarity"
+    },
+    {
+      "id": "s086",
+      "title": "DGX Spark 여러 대 연결 가이드",
+      "publisher": "NVIDIA",
+      "url": "https://build.nvidia.com/spark/connect-multiple-sparks/cable-devices"
+    },
+    {
+      "id": "s087",
+      "title": "DGX Spark 4대 vs 2대 로컬 AI 클러스터",
+      "publisher": "HWBusters",
+      "url": "https://hwbusters.com/systems/four-dgx-spark-systems-versus-two-local-ai-cluster/5/"
+    },
+    {
+      "id": "s088",
+      "title": "MikroTik CRS804 200GbE 스위치 (국내 판매 페이지)",
+      "publisher": "컴퓨존",
+      "url": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1342110"
+    },
+    {
+      "id": "s089",
+      "title": "MLX 분산 추론 (Thunderbolt 5 RDMA)",
+      "publisher": "Apple ML Research",
+      "url": "https://machinelearning.apple.com/research/mlx-distributed-inference"
+    },
+    {
+      "id": "s090",
+      "title": "ai-toolkit on DGX Spark: 5090과 같은 데이터 비교",
+      "publisher": "NVIDIA 개발자 포럼",
+      "url": "https://forums.developer.nvidia.com/t/ostris-ai-toolkit-on-dgx-spark/355277"
+    },
+    {
+      "id": "s091",
+      "title": "DGX Spark 학습 처리량이 홍보치보다 최대 8배 낮다는 재현",
+      "publisher": "NVIDIA 개발자 포럼",
+      "url": "https://forums.developer.nvidia.com/t/dgx-spark-pytorch-llm-training-throughput-up-to-8x-slower-than-expected/357880"
+    },
+    {
+      "id": "s092",
+      "title": "LTX 트레이너 빠른 시작",
+      "publisher": "Lightricks",
+      "url": "https://docs.ltx.io/open-source-model/ltx-trainer/quick-start"
+    },
+    {
+      "id": "s093",
+      "title": "RTX PRO 6000 Max-Q로 LLM 파인튜닝",
+      "publisher": "Zenn (Fixstars)",
+      "url": "https://zenn.dev/fixstars/articles/6000-max-q-llm-finetuning"
+    },
+    {
+      "id": "s094",
+      "title": "DGX Spark에서 FLUX.1 Dreambooth LoRA",
+      "publisher": "Classmethod",
+      "url": "https://dev.classmethod.jp/en/articles/dgx-spark-flux1-dreambooth-lora/"
+    },
+    {
+      "id": "s095",
+      "title": "vllm-metal v0.28.0 발표",
+      "publisher": "vLLM",
+      "url": "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+    },
+    {
+      "id": "s096",
+      "title": "DGX Spark 커널 7.0.0-1019에서 RoCE/NCCL 회귀",
+      "publisher": "NVIDIA 개발자 포럼",
+      "url": "https://forums.developer.nvidia.com/t/dgx-spark-regression-kernel-7-0-0-1019-nvidia-causes-nccl-roce-ibv-reg-mr-iova2-enomem-6-17-0-1032-works/383023"
+    },
+    {
+      "id": "s097",
+      "title": "DGX Spark 고온 자동 종료 보고",
+      "publisher": "NVIDIA 개발자 포럼",
+      "url": "https://forums.developer.nvidia.com/t/dgxspark-temperature-too-high-automatic-shutdown/363370"
+    },
+    {
+      "id": "s098",
+      "title": "DGX Spark에서 ONNX Runtime GPU 소스 빌드",
+      "publisher": "NVIDIA 개발자 포럼",
+      "url": "https://forums.developer.nvidia.com/t/onnx-runtime-gpu-inference-on-dgx-spark-gx10-build-guide-and-prebuilt-binaries/366157"
+    },
+    {
+      "id": "s099",
+      "title": "NVIDIA Blackwell과 Apple Silicon을 10GbE로 묶은 분산 추론",
+      "publisher": "DEV Community",
+      "url": "https://dev.to/ljkunal/distributed-llm-inference-across-nvidia-blackwell-and-apple-silicon-over-10gbe-2feg"
+    },
+    {
+      "id": "s100",
+      "title": "3노드 홈 LLM 랩 (Spark 2대 + 5090)",
+      "publisher": "arknill",
+      "url": "https://arknill.github.io/blog/3-node-home-llm-lab/"
+    },
+    {
+      "id": "s101",
+      "title": "NVIDIA Computex 2026 Spark 로드맵",
+      "publisher": "heise",
+      "url": "https://heise.de/-11313011"
+    },
+    {
+      "id": "s102",
+      "title": "2027년 Mac과 M7 칩 일정 (Bloomberg 인용)",
+      "publisher": "MacRumors",
+      "url": "https://www.macrumors.com/2026/06/25/2027-macs-m7-chips/"
+    },
+    {
+      "id": "s103",
+      "title": "M7 Ultra Mac Studio 2028년, 새 냉각 구조 (Bloomberg 인용)",
+      "publisher": "MacRumors",
+      "url": "https://www.macrumors.com/2026/06/29/mac-studio-m7-ultra-2028-better-cooling/"
+    },
+    {
+      "id": "s104",
+      "title": "M7 Ultra 최대 1.5TB 통합 메모리 루머",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Apple-M7-Ultra-tipped-for-massive-unified-memory-upgrade.1341407.0.html"
+    },
+    {
+      "id": "s105",
+      "title": "Apple, 14개 제품 가격 인상",
+      "publisher": "MacRumors",
+      "url": "https://www.macrumors.com/2026/06/29/apple-raised-prices-on-14-products/"
+    },
+    {
+      "id": "s106",
+      "title": "Mac Studio 512GB 옵션 삭제",
+      "publisher": "MacRumors",
+      "url": "https://www.macrumors.com/2026/03/05/mac-studio-no-512gb-ram-upgrade"
+    },
+    {
+      "id": "s107",
+      "title": "TrendForce 2027~2028 D램 가격 전망",
+      "publisher": "TrendForce",
+      "url": "https://www.trendforce.com/presscenter/news/20261127-13327.html"
+    },
+    {
+      "id": "s108",
+      "title": "SK하이닉스, 2030년까지 공급 부족 전망",
+      "publisher": "9to5Mac",
+      "url": "https://9to5mac.com/2026/11/17/apple-memory-supplier-expects-price-increases-through-at-least-2030/"
+    },
+    {
+      "id": "s109",
+      "title": "Mac Studio M5 Ultra 로컬 LLM 리뷰 (M3 Ultra 대비)",
+      "publisher": "unwire.hk",
+      "url": "https://unwire.hk/2026/09/21/mac-studio-m5-ultra-local-llm-review/ai/"
+    },
+    {
+      "id": "s110",
+      "title": "DGX Spark 64GB 출시와 128GB 가격 인상",
+      "publisher": "ServeTheHome",
+      "url": "https://www.servethehome.com/nvidia-dgx-spark-64gb-launched-and-big-128gb-gb10-price-increases/"
+    },
+    {
+      "id": "s111",
+      "title": "Apple 한국 Mac Studio 구매 페이지",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/kr/shop/buy-mac/mac-studio"
+    }
+  ]
+}

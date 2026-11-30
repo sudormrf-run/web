@@ -1,0 +1,186 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Block from '../../../components/hardware-guide/Block.astro';
+import Styles from '../../../components/hardware-guide/Styles.astro';
+import type { HardwareGuide, NumberedSource } from '../../../components/hardware-guide/types';
+import guideData from '../../../data/local-ai-hardware.json';
+
+const data = guideData as unknown as HardwareGuide;
+const sourceById: Record<string, NumberedSource> = Object.fromEntries(data.sources.map((source, index) => [source.id, { ...source, number: index + 1 }]));
+
+// 빌드 시점 검증: 본문이 가리키는 출처가 모두 목록에 있어야 한다.
+const missing = new Set<string>();
+const collect = (value: unknown) => {
+  if (Array.isArray(value)) value.forEach(collect);
+  else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      if (key === 'sourceIds') (child as string[]).forEach((id) => { if (!sourceById[id]) missing.add(id); });
+      else collect(child);
+    }
+  }
+};
+collect(data.tabs);
+if (missing.size) throw new Error(`local-ai-hardware: 출처 목록에 없는 id: ${[...missing].join(', ')}`);
+
+const sections = [...data.tabs.map(({ id, label, detail }) => ({ id, label, detail })), { id: 'sources', label: '출처', detail: `${data.sources.length}건` }];
+const statusLegend = [['ok', '실측으로 확인'], ['alt', '대안 필요'], ['no', '불가'], ['na', '공개 실측 없음']] as const;
+---
+
+<Layout title={data.meta.title} description={data.meta.subtitle} locale="ko" hideLanguageSwitcher>
+  <article class="lhw">
+    <div class="lh-shell">
+      <div class="lh-breadcrumb"><a href="/knowledge/">← Knowledge</a><span>방송 노트 · {data.meta.date}</span><button type="button" class="lh-text-button" data-print hidden>인쇄 / PDF ↗</button></div>
+      <header class="lh-hero">
+        <div>
+          <p class="lh-eyebrow">LOCAL AI HARDWARE · BUYING NOTES</p>
+          <h1>{data.meta.title}</h1>
+          <p class="lh-subtitle">{data.meta.subtitle}</p>
+          <div class="lh-chips" aria-label="비교 후보">{data.meta.candidates.map((candidate) => <span>{candidate}</span>)}</div>
+        </div>
+        <aside class="lh-slate">
+          <img src={data.meta.coverImage} alt="32GB 다음 장비 — Mac Studio 256GB, DGX Spark 두 대, RTX PRO 6000 96GB 가격 비교" width="1200" height="675" loading="eager" />
+          <dl>{data.meta.slate.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        </aside>
+      </header>
+
+      <section class="lh-hook" aria-labelledby="lh-hook-title">
+        <span class="lh-hook-badge">{data.hook.badge}</span>
+        <h2 id="lh-hook-title">{data.hook.title}</h2>
+        <p>{data.hook.body}</p>
+        <div class="lh-stats">{data.hook.stats.map((stat) => <div class={`lh-stat lh-group-${stat.group}`}><strong>{stat.value}</strong><span>{stat.label}</span><small>{stat.note}</small></div>)}</div>
+      </section>
+
+      <section class="lh-opening" aria-labelledby="lh-opening-title">
+        <div><p class="lh-eyebrow">TODAY'S QUESTION</p><h2 id="lh-opening-title">{data.opening.question}</h2></div>
+        <div><p class="lh-script">{data.opening.script}</p><ul class="lh-bullets">{data.opening.bullets.map((bullet) => <li>{bullet}</li>)}</ul></div>
+      </section>
+    </div>
+
+    <div class="lh-navigation"><div class="lh-shell"><nav class="lh-tabs" aria-label="방송 진행 순서" data-lh-tabs>{sections.map((section, index) => <a id={`lh-tab-${section.id}`} href={`#${section.id}`} data-lh-tab={section.id}><span class="lh-tab-index">{String(index + 1).padStart(2, '0')}</span><span>{section.label}<small>{section.detail}</small></span></a>)}</nav></div></div>
+
+    <div class="lh-shell">
+      {data.tabs.map((tab) => (
+        <section id={tab.id} class="lh-panel" data-lh-panel={tab.id} aria-labelledby={`lh-heading-${tab.id}`}>
+          <header class="lh-section-heading"><p class="lh-eyebrow">{tab.eyebrow}</p><h2 id={`lh-heading-${tab.id}`}>{tab.heading}</h2><p>{tab.lead}</p></header>
+          <div class="lh-stack">
+            {tab.id === 'video' && <ul class="lh-status-legend" aria-label="표의 상태 표시">{statusLegend.map(([status, label]) => <li><span class={`lh-status lh-status-${status}`}>{label}</span></li>)}</ul>}
+            {tab.blocks.map((block) => <Block block={block} sourceById={sourceById} />)}
+          </div>
+        </section>
+      ))}
+
+      <section id="sources" class="lh-panel" data-lh-panel="sources" aria-labelledby="lh-heading-sources">
+        <header class="lh-section-heading"><p class="lh-eyebrow">{String(sections.length).padStart(2, '0')} / KEEP THE RECEIPTS</p><h2 id="lh-heading-sources">숫자마다 출처를 남겼다.</h2><p>측정한 사람과 조건이 서로 다르다. 방송에서 인용하기 전에 원문을 한 번 더 확인한다. {data.meta.fx.note}</p></header>
+        <ol class="lh-source-list">{data.sources.map((source, index) => <li id={`source-${source.id}`}><span class="lh-source-number">{String(index + 1).padStart(2, '0')}</span><div><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a><p class="lh-source-meta">{source.publisher}</p></div></li>)}</ol>
+      </section>
+
+      <nav class="lh-bottom-nav" aria-label="이야기 이동"><button type="button" data-lh-previous hidden>← 이전 이야기</button><a href="/knowledge/">Knowledge로 돌아가기</a><button type="button" data-lh-next hidden>다음 이야기 →</button></nav>
+      <footer class="lh-colophon"><p>수도리무브 · 로컬 AI 하드웨어 구매 방송 노트</p><p>자료 확인 {data.meta.date} · 가격은 한국 판매 페이지 표시가이고, 속도는 공개된 실측을 모은 값입니다. 외부 제작자의 비교 영상은 원문으로 연결했습니다.</p></footer>
+    </div>
+  </article>
+  <Styles />
+</Layout>
+
+<script>
+  const article = document.querySelector<HTMLElement>('.lhw');
+  const nav = article?.querySelector<HTMLElement>('[data-lh-tabs]');
+  const tabs = Array.from(article?.querySelectorAll<HTMLAnchorElement>('[data-lh-tab]') ?? []);
+  const panels = Array.from(article?.querySelectorAll<HTMLElement>('[data-lh-panel]') ?? []);
+  const previous = article?.querySelector<HTMLButtonElement>('[data-lh-previous]');
+  const next = article?.querySelector<HTMLButtonElement>('[data-lh-next]');
+  const isModifiedClick = (event: MouseEvent) => event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+  const fromHash = () => window.location.hash.slice(1);
+  const labelOf = (tab: HTMLAnchorElement) => tab.querySelector('span:last-child')?.firstChild?.textContent ?? '';
+  let currentId = tabs[0]?.dataset.lhTab ?? '';
+
+  function selectTab(id: string, updateHash = false, focus = false) {
+    const selected = tabs.find((tab) => tab.dataset.lhTab === id);
+    if (!selected) return;
+    currentId = id;
+    tabs.forEach((tab) => { const active = tab === selected; tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1; });
+    panels.forEach((panel) => { panel.hidden = panel.dataset.lhPanel !== id; });
+    if (updateHash && window.location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+    if (focus) selected.focus({ preventScroll: true });
+    // 탭 레일만 가로로 움직인다. scrollIntoView는 페이지까지 세로로 움직인다.
+    if (nav) { const left = selected.offsetLeft - nav.offsetLeft; if (left < nav.scrollLeft) nav.scrollLeft = left; else if (left + selected.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = left + selected.offsetWidth - nav.clientWidth; }
+    const index = tabs.indexOf(selected);
+    if (previous) { previous.hidden = index === 0; if (index > 0) previous.textContent = `← ${labelOf(tabs[index - 1])}`; }
+    if (next) { next.hidden = index === tabs.length - 1; if (index < tabs.length - 1) next.textContent = `${labelOf(tabs[index + 1])} →`; }
+  }
+
+  // 탭 레일은 sticky라서 레일이 아니라 그 아래 본문 컨테이너를 기준으로 맞춘다.
+  const rail = nav?.closest<HTMLElement>('.lh-navigation');
+  const body = rail?.nextElementSibling as HTMLElement | null;
+  function alignToTabs(force = false) {
+    if (!rail || !body) return;
+    const stuckAt = parseFloat(getComputedStyle(rail).top) || 0;
+    const target = body.getBoundingClientRect().top + window.scrollY - stuckAt - rail.offsetHeight;
+    if (force || window.scrollY > target) window.scrollTo({ top: Math.max(0, target), behavior: 'instant' });
+  }
+
+  if (article && nav && tabs.length && panels.length) {
+    nav.setAttribute('role', 'tablist');
+    tabs.forEach((tab) => { tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', tab.dataset.lhTab!); });
+    panels.forEach((panel) => { panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', `lh-tab-${panel.id}`); });
+    const initial = tabs.some((tab) => tab.dataset.lhTab === fromHash()) ? fromHash() : currentId;
+    selectTab(initial);
+    // 딥링크(#tab)로 열면 브라우저의 앵커 점프가 패널 숨김보다 먼저 일어난다. 로드 후 탭 레일로 다시 맞춘다.
+    if (initial === fromHash() && initial !== tabs[0].dataset.lhTab) {
+      // 글꼴·이미지가 늦게 들어오면 위쪽 높이가 바뀐다. 사용자가 직접 움직이기 전까지 몇 번 다시 맞춘다.
+      let touched = false;
+      const stop = () => { touched = true; };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+      const settle = () => { if (!touched) alignToTabs(true); };
+      settle();
+      window.addEventListener('load', () => { settle(); window.setTimeout(settle, 400); }, { once: true });
+      document.fonts?.ready.then(settle);
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', (event) => { if (isModifiedClick(event)) return; event.preventDefault(); selectTab(tab.dataset.lhTab!, true); alignToTabs(); });
+      tab.addEventListener('keydown', (event) => {
+        let target: number | undefined;
+        if (event.key === 'ArrowRight') target = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') target = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') target = 0;
+        if (event.key === 'End') target = tabs.length - 1;
+        if (target !== undefined) { event.preventDefault(); selectTab(tabs[target].dataset.lhTab!, true, true); alignToTabs(); }
+      });
+    });
+    article.querySelectorAll<HTMLAnchorElement>('[data-tab-jump]').forEach((link) => link.addEventListener('click', (event) => {
+      if (isModifiedClick(event)) return;
+      event.preventDefault();
+      selectTab(link.dataset.tabJump!, true);
+      alignToTabs(true);
+    }));
+    const sync = () => selectTab(tabs.some((tab) => tab.dataset.lhTab === fromHash()) ? fromHash() : tabs[0].dataset.lhTab!);
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    const jump = (delta: number) => { const tab = tabs[tabs.findIndex((item) => item.dataset.lhTab === currentId) + delta]; if (tab) { selectTab(tab.dataset.lhTab!, true, true); alignToTabs(true); } };
+    previous?.addEventListener('click', () => jump(-1));
+    next?.addEventListener('click', () => jump(1));
+    // 본문 어디서든 화살표 키로 탭을 넘긴다(입력 요소·표 스크롤 영역 제외).
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable], .lh-table-wrap, [role="tab"]')) return;
+      jump(event.key === 'ArrowRight' ? 1 : -1);
+    });
+  }
+
+  const print = article?.querySelector<HTMLButtonElement>('[data-print]');
+  if (print) { print.hidden = false; print.addEventListener('click', () => window.print()); }
+  const details = Array.from(article?.querySelectorAll<HTMLDetailsElement>('details') ?? []);
+  let previousDetailStates: boolean[] | undefined;
+  // Tailwind preflight의 [hidden] 규칙이 !important라 CSS만으로는 못 연다. 인쇄할 때만 속성을 뗀다.
+  window.addEventListener('beforeprint', () => {
+    previousDetailStates ??= details.map((detail) => detail.open);
+    details.forEach((detail) => { detail.open = true; });
+    panels.forEach((panel) => { panel.hidden = false; });
+  });
+  window.addEventListener('afterprint', () => {
+    if (previousDetailStates) details.forEach((detail, index) => { detail.open = previousDetailStates![index]; });
+    previousDetailStates = undefined;
+    panels.forEach((panel) => { panel.hidden = panel.dataset.lhPanel !== currentId; });
+  });
+</script>
