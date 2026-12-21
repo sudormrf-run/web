@@ -1,0 +1,272 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import data from '../../../data/astra-skydive.json';
+
+const { topics, clips, sources, ending } = data;
+const tabs = [{ id: 'all', label: `X 영상 ${clips.length}개` }, ...topics, { id: 'ending', label: `토론 ${ending.questions.length}문항` }, { id: 'sources', label: '출처' }];
+const references = new Map(Object.entries(sources));
+const number = (value: number) => value.toLocaleString('ko-KR');
+const topicByGroup = new Map(topics.flatMap(topic => topic.groups.map(group => [group, topic.id] as const)));
+const times = [['기존 Fast', 4656], ['Default', 276], ['Fastest', 178]] as const;
+---
+<Layout title={data.title} description={data.subtitle} locale="ko" hideLanguageSwitcher>
+  <article class="episode">
+    <header>
+      <div class="meta"><a href="/knowledge/">← Knowledge</a> 방송 자료 · {data.date}
+        <button type="button" id="print">자료 인쇄 ↗</button>
+      </div>
+      <h1>{data.title}</h1>
+      <p>{data.subtitle}</p>
+    </header>
+    <nav aria-label="자료 분류">
+      {tabs.map(tab => <a href={'#' + tab.id}>{tab.label}</a>)}
+    </nav>
+    <div class="stage">
+      <section id="all" data-panel>
+        <h2>X에서 화제가 된 시연과 비교 실험</h2>
+        <p>썸네일을 누르면 X에서 영상이 열립니다.</p>
+        <p class="small">12월 20~21일에 수집한 X 조회·재게시 수치입니다. 캐시 시점에 따라 원문과 다를 수 있습니다. 조회 100만 이상은 별색으로 표시했습니다. 설명은 게시자 주장과 후속 검증을 구분해 정리했습니다.</p>
+      </section>
+      {topics.map(topic => (
+        <section id={topic.id} data-panel>
+          <h2>{topic.title}</h2>
+          {topic.sections.map(part => (
+            <div class="note">
+              <h3>{part.heading}</h3>
+              {part.body.map(text => <p>{text}</p>)}
+              {part.figure === 'stream' && <figure>
+                <figcaption>메뉴 항목 하나를 선택하는 과정</figcaption>
+                <dl class="pairs">
+                  <dt>기존</dt><dd>클릭 → 캡처 요청 → 화면 수신 → 다음 판단</dd>
+                  <dt>Skydive</dt><dd>화면과 음성을 계속 수신하며 클릭 → 새 메뉴가 보이면 다음 판단</dd>
+                </dl>
+              </figure>}
+              {part.figure === 'speed' && <figure>
+                <figcaption>새 표적을 보고 클릭하기까지 · GPT‑6.1 Terra</figcaption>
+                {times.map(([name, ms]) => <div class="bar"><span>{name}</span><div><i style={{width: ms / 4656 * 100 + '%'}}></i></div><b>{number(ms)} ms</b></div>)}
+                <small>공개 시연의 마지막 화면에서 Orfloat가 읽은 평균 반응 시간</small>
+              </figure>}
+              {part.figure === 'team' && <dl class="team">
+                {data.team.map(([name, role]) => <div><dt>{name}</dt><dd>{role}</dd></div>)}
+              </dl>}
+              {part.figure === 'audio' && <figure>
+                <figcaption>같은 1초의 소리 · 16 kHz 모노 입력 예시</figcaption>
+                <dl class="pairs">
+                  <dt>녹음</dt><dd>파형 샘플 16,000개</dd>
+                  <dt>문맥</dt><dd>평균 약 10토큰</dd>
+                  <dt>과금</dt><dd>입력 20토큰 · 2배 계수 포함</dd>
+                </dl>
+              </figure>}
+              {part.figure === 'sampling' && <figure class="sampling">
+                <figcaption>영상의 1초부터 3초 직전까지 · 768 × 432</figcaption>
+                <label>프레임률
+                  <select id="fps">
+                    {[1,2,4,8].map(fps => <option selected={fps === 2} value={fps}>{fps} fps</option>)}
+                  </select>
+                </label>
+                <div class="frames" aria-hidden="true">
+                  {[1,1.5,2,2.5].map(t => <span>{t.toFixed(1)}s</span>)}
+                </div>
+                <output for="fps" aria-live="polite">4장 × 약 404토큰 + 소리 2초 × 20토큰 ≈ 1,656토큰</output>
+                <small>API 문서의 2 fps 예시를 기준으로 계산한 압축 전 추정치다. 실제 청구량은 프레임 압축과 재조회에 따라 달라진다.</small>
+              </figure>}
+              {part.figure === 'lvbench' && <figure>
+                <figcaption>LVBench · OpenAI 공개 평가</figcaption>
+                <table>
+                  <thead><tr><th>모델</th><th>정답률</th><th>답변당 추정 비용</th></tr></thead>
+                  <tbody>
+                    <tr><th>6.2 Astra</th><td>89.5%</td><td>$5.11</td></tr>
+                    <tr><th>6.3 Astra</th><td>90.6%</td><td>$0.26</td></tr>
+                  </tbody>
+                </table>
+              </figure>}
+              <div class="refs">{part.refs.map(id => {
+                const ref = references.get(id);
+                if (!ref) throw new Error('출처 확인 필요 ' + id);
+                return <a href={ref[1]} target="_blank" rel="noopener noreferrer">{ref[0]} ↗</a>
+              })}</div>
+            </div>
+          ))}
+        </section>
+      ))}
+      <section id="sources" data-panel>
+        <h2>원문과 검증 자료</h2>
+        <p>영상과 표지의 출처는 각 카드에 연결한 X 게시자입니다. FxTwitter로 게시물과 공개 지표를 조회했습니다. 실험을 직접 재현하거나 모든 영상의 편집 여부를 검증하지는 않았습니다.</p>
+        {Object.values(sources).map(([name,url]) => <a class="source" href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}
+      </section>
+      <div class="gallery">
+        {clips.map((clip,i) => (
+          <div class="clip" data-topic={topicByGroup.get(clip.group)} data-group={clip.group}>
+            <a class="preview" href={clip.url} target="_blank" rel="noopener noreferrer" aria-label={clip.title+' · X에서 보기'}>
+              <img loading="lazy" src={'/assets/articles/astra-skydive/' + clip.id + '.jpg'} alt={clip.title} />
+              <span>▶　X에서 보기</span>
+            </a>
+            <div class="description">
+              <div class="line"><b>{String(i+1).padStart(2,'0')}　{clip.group}</b><span>{clip.seconds}초</span></div>
+              <h3>{clip.title}</h3>
+              <p>{clip.note}</p>
+              <a href={clip.url} target="_blank" rel="noopener noreferrer">@{clip.author} · X 원문 ↗</a>
+              <div class="stats" class:list={{popular:clip.views >= 1000000}}>조회 {number(clip.views)} · 재게시 {number(clip.reposts)}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <section id="ending" data-panel>
+        <h2>{ending.title}</h2>
+        {ending.paragraphs.map(text => <p>{text}</p>)}
+        <h3>토론할 거리</h3>
+        <ol>
+          {ending.questions.map(([label,question],i) => (
+            <li>
+              <strong>{String(i+1).padStart(2,'0')}　{label}</strong>
+              <p>{question}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+    <footer><a id="prev">← 이전</a><a id="forward">다음 →</a></footer>
+  </article>
+</Layout>
+<script>
+  const root = document.querySelector<HTMLElement>('.episode')!;
+  const nav = root.querySelector('nav')!;
+  const links = [...nav.querySelectorAll('a')];
+
+  const stage = root.querySelector<HTMLElement>('.stage')!;
+  const previous = new Map([['#pen','#tokens'], ['#keys','#tokens'], ['#creative','#archive'], ['#robot','#speed'], ['#lips','#privacy'], ['#viral','#all'], ['#next','#ending']]);
+  let current = 0;
+  function select(scroll: boolean) {
+    const hash = previous.get(location.hash) ?? location.hash;
+    current = Math.max(0, links.findIndex(link => link.hash === hash));
+    const id = links[current].hash.slice(1);
+
+    stage.classList.toggle('wide', id === 'all' || id === 'sources' || id === 'ending');
+    links.forEach((link,i) => link.setAttribute('aria-current', String(i === current)));
+    root.querySelectorAll<HTMLElement>('[data-panel]').forEach(el => el.classList.toggle('inactive', el.id !== id));
+    root.querySelectorAll<HTMLElement>('.clip').forEach(el => el.classList.toggle('inactive', id !== 'all' && el.dataset.topic !== id));
+    for (const [name, index] of [['prev',current-1],['forward',current+1]] as const) {
+      const a = root.querySelector<HTMLAnchorElement>('#' + name)!;
+      a.hidden = !links[index];
+      if (links[index]) {
+        a.href = links[index].hash;
+        a.textContent = name === 'prev' ? '← ' + links[index].textContent : links[index].textContent + ' →';
+      }
+    }
+    const link = links[current];
+    nav.scrollLeft += link.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth-link.offsetWidth)/2;
+    if (scroll) window.scrollTo({ top: nav.offsetTop - 80, behavior: 'instant' });
+  }
+  select(Boolean(location.hash));
+  window.addEventListener('hashchange', () => select(true));
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.target instanceof Element && e.target.closest('video, input, textarea, select, [contenteditable]'))) return;
+    const delta = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (delta && links[current + delta]) {
+      e.preventDefault();
+      location.hash = links[current+delta].hash;
+    }
+  });
+  const fps = root.querySelector<HTMLSelectElement>('#fps')!;
+  const frames = root.querySelector<HTMLElement>('.frames')!;
+  const estimate = root.querySelector<HTMLOutputElement>('.sampling output')!;
+  function updateSampling() {
+    const rate = Number(fps.value);
+    const count = 2 * rate;
+    frames.replaceChildren(...Array.from({length: count}, (_, index) => {
+      const frame = document.createElement('span');
+      frame.textContent = (1 + index / rate).toFixed(rate === 8 ? 3 : rate === 4 ? 2 : 1) + 's';
+      return frame;
+    }));
+    const tokens = (404 * count + 40).toLocaleString('ko-KR');
+    estimate.value = `${count}장 × 약 404토큰 + 소리 2초 × 20토큰 ≈ ${tokens}토큰`;
+  }
+  updateSampling();
+  fps.addEventListener('change', updateSampling);
+  root.querySelector('#print')?.addEventListener('click', () => window.print());
+</script>
+<style>
+  .episode {width:min(1160px,92%); margin:40px auto 80px; word-break:keep-all; overflow-wrap:anywhere; line-height:1.65; --muted:#bcb4bf}
+  .meta, .line, footer {display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.84rem; color:var(--muted)}
+  a:hover, button:hover {color:var(--color-orange); cursor:pointer}
+  h1,h2,h3 {font-weight:750; line-height:1.32; letter-spacing:-.035em}
+  h1 {font-size:clamp(1.95rem,4.2vw,3.2rem); margin:24px 0 6px; text-wrap:balance}
+  header p {font-size:clamp(1rem,2vw,1.18rem); color:var(--muted)}
+  nav {display:flex; gap:24px; overflow:auto; white-space:nowrap; margin:24px 0 28px; border-bottom:1px solid var(--color-border-light); scroll-margin-top:80px}
+  nav a {padding:14px 0; color:var(--muted); font-weight:600}
+  nav a[aria-current=true] {color:var(--color-orange); border-bottom:3px solid}
+  h2 {font-size:clamp(1.45rem,3vw,2rem); margin:6px 0 10px}
+  .small,.stats {font-size:.82rem; color:var(--muted); margin-top:8px}
+  .stage:not(.wide) {display:grid; grid-template-columns:minmax(0,1fr) minmax(320px,34%); gap:5%; align-items:start}
+  .stage:not(.wide) .gallery {grid-template-columns:1fr; margin:0}
+  .stage:not(.wide) .clip[data-group="Skydive 로봇"] {order:-1}
+  .gallery:not(:has(.clip:not(.inactive))) {display:none}
+  .note {padding:22px 0; border-bottom:1px solid var(--color-border-light)}
+  .note h3 {font-size:1.12rem}
+  .note p {color:#d8d1d9; margin-top:10px; line-height:1.8}
+  .gallery {scroll-margin-top:85px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr)); gap:22px; margin:24px 0}
+  .clip {background:var(--color-bg-tertiary); border:1px solid var(--color-border-light); border-radius:14px; overflow:hidden}
+  .preview {position:relative; display:block; background:#060507}
+  .preview img {width:100%; aspect-ratio:16/10; object-fit:contain}
+  .preview span {position:absolute; bottom:10px; right:10px; font-size:.78rem; padding:6px 12px; background:#100816e6; border-radius:20px; color:white}
+  .preview:hover span {background:var(--color-orange); color:black}
+  .description {padding:18px}
+  .line b, .refs a,.description a {color:var(--color-green)}
+  .description h3 {font-size:1.18rem; margin:8px 0}
+  .description p {color:#d8d1d9; font-size:.94rem; margin-bottom:12px}
+  .description a,.refs {font-size:.88rem}
+  .popular {color:var(--color-orange)}
+  .refs {display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:14px}
+  #ending > p {max-width:780px; margin:14px 0; color:var(--color-text-secondary); line-height:1.85}
+  #ending h3 {font-size:1.35rem; margin:32px 0 12px}
+  #ending ol {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:0 36px}
+  #ending li {padding:20px 0; border-top:1px solid var(--color-border-light); break-inside:avoid}
+  #ending strong {display:block; color:var(--color-green); margin-bottom:6px; font-size:.93rem}
+  #ending li:last-child:nth-child(odd) {grid-column:1 / -1}
+  #ending li:last-child strong {color:var(--color-orange)}
+  .source {display:block; padding:14px 0; border-bottom:1px solid var(--color-border-light)}
+  figure {margin-top:16px; padding:18px; background:var(--color-surface); border-radius:12px; font-size:.92rem}
+  .bar {display:grid; grid-template-columns:5em 1fr 5em; gap:8px; text-align:right; align-items:center; margin:10px 0}
+  .bar i {display:block; height:10px; background:var(--color-green)}
+  figcaption {font-weight:700}
+  figure small {display:block; margin-top:10px; color:var(--muted); font-size:.82rem}
+  .pairs,.team {margin-top:12px}
+  .pairs {display:grid; grid-template-columns:auto 1fr; gap:8px 16px}
+  dt {color:var(--color-green); font-weight:600}
+  .team > div {padding:10px 0; border-top:1px solid var(--color-border-light)}
+  table {width:100%; margin-top:10px; font-variant-numeric:tabular-nums}
+  th,td {padding:7px 3px; text-align:right; border-top:1px solid var(--color-border-light)}
+  th:first-child {text-align:left}
+  tbody tr:last-child {color:var(--color-green)}
+  .sampling label {display:block; margin:12px 0}
+  select {color:var(--color-green); background:var(--color-bg-tertiary); border:1px solid var(--color-border); border-radius:6px; padding:3px 10px; margin-left:6px}
+  .frames {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin:12px 0; font-variant-numeric:tabular-nums}
+  .frames :global(span) {text-align:center; padding:12px 0; background:#35253b; border-bottom:3px solid var(--color-green)}
+  footer a {padding:14px; background:var(--color-surface); border-radius:10px}
+  #forward {margin-left:auto}
+  [hidden], .inactive {display:none}
+  @media (max-width:840px) {
+    .stage:not(.wide) {display:block}
+    .stage:not(.wide) .gallery {margin:16px 0}
+    .episode {margin-top:20px}
+    .meta {font-size:.76rem}
+  }
+  @media print {
+    :global(body),.episode * {background:white!important; color:black!important}
+    :global(body > header),:global(body > footer),nav,footer,button,.preview {display:none!important}
+    .episode {margin:0; width:100%}
+    .stage,section.inactive {display:block!important}
+    .clip.inactive,.gallery {display:block!important}
+    .note,.clip,figure {break-inside:avoid}
+    .note {padding:10px 0; font-size:10pt}
+    .note p {line-height:1.5}
+    #ending {break-before:page}
+    #ending ol {display:block}
+    #ending li {padding:8px 0}
+    section + section {margin-top:18px}
+    .description {padding:8px}
+    .bar i {border:3px solid black}
+    .source,.refs {font-size:9pt}
+    .source {padding:4px}
+  }
+</style>

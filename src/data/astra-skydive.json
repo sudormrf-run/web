@@ -1,0 +1,734 @@
+{
+  "title": "우리가 소음이라고 생각했던 것들은 사실 정보였다",
+  "subtitle": "GPT‑6.3 Astra의 오디오·영상 처리와 Skydive의 실시간 컴퓨터 제어",
+  "date": "2026.12.21",
+  "clips": [
+    {
+      "group": "펜",
+      "title": "펜을 따라 그린 글자와 그림",
+      "note": "손과 펜의 움직임에서 글자의 획과 그림의 윤곽을 추정한 사례다.",
+      "id": "2132156440534270400",
+      "author": "skalskip92",
+      "url": "https://x.com/skalskip92/status/2132156440534270400",
+      "views": 2752944,
+      "reposts": 866,
+      "seconds": 10
+    },
+    {
+      "group": "펜",
+      "title": "종이도 펜촉도 없는 Hello World",
+      "note": "손과 펜 윗부분만 보인다. 대문자까지 맞혔다는 보고. 익숙한 문구라는 단서도 크다.",
+      "id": "2131982229488492833",
+      "author": "hqmank",
+      "url": "https://x.com/hqmank/status/2131982229488492833",
+      "views": 480704,
+      "reposts": 179,
+      "seconds": 8
+    },
+    {
+      "group": "펜",
+      "title": "소리를 끄면 몇 단어가 남을까",
+      "note": "손과 마찰음이 함께 들어갔다. 같은 영상의 무음 비교 수치는 2차 자료에만 남아 있다.",
+      "id": "2131861614479769869",
+      "author": "saad_im5",
+      "url": "https://x.com/saad_im5/status/2131861614479769869",
+      "views": 461750,
+      "reposts": 213,
+      "seconds": 24
+    },
+    {
+      "group": "펜",
+      "title": "2019년 서명 장면까지 가능할까",
+      "note": "과거 영상에 적용한 사례. 당사자와 상황이 알려진 영상이라 답을 미리 짐작할 여지가 있다.",
+      "id": "2132499277264105716",
+      "author": "skalskip92",
+      "url": "https://x.com/skalskip92/status/2132499277264105716",
+      "views": 3210677,
+      "reposts": 1101,
+      "seconds": 27
+    },
+    {
+      "group": "독순",
+      "title": "르브론이 무슨 말을 했을까",
+      "note": "제작자는 독순 도구를 만들었다고 명시했다. 2024년에 이미 대화 내용이 인터넷에 돌던 장면이다.",
+      "id": "2132498722500083835",
+      "author": "thekriskay",
+      "url": "https://x.com/thekriskay/status/2132498722500083835",
+      "views": 3123528,
+      "reposts": 416,
+      "seconds": 34
+    },
+    {
+      "group": "독순",
+      "title": "팟캐스터가 자기 영상으로 재시험",
+      "note": "Alex Volkov가 무음 영상을 채점했다. 도구 없이 8.2%, 별도 GPU와 도구를 쓴 뒤 71.7%. 한 클립의 결과다.",
+      "id": "2133065738084876742",
+      "author": "altryne",
+      "url": "https://x.com/altryne/status/2133065738084876742",
+      "views": 7196,
+      "reposts": 4,
+      "seconds": 164
+    },
+    {
+      "group": "타건",
+      "title": "화면 밖 키보드, 화면 안 손가락",
+      "note": "Reddit 실험을 X에 다시 소개한 영상. 손의 움직임과 소리가 함께 들어 있다.",
+      "id": "2131925071069663676",
+      "author": "TrungTPhan",
+      "url": "https://x.com/TrungTPhan/status/2131925071069663676",
+      "views": 672438,
+      "reposts": 234,
+      "seconds": 103
+    },
+    {
+      "group": "타건",
+      "title": "중국어 문장을 타건음으로 추정",
+      "note": "작성자가 직접 입력한 문장이라고 밝혔다. 다른 사람의 녹음에서는 같은 결과가 바로 나오지 않았다.",
+      "id": "2132000510773432730",
+      "author": "op7418",
+      "url": "https://x.com/op7418/status/2132000510773432730",
+      "views": 187124,
+      "reposts": 39,
+      "seconds": 20
+    },
+    {
+      "group": "타건",
+      "title": "소리로 만든 글자별 타임라인",
+      "note": "Codex에 녹음을 주고 분석 페이지까지 요청했다. 작성자는 한 글자가 틀렸다고 보고했다.",
+      "id": "2132038372600471580",
+      "author": "RJasonHA",
+      "url": "https://x.com/RJasonHA/status/2132038372600471580",
+      "views": 11201,
+      "reposts": 6,
+      "seconds": 29
+    },
+    {
+      "group": "검증",
+      "title": "파쇄한 문서 네 장을 20분 만에?",
+      "note": "종잇조각을 위에서 스캔해 재조립했다는 주장. 발표용으로 편집한 영상이다. 조각에 인쇄된 정보가 남아 있다.",
+      "id": "2132926162313920640",
+      "author": "thijs",
+      "url": "https://x.com/thijs/status/2132926162313920640",
+      "views": 53718992,
+      "reposts": 11296,
+      "seconds": 62
+    },
+    {
+      "group": "검증",
+      "title": "가린 휴대폰 화면과 열 번의 후보",
+      "note": "DesignArena가 공개한 다섯 영상 중 네 건에서 열 후보 안에 답이 있었다. 첫 답의 적중률은 알 수 없다.",
+      "id": "2132995321836052915",
+      "author": "Intelligence_ai",
+      "url": "https://x.com/Intelligence_ai/status/2132995321836052915",
+      "views": 19296472,
+      "reposts": 5640,
+      "seconds": 30
+    },
+    {
+      "group": "검증",
+      "title": "눈에 비친 화면을 읽었다?",
+      "note": "공개된 영상은 추정을 시각화했다. 후속 재현에서 문자를 읽지 못했다는 기록도 있다.",
+      "id": "2132540568379220366",
+      "author": "DoctorYev",
+      "url": "https://x.com/DoctorYev/status/2132540568379220366",
+      "views": 2203038,
+      "reposts": 877,
+      "seconds": 9
+    },
+    {
+      "group": "검증",
+      "title": "흰 종이 뒤 웹캠의 2×2 화면",
+      "note": "화면 네 영역의 밝기 변화를 추정하고 영상 제목을 제시했다는 주장. 네 칸에서 원본 픽셀을 복원한 것은 아니다.",
+      "id": "2132669826766414203",
+      "author": "trackoor",
+      "url": "https://x.com/trackoor/status/2132669826766414203",
+      "views": 131632,
+      "reposts": 81,
+      "seconds": 15
+    },
+    {
+      "group": "소리",
+      "title": "자동차 소리에서 부품 애니메이션까지",
+      "note": "등속 조인트 마모를 지목하고 움직임을 시각화했다. 첫 추측 5/6이라는 작성자 집계 중 분해 확인은 두 건.",
+      "id": "2132229301802295714",
+      "author": "atareh",
+      "url": "https://x.com/atareh/status/2132229301802295714",
+      "views": 5802490,
+      "reposts": 1845,
+      "seconds": 57
+    },
+    {
+      "group": "소리",
+      "title": "56초 소리로 상상한 장면",
+      "note": "위쪽은 실제 장면, 아래쪽은 56초 분량의 소리만 듣고 코드로 재구성한 장면이다.",
+      "id": "2131565952256930149",
+      "author": "lawery_rolin",
+      "url": "https://x.com/lawery_rolin/status/2131565952256930149",
+      "views": 258923,
+      "reposts": 142,
+      "seconds": 56
+    },
+    {
+      "group": "해설",
+      "title": "메시의 골, 수비는 어디서 무너졌나",
+      "note": "수비수별 평가와 위치 표시, 화살표, 내레이션을 경기 영상에 추가한 사례다.",
+      "id": "2131471102853722370",
+      "author": "TheMoustafa_",
+      "url": "https://x.com/TheMoustafa_/status/2131471102853722370",
+      "views": 3467066,
+      "reposts": 1289,
+      "seconds": 90
+    },
+    {
+      "group": "해설",
+      "title": "헨드릭스의 Little Wing을 기타 레슨으로",
+      "note": "공연에 지판과 타브 악보를 맞췄다. 같은 음을 다른 줄에서도 낼 수 있어 손을 보는 이유가 생긴다.",
+      "id": "2131513729556815971",
+      "author": "gakonst",
+      "url": "https://x.com/gakonst/status/2131513729556815971",
+      "views": 1579385,
+      "reposts": 1208,
+      "seconds": 279
+    },
+    {
+      "group": "해설",
+      "title": "스트리트 파이터 6 대전 해설",
+      "note": "대전 녹화에 경기 흐름과 기술 사용 시점에 맞춰 해설을 붙였다.",
+      "id": "2131524861654876578",
+      "author": "gamemangaanime",
+      "url": "https://x.com/gamemangaanime/status/2131524861654876578",
+      "views": 773223,
+      "reposts": 871,
+      "seconds": 87
+    },
+    {
+      "group": "Astra 로봇",
+      "title": "양팔로 실제 루빅스 큐브 풀기",
+      "note": "제작자가 제공한 로봇 제어 프로그램을 썼다. 큐브 풀이와 실제로 돌리는 기술의 분담은 공개 글만으로 불명확하다.",
+      "id": "2132097846560043236",
+      "author": "itsvladmarian",
+      "url": "https://x.com/itsvladmarian/status/2132097846560043236",
+      "views": 42059,
+      "reposts": 34,
+      "seconds": 54
+    },
+    {
+      "group": "Astra 로봇",
+      "title": "수술 훈련 시뮬레이터에서 블록 전달",
+      "note": "두 팔 사이 전달을 10회씩 시험해 6.2는 2회, 6.3은 9회 성공했다고 보고했다. 실제 수술과는 거리가 있다.",
+      "id": "2131540283368341835",
+      "author": "pridgenmd",
+      "url": "https://x.com/pridgenmd/status/2131540283368341835",
+      "views": 3712,
+      "reposts": 5,
+      "seconds": 14
+    },
+    {
+      "group": "Skydive 로봇",
+      "title": "Voxel의 쓰레기 분류",
+      "note": "사무실 카메라와 브라우저 조종판을 사용했다. 20배속 영상으로 물건을 놓치는 장면도 나온다.",
+      "id": "2133093693548539976",
+      "author": "make_robot_go",
+      "url": "https://x.com/make_robot_go/status/2133093693548539976",
+      "views": 4512,
+      "reposts": 4,
+      "seconds": 92
+    },
+    {
+      "group": "Skydive 로봇",
+      "title": "다섯 손가락으로 볼트 세우기",
+      "note": "Sharpa의 CraftNet을 결합했다. 시뮬레이션과 실기를 정상 속도로 나란히 보여준다. 각 시스템의 역할 경계는 미공개.",
+      "id": "2133430460466463146",
+      "author": "SharpaRobotics",
+      "url": "https://x.com/SharpaRobotics/status/2133430460466463146",
+      "views": 35404,
+      "reposts": 32,
+      "seconds": 9
+    },
+    {
+      "group": "Skydive 로봇",
+      "title": "106초 만에 그린 코끼리 코",
+      "note": "마커 높이를 묻고 피드백을 받아 다시 그렸다. 106초는 두 번째 윤곽선에 걸린 시간이다.",
+      "id": "2132733325467082883",
+      "author": "runtimesi",
+      "url": "https://x.com/runtimesi/status/2132733325467082883",
+      "views": 9539,
+      "reposts": 14,
+      "seconds": 32
+    },
+    {
+      "group": "Skydive 로봇",
+      "title": "로봇 팔 둘이 겨룬 테이블 축구",
+      "note": "각 에이전트가 디지털 트윈에서 목표점을 찍는다. 제작진은 1m/s를 넘는 슛과 20패스가 넘는 랠리를 보고했다.",
+      "id": "2133955457114947918",
+      "author": "AngchenXie",
+      "url": "https://x.com/AngchenXie/status/2133955457114947918",
+      "views": 8718,
+      "reposts": 15,
+      "seconds": 78
+    },
+    {
+      "group": "주사위와 룰렛",
+      "title": "컵 속 주사위의 윗면 맞히기",
+      "note": "머그컵을 흔드는 휴대폰 영상과 소리로 주사위 눈을 9번 중 6번 맞혔다는 게시자 보고다. 화면에는 컵의 움직임을 따라가는 3D 모형이 나온다.",
+      "id": "2134008295828369539",
+      "author": "timbidefi",
+      "url": "https://x.com/timbidefi/status/2134008295828369539",
+      "views": 143704,
+      "reposts": 83,
+      "seconds": 62
+    },
+    {
+      "group": "주사위와 룰렛",
+      "title": "카지노 룰렛에서 구슬이 멈출 번호 맞히기",
+      "note": "게시자는 구슬이 멈추기 4초 전에 번호를 맞혔다고 주장했다. 영상은 한 판만 보여주며, 예측을 기록한 시점과 전체 시도 횟수는 확인되지 않았다.",
+      "id": "2133117615078072695",
+      "author": "SkadooshGG",
+      "url": "https://x.com/SkadooshGG/status/2133117615078072695",
+      "views": 3471644,
+      "reposts": 433,
+      "seconds": 14
+    }
+  ],
+  "sources": {
+    "astra": [
+      "OpenAI · GPT‑6.3 Astra 발표와 LVBench 비교",
+      "https://openai.com/index/introducing-gpt-6-3-astra/"
+    ],
+    "card": [
+      "OpenAI · Astra 시스템 카드 §3.2",
+      "https://deploymentsafety.openai.com/gpt-6-3-astra"
+    ],
+    "video": [
+      "OpenAI · video_read와 미디어 비용 예제",
+      "https://developers.openai.com/api/docs/guides/tools-video-understanding"
+    ],
+    "audio": [
+      "OpenAI · 오디오 이해와 입력 예시",
+      "https://developers.openai.com/api/docs/guides/audio-understanding"
+    ],
+    "price": [
+      "OpenAI · 오디오 문맥과 과금 단위",
+      "https://developers.openai.com/api/docs/pricing"
+    ],
+    "sky": [
+      "OpenAI · Skydive 속도 비교와 동작 방식",
+      "https://openai.com/index/meet-skydive/"
+    ],
+    "terra": [
+      "OpenAI · Terra 시스템 카드 §10, Skydive와 안전 검사",
+      "https://deploymentsafety.openai.com/gpt-6-1-terra/capabilities-assessment"
+    ],
+    "ms": [
+      "Orfloat · 클릭 실험 마지막 프레임 판독",
+      "https://orfloat.com/notes/openai-skydive/"
+    ],
+    "live": [
+      "OpenAI · Skydive 공개 시연 영상",
+      "https://www.youtube.com/watch?v=suIHOhNhgao"
+    ],
+    "pen": [
+      "필기 실험별 조건과 음소거 비교 기록",
+      "https://github.com/sumleo/awesome-astra-side-channel/blob/main/cases/handwriting.md#saad-pen-ablation"
+    ],
+    "lip": [
+      "독순 원본과 블라인드 비교 기록",
+      "https://github.com/sumleo/awesome-astra-side-channel/blob/main/cases/lip-reading.md"
+    ],
+    "keys": [
+      "키보드 녹음별 성공과 실패 기록",
+      "https://github.com/sumleo/awesome-astra-side-channel/blob/main/cases/typing.md"
+    ],
+    "sound": [
+      "소리 실험 모음과 자동차 분해 확인 범위",
+      "https://github.com/sumleo/awesome-astra-side-channel/blob/main/cases/sound-alone.md#atareh-car-audio"
+    ],
+    "light": [
+      "반사광과 눈동자 실험의 재현 한계",
+      "https://github.com/sumleo/awesome-astra-side-channel/blob/main/cases/reflections-and-light.md"
+    ],
+    "check": [
+      "TechSpot · 바이럴 영상 재검증 보도",
+      "https://www.techspot.com/news/115022-social-media-gpt-63-astra-can-rea.html"
+    ],
+    "decrypt": [
+      "Decrypt · 독순 채점과 필기 사례 취재",
+      "https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy"
+    ],
+    "edit": [
+      "파쇄기 영상 제작에 대한 작성자 답변",
+      "https://x.com/thijs/status/2132936036036772023"
+    ],
+    "robot": [
+      "Humanoids Daily · 실기 영상 배속과 제어 방식",
+      "https://www.humanoidsdaily.com/news/openai-skydive-robots-tuesday-labs-voxel-sharpa"
+    ],
+    "catalog": [
+      "LambdaHumanoid · 로봇 데모와 제어기 사양",
+      "https://github.com/LambdaHumanoid/Awesome-skydive-robotics"
+    ],
+    "match": [
+      "테이블 축구 한 시간 전체, 60배속",
+      "https://x.com/AngchenXie/status/2133955459694403615"
+    ],
+    "flow": [
+      "Flowith · Astra 시연 색인",
+      "https://github.com/flowith-ai/awesome-gpt-6.3-astra"
+    ],
+    "dice": [
+      "TVBS · 컵 속 주사위 별도 실험",
+      "https://news.tvbs.com.tw/life/4065744"
+    ],
+    "demos": [
+      "DeepDive · 주사위와 룰렛 원문 및 시연 조건",
+      "https://xiaopingfeng.com/deepdive/gpt-6-3-astra-demo-watch-guide/"
+    ],
+    "roulette": [
+      "Chaen · 룰렛 영상에서 확인할 수 있는 것",
+      "https://chaen.ai/en/journal/2026-12-17-gpt-6-3-astra-roulette-video-check-438492/"
+    ],
+    "terraModel": [
+      "OpenAI · GPT‑6.1 Terra의 시각 추론과 OSWorld 2.1 평가",
+      "https://openai.com/index/introducing-gpt-6-1-terra/"
+    ],
+    "skyHistory": [
+      "OpenAI · Mac용 Sky 개발사 인수 발표",
+      "https://openai.com/index/openai-acquires-software-applications-incorporated/"
+    ],
+    "credits": [
+      "OpenAI 발표 01:13 · Frontier Interfaces 팀 소개",
+      "https://www.youtube.com/watch?v=suIHOhNhgao&t=73s"
+    ],
+    "streaming": [
+      "OpenAI 발표 04:34 · 실시간 입력과 추론",
+      "https://www.youtube.com/watch?v=suIHOhNhgao&t=274s"
+    ],
+    "checks": [
+      "OpenAI 발표 16:48 · 안전 검사와 후학습 팀",
+      "https://www.youtube.com/watch?v=suIHOhNhgao&t=1008s"
+    ],
+    "learning": [
+      "OpenAI 발표 20:11 · 연구 배경과 평가",
+      "https://www.youtube.com/watch?v=suIHOhNhgao&t=1211s"
+    ],
+    "staff": [
+      "TechCrunch · Skydive 발표 현장 보도",
+      "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+    ]
+  },
+  "topics": [
+    {
+      "id": "tokens",
+      "label": "Astra 멀티모달",
+      "title": "소리로 순간을 찾고, 영상으로 확인한다",
+      "groups": [
+        "펜",
+        "타건"
+      ],
+      "sections": [
+        {
+          "heading": "펜이 종이에 닿는 순간",
+          "body": [
+            "글을 쓰든 다음 글자로 펜을 옮기든 손은 움직인다. 두 동작을 구분하는 단서가 종이를 긁는 소리다. 음성이 전혀 없는 구간도 소리와 화면을 시간순으로 맞춰 보면 의미가 생긴다.",
+            "GPT‑6.3 Astra는 업로드한 녹음의 소리를 모델이 처리할 수 있는 작은 정보 단위인 토큰으로 바꾼다. 전사 과정에서 사라지기 쉬운 말의 억양, 겹쳐 말하는 구간, 마찰음도 판단에 쓸 수 있다. 필기 영상에서 모델이 실제로 어느 단서를 얼마나 썼는지는 확인되지 않았다."
+          ],
+          "refs": [
+            "astra",
+            "pen",
+            "keys"
+          ],
+          "figure": ""
+        },
+        {
+          "heading": "파형 샘플, 문맥 토큰, 청구 토큰의 차이",
+          "body": [
+            "16 kHz 모노 PCM 녹음은 1초에 파형을 16,000번 측정한다. 이 신호를 모델이 다루는 표현으로 바꾸면 API 문맥에는 평균 약 10토큰이 잡힌다. 요금 계산에는 오디오 계수 2배를 적용한다.",
+            "문맥 사용량은 1분당 약 600토큰, 청구량은 1,200토큰이다. 이 비율만으로 100밀리초보다 짧은 소리를 구분할 수 없다고 결론 내릴 수 없다. 인코더가 소리를 묶는 방식과 내부 시간 해상도는 공개 문서에 없다."
+          ],
+          "refs": [
+            "audio",
+            "price"
+          ],
+          "figure": "audio"
+        },
+        {
+          "heading": "영상 입력에서 모델이 직접 고르는 것",
+          "body": [
+            "Responses API에서 영상 파일을 지정하고 video_read 도구를 허용하면 모델이 필요한 부분을 요청할 수 있다. 원본의 길이와 해상도, 프레임률을 조회한 다음 시간 구간, 초당 프레임 수, 잘라 볼 영역과 출력 크기를 고른다.",
+            "OpenAI 서버 또는 사용자의 앱이 해당 구간을 추출해 시각 정보가 붙은 이미지와 소리를 돌려준다. 둘 중 하나만 돌아오는 경우도 있다. 모델이 실제로 본 범위는 응답의 프레임별 타임스탬프와 오디오 시작 시각으로 확인한다."
+          ],
+          "refs": [
+            "video"
+          ],
+          "figure": "sampling"
+        },
+        {
+          "heading": "긴 영상에서 토큰을 아끼는 두 가지 방법",
+          "body": [
+            "첫째, 프레임을 함께 인코딩한다. 고정 카메라로 찍은 책상처럼 여러 장에 반복되는 내용은 한 장씩 독립적으로 처리할 때보다 적은 토큰으로 표현할 수 있다. 압축 효과는 장면에 따라 달라진다.",
+            "둘째, 중요한 순간에만 더 촘촘히 읽는다. OpenAI의 테니스 예시에서 첫 바운스는 화면상 1.92초에 보이고 소리는 2.02초에 들린다. 소리로 범위를 좁힌 뒤 앞뒤 화면을 다시 보면 듬성듬성 뽑은 프레임 사이의 움직임을 확인할 수 있다. 다시 읽은 구간도 비용에 포함된다."
+          ],
+          "refs": [
+            "video",
+            "price"
+          ],
+          "figure": ""
+        },
+        {
+          "heading": "한 시간짜리 영상에서 달라진 비용",
+          "body": [
+            "OpenAI가 공개한 LVBench는 한 시간 안팎의 영상에 대한 질의응답을 평가한다. 정답률은 1.1%포인트 올랐고 답변당 추정 비용은 약 95% 줄었다. 두 모델 전체를 비교한 결과여서 프레임 압축만의 기여도는 알 수 없다."
+          ],
+          "refs": [
+            "astra"
+          ],
+          "figure": "lvbench"
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "label": "Skydive 기술과 팀",
+      "title": "같은 Terra로 클릭 반응이 최대 26배 빨라진 과정",
+      "groups": [
+        "Astra 로봇",
+        "Skydive 로봇"
+      ],
+      "sections": [
+        {
+          "heading": "클릭을 마치기 전에도 다음 화면이 들어온다",
+          "body": [
+            "Skydive는 Mac 화면을 보며 마우스와 키보드를 조작하는 ChatGPT 기능이다. 출시 당시 사용한 모델은 GPT‑6.1 Terra다. Astra가 업로드된 영상에서 원하는 구간을 다시 읽을 수 있다면, Skydive는 지금 바뀌는 화면을 보며 행동한다.",
+            "기존에는 메뉴를 누른 뒤 화면을 다시 요청하고 전송해야 열린 메뉴를 볼 수 있었다. Skydive는 행동 중에도 바탕 화면 전체를 영상으로 전송한다. 추론 도중에도 새 화면과 사용자의 음성 토큰을 받아들여 작업 방향을 바꿀 수 있다."
+          ],
+          "refs": [
+            "sky",
+            "streaming",
+            "terra"
+          ],
+          "figure": "stream"
+        },
+        {
+          "heading": "줄어든 시간과 여전히 기다려야 하는 시간",
+          "body": [
+            "기존 방식에서는 클릭이 끝나야 다음 화면을 요청했다. 실시간 방식에서는 마우스가 움직일 때도 다음 화면을 전송하고 처리할 수 있다. 전송과 동작에 걸리는 시간이 일부 겹치므로, 전송량이 늘어도 모델이 다음 판단을 내리기까지의 대기는 짧아질 수 있다.",
+            "새 표적이 나타난 뒤 클릭할 때까지의 평균은 기본 모드에서 약 17배, 최고속에서 약 26배 빨라졌다. OSWorld 2.1의 여러 단계 작업은 약 11분에서 2분으로 단축됐다. 앱이 파일을 불러오거나 내보내는 시간까지 같은 비율로 줄지는 않는다.",
+            "OpenAI는 모델 추론과 Mac을 연결하는 소프트웨어를 함께 개편했다. 모델 연산, 네트워크, 앱이 각각 몇 밀리초를 줄였는지는 공개하지 않았다."
+          ],
+          "refs": [
+            "sky",
+            "ms"
+          ],
+          "figure": "speed"
+        },
+        {
+          "heading": "정확도를 뒷받침하는 시각 추론과 후학습",
+          "body": [
+            "메뉴를 여는 일에도 지시를 이해하고, 화면에서 해당 버튼을 찾고, 클릭 뒤 올바른 창이 떴는지 판단하는 능력이 필요하다. 개발진은 사전학습과 강화학습, 컴퓨터 사용 후학습, 추론 시스템을 함께 개선했다고 설명했다. 학습 데이터의 구성과 보상 설계는 공개하지 않았다.",
+            "공개 시연에서는 발표자가 Excalidraw에 설명 내용을 그리라고 지시한 뒤 동료와 기술 이야기를 이어 갔다. 모델은 대화를 그림의 소재로 쓰다가 “그리기를 멈추고 창을 닫아 달라”는 지시에 작업을 전환했다. 같은 음성 흐름에서 설명과 명령을 구별한 사례다.",
+            "별도 모델 평가인 OSWorld 2.1 오프라인 세트에서 GPT‑6.1 Terra는 중간 추론 설정으로 66.7%를 기록했다. GPT‑5.6 Terra의 최고 설정은 57.1%였다. 한편 같은 6.1 Terra를 쓴 기존 제품과 Skydive의 작업 성공률은 비슷했다. 모델 세대의 성능 차이와 제품의 속도 차이를 나눠 봐야 한다."
+          ],
+          "refs": [
+            "terraModel",
+            "streaming",
+            "learning",
+            "sky"
+          ],
+          "figure": ""
+        },
+        {
+          "heading": "실시간으로 잘못된 동작을 걸러내는 방법",
+          "body": [
+            "첫 단계의 분류기인 프로브가 모델 내부의 활성값을 보고 의심스러운 행동을 표시한다. 표시된 경우에만 두 번째 추론 시스템이 자세히 검토한다. 실행 전에 끝내야 하는 검사여서 1차 오탐이 잦으면 대기가 늘고, 놓치면 2차 검사 기회가 사라진다.",
+            "사용자 마우스 입력이 우선하며 메시지 전송이나 파일 영구 삭제 같은 일부 행동 전에는 검토할 시간을 준다."
+          ],
+          "refs": [
+            "terra",
+            "checks",
+            "sky"
+          ],
+          "figure": ""
+        },
+        {
+          "heading": "개발팀과 Mac 자동화의 계보",
+          "body": [
+            "Ari Weinstein이 이끄는 OpenAI Frontier Interfaces 팀이 제품을 소개했다. Weinstein은 Mac용 자연어 인터페이스 Sky를 만든 Software Applications Incorporated의 공동 창업자다. OpenAI는 2025년 10월 이 회사를 인수하면서 팀 전원이 합류한다고 발표했다.",
+            "아래는 출시 방송에서 직접 역할을 설명한 참여자다. 제품 개발과 모델 연구, 안전 검사가 어떻게 나뉘었는지 보여준다."
+          ],
+          "refs": [
+            "credits",
+            "checks",
+            "skyHistory",
+            "staff"
+          ],
+          "figure": "team"
+        },
+        {
+          "heading": "로봇에서도 같은 속도가 나올까",
+          "body": [
+            "테이블 축구 시연에서 Skydive는 디지털 트윈 위에 목표점을 찍는다. 로봇 제어기가 그 목표까지 팔을 움직이며 200Hz, 즉 5밀리초마다 동작을 조절한다. 화면 클릭 178밀리초와 로봇 제어 주기 5밀리초는 서로 다른 과정을 잰 값이다."
+          ],
+          "refs": [
+            "match",
+            "catalog",
+            "robot"
+          ],
+          "figure": ""
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "label": "장인의 감각",
+      "title": "기타 연주와 기계음에서 얻는 단서",
+      "groups": [
+        "소리",
+        "해설"
+      ],
+      "sections": [
+        {
+          "heading": "1969년 공연에서 운지법 추정",
+          "body": [
+            "같은 높이의 음을 여러 줄에서 낼 수 있는 기타에서는 손의 위치가 운지법을 좁히는 단서가 된다. 헨드릭스의 Little Wing 공연 영상에 지판과 타브 악보를 동기화한 사례가 있다."
+          ],
+          "refs": [],
+          "figure": ""
+        },
+        {
+          "heading": "자동차 이상음과 정비 기록",
+          "body": [
+            "자동차 소리 여섯 건에서 첫 추측이 다섯 번 맞았다는 게시자 보고가 있다. 실제 분해로 확인한 사례는 두 건이다. 이상음이 발생한 시점과 수리 전후의 녹음을 대조하면 원인 후보를 검토할 수 있다."
+          ],
+          "refs": [
+            "sound",
+            "flow",
+            "astra"
+          ],
+          "figure": ""
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "label": "독순과 검증",
+      "title": "바이럴 시연의 조건과 한계",
+      "groups": [
+        "독순",
+        "검증"
+      ],
+      "sections": [
+        {
+          "heading": "외부 도구 사용 여부",
+          "body": [
+            "Alex Volkov가 자신의 52초짜리 무음 영상에서 채점한 결과는 도구 없이 184단어 중 15단어(8.2%), GPU와 외부 독순 도구를 허용한 뒤 71.7%였다. 한 사람의 한 클립에서 나온 수치다."
+          ],
+          "refs": [],
+          "figure": ""
+        },
+        {
+          "heading": "정답 후보 수와 편집 여부",
+          "body": [
+            "휴대폰 시연은 영상 다섯 건 중 네 건에서 열 후보 안에 정답이 있었다. 첫 답의 적중률은 공개되지 않았다. 파쇄 문서 복원 영상은 작성자가 편집한 시연으로, 준비부터 복원까지의 전체 과정을 확인하기 어렵다."
+          ],
+          "refs": [
+            "lip",
+            "decrypt",
+            "check",
+            "edit",
+            "light",
+            "card"
+          ],
+          "figure": ""
+        }
+      ]
+    },
+    {
+      "id": "prediction",
+      "label": "주사위와 룰렛",
+      "title": "컵 안의 주사위와 아직 도는 룰렛",
+      "groups": [
+        "주사위와 룰렛"
+      ],
+      "sections": [
+        {
+          "heading": "주사위 한 개, 서로 다른 실험",
+          "body": [
+            "@timbidefi는 컵의 움직임과 충돌음으로 9번 중 6번을 맞혔다고 보고했다. 대만 TVBS가 따로 촬영한 실험에서는 AI가 5를 골랐고, 컵을 열자 1이 나왔다. 양쪽 모두 표본이 작고 촬영 조건도 다르다."
+          ],
+          "refs": [],
+          "figure": ""
+        },
+        {
+          "heading": "룰렛 한 판, 화면에 찍힌 4초",
+          "body": [
+            "영상에는 구슬이 도는 실제 화면과 예측 그래픽이 나란히 나온다. 그래픽이 결과보다 먼저 뜨더라도 모델이 답을 낸 시점까지 확인할 수는 없다. 원본 영상과 전체 시행 기록이 공개되지 않았다."
+          ],
+          "refs": [],
+          "figure": ""
+        },
+        {
+          "heading": "예측을 검증하는 기준",
+          "body": [
+            "결과가 드러나기 전에 영상을 끊고 첫 답을 기록한다. 같은 조건에서 실패까지 모두 집계해야 우연히 맞힐 확률과 비교할 수 있다. 공정한 육면체 주사위에서 한 숫자를 고르면 그 확률은 1/6이다."
+          ],
+          "refs": [
+            "dice",
+            "roulette",
+            "demos"
+          ],
+          "figure": ""
+        }
+      ]
+    }
+  ],
+  "ending": {
+    "title": "AI가 우리보다 더 잘 보고 듣게 되면?",
+    "paragraphs": [
+      "펜이 종이에 닿는 순간을 소리로 구별할 수 있다면, 여기에 로봇 손과 촉각 센서를 더해 보자. 이제 펜에 힘을 얼마나 줘야 하는지도 스스로 알아낼 수 있을까?"
+    ],
+    "questions": [
+      [
+        "로봇 학습 · 딸깍 소리가 정답이라면",
+        "로봇이 커넥터를 끼울 때마다 나는 소리와 손목에 걸린 힘을 기록하고, 전기가 통하는지 자동으로 검사한다. 로봇이 밤새 스스로 성공과 실패를 구분한다면 사람의 시범은 어느 단계에 필요할까?"
+      ],
+      [
+        "인간의 감각 너머 · 숲 전체의 소리를 10년간 듣는다면",
+        "새 한 마리의 울음보다 곤충이 조용해지는 시각과 새가 울기 시작하는 시각의 간격이 더 중요한 신호일 수도 있다. AI가 이 간격으로 숲의 변화를 예측한다면, 다른 대륙의 숲에서도 같은 패턴을 발견할까?"
+      ],
+      [
+        "능동적 관측 · 컵을 기울일까, 두드릴까?",
+        "컵 속 물체가 나무인지 금속인지 소리만으로 모호하다. 다음 모델이 로봇 팔로 컵을 기울이거나 한 번 두드릴 수 있다면, 단 한 번의 행동으로 가장 많은 가능성을 지우는 법을 어떻게 배울까?"
+      ],
+      [
+        "다음 모델은 어떤 감각을 새로 배울까?",
+        "로봇 손끝에 모델이 학습한 적 없는 촉각 센서를 붙여 보자. 컵이 미끄러지는 영상과 손끝의 진동을 몇 번 함께 경험하면, 다음 모델은 눈을 가려도 컵을 놓치기 직전에 쥐는 힘을 조절할 수 있을까?"
+      ],
+      [
+        "그래서 인간인 우리는 뭘 해야 할까?",
+        "내 일에서 남들은 놓치고 나만 알아채던 신호를 내일부터 AI도 읽을 수 있다고 하자. 그럼 앞으로 1년 동안 나는 뭘 연습할까? AI가 틀린 순간을 알아보는 안목일까, 아직 아무도 떠올리지 못한 문제를 찾아내는 능력일까?"
+      ]
+    ]
+  },
+  "team": [
+    [
+      "Ari Weinstein",
+      "Frontier Interfaces 팀 총괄"
+    ],
+    [
+      "Ryan Hileman",
+      "Skydive 연구와 제품 개발. 화면·음성 입력과 추론을 연결하는 방식 설명"
+    ],
+    [
+      "Luke Miles",
+      "Skydive 제품 개발과 엔지니어링. Mac 실시간 조작 시연 참여"
+    ],
+    [
+      "Hanson Wang",
+      "컴퓨터 사용 후학습. 모델 연구와 작업 성능 평가 설명"
+    ],
+    [
+      "Tomer",
+      "안전 팀. 실시간 2단계 검사 설계 설명"
+    ]
+  ]
+}
