@@ -1,0 +1,1362 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../../layouts/Layout.astro';
+import rawData from '../../../data/2027-great-sleep.json';
+
+interface SlideItem {
+  src: string;
+  alt: string;
+  caption: string;
+  isSlide?: boolean;
+}
+
+interface QuoteItem {
+  ko: string;
+  en: string;
+  who: string;
+  url: string;
+}
+
+interface YoutubeItem {
+  videoId: string;
+  title: string;
+  timestamps: { label: string; seconds: number }[];
+}
+
+interface CompareItem {
+  title: string;
+  left: { label: string; body: string };
+  right: { label: string; body: string };
+}
+
+interface TableItem {
+  headers: string[];
+  rows: string[][];
+}
+
+interface PillarItem {
+  num: string;
+  title: string;
+  body: string;
+}
+
+interface BlockItem {
+  heading: string;
+  sourceMeta: string;
+  sourceIds: string[];
+  figures?: SlideItem[];
+  quotes?: QuoteItem[];
+  youtube?: YoutubeItem;
+  compare?: CompareItem;
+  bullets?: { lead: string; text: string }[];
+  table?: TableItem;
+  pillars?: PillarItem[];
+  closing?: string;
+}
+
+interface SectionItem {
+  id: string;
+  code: string;
+  tabLabel: string;
+  title: string;
+  summary: string;
+  deckSlides: SlideItem[];
+  blocks: BlockItem[];
+}
+
+interface SourceItem {
+  title: string;
+  url: string;
+  kind: string;
+}
+
+interface ArticleData {
+  slug: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  badge: string;
+  heroSlide: SlideItem;
+  flowSlide: SlideItem;
+  lead: string[];
+  keyNumbers: { value: string; label: string; note: string }[];
+  sections: SectionItem[];
+  openQuestions: { label: string; question: string }[];
+  sources: Record<string, SourceItem>;
+}
+
+const data = rawData as unknown as ArticleData;
+const sourceEntries = Object.entries(data.sources);
+const sourceMap = new Map(sourceEntries);
+
+// 빌드 시점 검증: 모든 출처 id와 이미지 자산이 실제로 존재하는지 확인
+const publicRoot = path.resolve(process.cwd(), 'public');
+const verifyImage = (src: string) => {
+  const full = path.join(publicRoot, src.replace(/^\//, ''));
+  if (!fs.existsSync(full)) throw new Error(`2027-great-sleep: 누락된 이미지 자산: ${src}`);
+};
+verifyImage(data.heroSlide.src);
+verifyImage(data.flowSlide.src);
+for (const section of data.sections) {
+  for (const slide of section.deckSlides) verifyImage(slide.src);
+  for (const block of section.blocks) {
+    for (const id of block.sourceIds) {
+      if (!sourceMap.has(id)) throw new Error(`2027-great-sleep: 출처 목록에 없는 id: ${id}`);
+    }
+    for (const fig of block.figures ?? []) verifyImage(fig.src);
+  }
+}
+
+const tabs = [
+  { id: 'overview', label: '개요' },
+  ...data.sections.map((s) => ({ id: s.id, label: s.tabLabel })),
+  { id: 'sources', label: `출처 (${sourceEntries.length})` },
+];
+---
+
+<Layout title={data.title} description={data.subtitle} locale="ko" hideLanguageSwitcher>
+  <article class="gs-article" data-view="tabs">
+    <header class="gs-header">
+      <div class="gs-meta">
+        <a href="/knowledge/" class="gs-back">← Knowledge</a>
+        <span class="gs-badge">{data.badge} · {data.date}</span>
+        <div class="gs-actions">
+          <button type="button" id="toggle-all" class="gs-btn">전체 펼쳐 보기</button>
+          <button type="button" id="print-btn" class="gs-btn">자료 인쇄 ↗</button>
+        </div>
+      </div>
+      <h1>{data.title}</h1>
+      <p class="gs-subtitle">{data.subtitle}</p>
+    </header>
+
+    <nav class="gs-tabs" aria-label="방송 진행 순서">
+      {tabs.map((tab, i) => (
+        <a href={`#${tab.id}`} aria-current={i === 0 ? 'true' : 'false'}>{tab.label}</a>
+      ))}
+    </nav>
+
+    <div class="gs-panels">
+      <!-- 개요 패널 -->
+      <section id="overview" class="gs-panel" data-panel>
+        <div class="gs-lead">
+          {data.lead.map((p) => <p>{p}</p>)}
+        </div>
+
+        <div class="gs-stats">
+          {data.keyNumbers.map((item) => (
+            <div class="gs-stat-card">
+              <div class="gs-stat-val">{item.value}</div>
+              <div class="gs-stat-label">{item.label}</div>
+              <p class="gs-stat-note">{item.note}</p>
+            </div>
+          ))}
+        </div>
+
+        <figure class="gs-figure gs-slide-frame">
+          <button type="button" class="gs-img-trigger" data-lightbox-src={data.heroSlide.src} data-lightbox-caption={data.heroSlide.caption}>
+            <img src={data.heroSlide.src} alt={data.heroSlide.alt} loading="eager" />
+            <span class="gs-zoom-hint">클릭해 확대 ⤢</span>
+          </button>
+          <figcaption><strong>▲</strong> {data.heroSlide.caption}</figcaption>
+        </figure>
+
+        <figure class="gs-figure gs-slide-frame">
+          <button type="button" class="gs-img-trigger" data-lightbox-src={data.flowSlide.src} data-lightbox-caption={data.flowSlide.caption}>
+            <img src={data.flowSlide.src} alt={data.flowSlide.alt} loading="lazy" />
+            <span class="gs-zoom-hint">클릭해 확대 ⤢</span>
+          </button>
+          <figcaption><strong>▲</strong> {data.flowSlide.caption}</figcaption>
+        </figure>
+
+        <div class="gs-roadmap">
+          <h2>전체 흐름</h2>
+          <ol>
+            {data.sections.map((sec) => (
+              <li>
+                <a href={`#${sec.id}`} class="gs-roadmap-link">
+                  <span class="gs-roadmap-code">{sec.code}</span>
+                  <div>
+                    <strong>{sec.title}</strong>
+                    <p>{sec.summary}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- 본문 A~E 섹션 패널 -->
+      {data.sections.map((section) => (
+        <section id={section.id} class="gs-panel inactive" data-panel>
+          <div class="gs-section-head">
+            <span class="gs-section-pill">Section {section.code}</span>
+            <h2>{section.title}</h2>
+            <p class="gs-section-summary">{section.summary}</p>
+          </div>
+
+          {section.deckSlides.map((slide) => (
+            <figure class="gs-figure gs-slide-frame">
+              <button type="button" class="gs-img-trigger" data-lightbox-src={slide.src} data-lightbox-caption={slide.caption}>
+                <img src={slide.src} alt={slide.alt} loading="lazy" />
+                <span class="gs-zoom-hint">클릭해 확대 ⤢</span>
+              </button>
+              <figcaption><strong>▲</strong> {slide.caption}</figcaption>
+            </figure>
+          ))}
+
+          {section.blocks.map((block) => (
+            <div class="gs-block">
+              <div class="gs-block-head">
+                <h3>{block.heading}</h3>
+                <p class="gs-block-meta">{block.sourceMeta}</p>
+              </div>
+
+              {block.quotes && block.quotes.length > 0 && (
+                <div class="gs-quotes">
+                  {block.quotes.map((q) => (
+                    <blockquote class="gs-quote">
+                      <p class="gs-quote-ko">“{q.ko}”</p>
+                      <p class="gs-quote-en">“{q.en}”</p>
+                      <footer>
+                        <a href={q.url} target="_blank" rel="noopener noreferrer">{q.who} ↗</a>
+                      </footer>
+                    </blockquote>
+                  ))}
+                </div>
+              )}
+
+              {block.youtube && (
+                <div class="gs-video-wrap" data-video-id={block.youtube.videoId}>
+                  <div class="gs-video-frame">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${block.youtube.videoId}`}
+                      title={block.youtube.title}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                  <div class="gs-video-bar">
+                    <span class="gs-video-title">{block.youtube.title}</span>
+                    {block.youtube.timestamps.length > 0 && (
+                      <div class="gs-timestamps">
+                        {block.youtube.timestamps.map((ts) => (
+                          <button
+                            type="button"
+                            class="gs-ts-btn"
+                            data-seek={ts.seconds}
+                            data-video-target={block.youtube!.videoId}
+                          >
+                            ▶ {ts.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {block.figures && block.figures.length > 0 && (
+                <div class="gs-figures">
+                  {block.figures.map((fig) => (
+                    <figure class:list={['gs-figure', fig.isSlide ? 'gs-slide-frame' : 'gs-chart-frame']}>
+                      <button type="button" class="gs-img-trigger" data-lightbox-src={fig.src} data-lightbox-caption={fig.caption}>
+                        <img src={fig.src} alt={fig.alt} loading="lazy" />
+                        <span class="gs-zoom-hint">클릭해 확대 ⤢</span>
+                      </button>
+                      <figcaption><strong>▲</strong> {fig.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+
+              {block.compare && (
+                <div class="gs-compare">
+                  <h4>{block.compare.title}</h4>
+                  <div class="gs-compare-grid">
+                    <div class="gs-compare-card">
+                      <strong>{block.compare.left.label}</strong>
+                      <p>{block.compare.left.body}</p>
+                    </div>
+                    <div class="gs-compare-card gs-compare-accent">
+                      <strong>{block.compare.right.label}</strong>
+                      <p>{block.compare.right.body}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {block.bullets && block.bullets.length > 0 && (
+                <ul class="gs-bullets">
+                  {block.bullets.map((b) => (
+                    <li>
+                      <strong>{b.lead}</strong> — {b.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {block.table && (
+                <div class="gs-table-wrap">
+                  <table class="gs-table">
+                    <thead>
+                      <tr>
+                        {block.table.headers.map((h) => <th>{h}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {block.table.rows.map((row, idx) => (
+                        <tr class:list={{ 'gs-row-highlight': idx === block.table!.rows.length - 1 }}>
+                          {row.map((cell) => <td>{cell}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {block.pillars && block.pillars.length > 0 && (
+                <div class="gs-pillars">
+                  {block.pillars.map((pillar) => (
+                    <div class="gs-pillar-card">
+                      <span class="gs-pillar-num">{pillar.num}</span>
+                      <h4>{pillar.title}</h4>
+                      <p>{pillar.body}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {block.closing && (
+                <div class="gs-closing">
+                  <span class="gs-closing-badge">마무리</span>
+                  <p>{block.closing}</p>
+                </div>
+              )}
+
+              {block.sourceIds.length > 0 && (
+                <div class="gs-refs">
+                  {block.sourceIds.map((id) => {
+                    const src = sourceMap.get(id)!;
+                    return (
+                      <a href={src.url} target="_blank" rel="noopener noreferrer">
+                        <span class="gs-ref-kind">{src.kind}</span> {src.title} ↗
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          ))}
+
+          {section.id === 'humanity' && (
+            <div class="gs-questions">
+              <h3>Open Questions — 함께 생각해 볼 질문</h3>
+              <ol>
+                {data.openQuestions.map((q, idx) => (
+                  <li>
+                    <strong>{String(idx + 1).padStart(2, '0')} · {q.label}</strong>
+                    <p>{q.question}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </section>
+      ))}
+
+      <!-- 출처 패널 -->
+      <section id="sources" class="gs-panel inactive" data-panel>
+        <div class="gs-section-head">
+          <span class="gs-section-pill">References</span>
+          <h2>원문 및 1차 출처 ({sourceEntries.length}건)</h2>
+          <p class="gs-section-summary">모든 수치·그래프·인용구는 각 1차 공식 발표·보고서·인터뷰·보도 원문에 연결되어 있습니다.</p>
+        </div>
+        <ul class="gs-source-list">
+          {sourceEntries.map(([, item], idx) => (
+            <li>
+              <span class="gs-src-idx">{String(idx + 1).padStart(2, '0')}</span>
+              <span class="gs-src-kind">{item.kind}</span>
+              <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <footer class="gs-pager">
+      <a id="gs-prev" href="#overview" hidden>← 이전</a>
+      <a id="gs-next" href="#accel">A. 가속 신호 →</a>
+    </footer>
+  </article>
+
+  <dialog id="gs-lightbox" class="gs-lightbox" aria-label="이미지 확대 보기">
+    <div class="gs-lightbox-inner">
+      <button type="button" id="gs-lightbox-close" class="gs-lightbox-close" aria-label="닫기">✕ 닫기 (ESC)</button>
+      <img id="gs-lightbox-img" src="" alt="" />
+      <p id="gs-lightbox-cap"></p>
+    </div>
+  </dialog>
+</Layout>
+
+<script>
+  const article = document.querySelector<HTMLElement>('.gs-article')!;
+  const navLinks = [...article.querySelectorAll<HTMLAnchorElement>('.gs-tabs a')];
+  const panels = [...article.querySelectorAll<HTMLElement>('[data-panel]')];
+  const prevBtn = article.querySelector<HTMLAnchorElement>('#gs-prev')!;
+  const nextBtn = article.querySelector<HTMLAnchorElement>('#gs-next')!;
+  const toggleAllBtn = article.querySelector<HTMLButtonElement>('#toggle-all')!;
+  const printBtn = article.querySelector<HTMLButtonElement>('#print-btn')!;
+
+  let currentIndex = 0;
+  let showAll = false;
+
+  function applyTab(scroll: boolean) {
+    if (showAll) {
+      article.dataset.view = 'all';
+      panels.forEach((p) => p.classList.remove('inactive'));
+      navLinks.forEach((a) => a.setAttribute('aria-current', 'false'));
+      prevBtn.hidden = true;
+      nextBtn.hidden = true;
+      return;
+    }
+
+    article.dataset.view = 'tabs';
+    const hash = location.hash || '#overview';
+    const idx = navLinks.findIndex((a) => a.hash === hash);
+    currentIndex = idx >= 0 ? idx : 0;
+    const activeId = navLinks[currentIndex].hash.slice(1);
+
+    navLinks.forEach((a, i) => a.setAttribute('aria-current', String(i === currentIndex)));
+    panels.forEach((p) => p.classList.toggle('inactive', p.id !== activeId));
+
+    const prevLink = navLinks[currentIndex - 1];
+    prevBtn.hidden = !prevLink;
+    if (prevLink) {
+      prevBtn.href = prevLink.hash;
+      prevBtn.textContent = `← ${prevLink.textContent}`;
+    }
+
+    const nextLink = navLinks[currentIndex + 1];
+    nextBtn.hidden = !nextLink;
+    if (nextLink) {
+      nextBtn.href = nextLink.hash;
+      nextBtn.textContent = `${nextLink.textContent} →`;
+    }
+
+    if (scroll) {
+      article.querySelector('.gs-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (showAll) {
+        showAll = false;
+        toggleAllBtn.textContent = '전체 펼쳐 보기';
+      }
+      e.preventDefault();
+      history.replaceState(null, '', link.hash);
+      applyTab(true);
+    });
+  });
+
+  article.querySelectorAll<HTMLAnchorElement>('.gs-roadmap-link, #gs-prev, #gs-next').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (showAll) return;
+      e.preventDefault();
+      history.replaceState(null, '', link.hash);
+      applyTab(true);
+    });
+  });
+
+  toggleAllBtn.addEventListener('click', () => {
+    showAll = !showAll;
+    toggleAllBtn.textContent = showAll ? '탭으로 보기' : '전체 펼쳐 보기';
+    applyTab(false);
+  });
+
+  printBtn.addEventListener('click', () => window.print());
+
+  window.addEventListener('hashchange', () => {
+    if (showAll) {
+      showAll = false;
+      toggleAllBtn.textContent = '전체 펼쳐 보기';
+    }
+    applyTab(true);
+  });
+
+  // 키보드 화살표로 탭 이동
+  const dialog = document.getElementById('gs-lightbox') as HTMLDialogElement;
+  document.addEventListener('keydown', (e) => {
+    if (showAll || dialog.open) return;
+    if (e.target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' && currentIndex < navLinks.length - 1) {
+      history.replaceState(null, '', navLinks[currentIndex + 1].hash);
+      applyTab(true);
+    } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+      history.replaceState(null, '', navLinks[currentIndex - 1].hash);
+      applyTab(true);
+    }
+  });
+
+  // 라이트박스 확대 보기
+  const lbImg = document.getElementById('gs-lightbox-img') as HTMLImageElement;
+  const lbCap = document.getElementById('gs-lightbox-cap') as HTMLParagraphElement;
+  const lbClose = document.getElementById('gs-lightbox-close') as HTMLButtonElement;
+
+  article.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      lbImg.src = btn.dataset.lightboxSrc || '';
+      lbImg.alt = btn.querySelector('img')?.alt || '';
+      lbCap.textContent = btn.dataset.lightboxCaption || '';
+      dialog.showModal();
+    });
+  });
+
+  lbClose.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  // YouTube 타임스탬프 이동
+  article.querySelectorAll<HTMLButtonElement>('[data-seek]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const videoId = btn.dataset.videoTarget;
+      const sec = btn.dataset.seek || '0';
+      const wrap = article.querySelector<HTMLElement>(`.gs-video-wrap[data-video-id="${videoId}"]`);
+      const iframe = wrap?.querySelector('iframe');
+      if (iframe && videoId) {
+        iframe.src = `https://www.youtube.com/embed/${videoId}?start=${sec}&autoplay=1`;
+      }
+    });
+  });
+
+  applyTab(false);
+</script>
+
+<style>
+  .gs-article {
+    width: min(1060px, 92vw);
+    margin: 34px auto 96px;
+    --muted: #b5aeb8;
+  }
+
+  .gs-header {
+    margin-bottom: 24px;
+  }
+
+  .gs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .gs-back {
+    color: var(--color-orange);
+    font-weight: 600;
+  }
+
+  .gs-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+  }
+
+  .gs-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+
+  .gs-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+
+  .gs-btn:hover {
+    border-color: var(--color-orange);
+    color: var(--color-orange);
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 4vw, 2.65rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .gs-subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .gs-tabs {
+    position: sticky;
+    top: 64px;
+    z-index: 20;
+    display: flex;
+    gap: 4px 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+    background: rgba(13, 3, 15, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border-light);
+    margin: 24px 0 32px;
+    padding: 0 2px;
+    scroll-margin-top: 76px;
+  }
+
+  .gs-tabs a {
+    padding: 14px 2px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .gs-tabs a:hover {
+    color: var(--color-text-primary);
+  }
+
+  .gs-tabs a[aria-current="true"] {
+    color: var(--color-orange);
+    border-bottom-color: var(--color-orange);
+  }
+
+  .gs-panel {
+    scroll-margin-top: 132px;
+  }
+
+  .gs-panel.inactive {
+    display: none;
+  }
+
+  .gs-article[data-view="all"] .gs-panel + .gs-panel {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .gs-lead {
+    padding: 24px 26px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-orange);
+    border-radius: 14px;
+    margin-bottom: 26px;
+  }
+
+  .gs-lead p {
+    color: var(--color-text-secondary);
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  .gs-lead p + p {
+    margin-top: 12px;
+  }
+
+  .gs-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .gs-stat-card {
+    padding: 18px 20px;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-light);
+    border-radius: 14px;
+  }
+
+  .gs-stat-val {
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--color-orange);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  .gs-stat-label {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--color-text-primary);
+    margin-bottom: 6px;
+  }
+
+  .gs-stat-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .gs-figure {
+    margin: 22px 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .gs-slide-frame .gs-img-trigger {
+    background: #ffffff;
+  }
+
+  .gs-chart-frame .gs-img-trigger {
+    background: #ffffff;
+    padding: 10px;
+  }
+
+  .gs-img-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    cursor: zoom-in;
+    text-align: center;
+  }
+
+  .gs-img-trigger img {
+    display: block;
+    width: 100%;
+    max-height: 620px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  .gs-zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(13, 3, 15, 0.78);
+    color: #fafafa;
+    font-size: 0.74rem;
+    font-weight: 600;
+    opacity: 0.85;
+    transition: opacity 150ms ease, background 150ms ease;
+  }
+
+  .gs-img-trigger:hover .gs-zoom-hint {
+    opacity: 1;
+    background: var(--color-orange);
+    color: #0d030f;
+  }
+
+  .gs-figure figcaption {
+    padding: 14px 18px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #d8d1d9;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .gs-figure figcaption strong {
+    color: var(--color-orange);
+    margin-right: 4px;
+  }
+
+  .gs-roadmap {
+    margin-top: 32px;
+  }
+
+  .gs-roadmap h2 {
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+  }
+
+  .gs-roadmap ol {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .gs-roadmap-link {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    color: var(--color-text-primary);
+    transition: border-color 150ms ease, transform 150ms ease;
+  }
+
+  .gs-roadmap-link:hover {
+    border-color: var(--color-orange);
+    transform: translateY(-1px);
+  }
+
+  .gs-roadmap-code {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--color-accent-light);
+    color: var(--color-orange);
+    font-family: var(--font-mono);
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+
+  .gs-roadmap-link strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .gs-roadmap-link p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .gs-section-head {
+    margin-bottom: 22px;
+  }
+
+  .gs-section-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-green);
+    margin-bottom: 8px;
+  }
+
+  .gs-section-head h2 {
+    font-size: clamp(1.4rem, 3vw, 1.95rem);
+    line-height: 1.3;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .gs-section-summary {
+    font-size: 1.02rem;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+    padding: 14px 18px;
+    background: var(--color-surface);
+    border-radius: 10px;
+    border-left: 3px solid var(--color-green);
+  }
+
+  .gs-block {
+    padding: 28px 0;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .gs-block-head h3 {
+    font-size: 1.24rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+  }
+
+  .gs-block-meta {
+    margin-top: 4px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .gs-quotes {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  .gs-quote {
+    padding: 18px 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-orange);
+    border-radius: 12px;
+  }
+
+  .gs-quote-ko {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.6;
+  }
+
+  .gs-quote-en {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.55;
+  }
+
+  .gs-quote footer {
+    margin-top: 10px;
+    font-size: 0.82rem;
+  }
+
+  .gs-video-wrap {
+    margin: 20px 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .gs-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  .gs-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .gs-video-bar {
+    padding: 14px 16px;
+  }
+
+  .gs-video-title {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .gs-timestamps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .gs-ts-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-green);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .gs-ts-btn:hover {
+    border-color: var(--color-green);
+    background: rgba(67, 214, 168, 0.12);
+  }
+
+  .gs-bullets {
+    margin: 18px 0;
+    padding-left: 22px;
+    list-style: disc;
+    display: grid;
+    gap: 12px;
+  }
+
+  .gs-bullets li::marker {
+    color: var(--color-orange);
+  }
+
+  .gs-bullets li {
+    color: #dfd9e2;
+    line-height: 1.8;
+    font-size: 0.98rem;
+  }
+
+  .gs-bullets li strong {
+    color: var(--color-text-primary);
+  }
+
+  .gs-compare {
+    margin: 20px 0;
+  }
+
+  .gs-compare h4 {
+    font-size: 0.96rem;
+    color: var(--color-green);
+    margin-bottom: 10px;
+  }
+
+  .gs-compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .gs-compare-card {
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .gs-compare-accent {
+    border-color: var(--color-orange);
+    background: rgba(253, 115, 24, 0.08);
+  }
+
+  .gs-compare-card strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--color-text-primary);
+    margin-bottom: 8px;
+  }
+
+  .gs-compare-card p {
+    font-size: 0.92rem;
+    color: #d8d1d9;
+    line-height: 1.65;
+  }
+
+  .gs-table-wrap {
+    margin: 20px 0;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--color-border-light);
+    background: var(--color-surface);
+  }
+
+  .gs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .gs-table th,
+  .gs-table td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border-light);
+    line-height: 1.55;
+  }
+
+  .gs-table thead th {
+    color: var(--color-green);
+    font-weight: 700;
+    background: var(--color-bg-tertiary);
+  }
+
+  .gs-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .gs-row-highlight {
+    background: rgba(253, 115, 24, 0.12);
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+
+  .gs-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .gs-pillar-card {
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .gs-pillar-num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-orange);
+    margin-bottom: 8px;
+  }
+
+  .gs-pillar-card h4 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--color-text-primary);
+  }
+
+  .gs-pillar-card p {
+    font-size: 0.91rem;
+    color: #d8d1d9;
+    line-height: 1.7;
+  }
+
+  .gs-closing {
+    margin: 24px 0 12px;
+    padding: 22px 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(253, 115, 24, 0.14), rgba(67, 214, 168, 0.08));
+    border: 1px solid var(--color-orange);
+  }
+
+  .gs-closing-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--color-orange);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .gs-closing p {
+    font-size: 1.03rem;
+    line-height: 1.8;
+    color: var(--color-text-primary);
+  }
+
+  .gs-refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 16px;
+  }
+
+  .gs-refs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--color-green);
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(67, 214, 168, 0.08);
+    border: 1px solid rgba(67, 214, 168, 0.2);
+  }
+
+  .gs-refs a:hover {
+    border-color: var(--color-green);
+  }
+
+  .gs-ref-kind {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    opacity: 0.8;
+  }
+
+  .gs-questions {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .gs-questions h3 {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+  }
+
+  .gs-questions ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .gs-questions li {
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .gs-questions strong {
+    display: block;
+    color: var(--color-orange);
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+  }
+
+  .gs-questions p {
+    font-size: 0.93rem;
+    color: #d8d1d9;
+    line-height: 1.7;
+  }
+
+  .gs-source-list {
+    list-style: none;
+    display: grid;
+    gap: 2px;
+  }
+
+  .gs-source-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 0.92rem;
+  }
+
+  .gs-src-idx {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .gs-src-kind {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    color: var(--color-green);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .gs-pager {
+    display: flex;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .gs-pager a {
+    padding: 13px 18px;
+    border-radius: 10px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .gs-pager a:hover {
+    border-color: var(--color-orange);
+    color: var(--color-orange);
+  }
+
+  #gs-next {
+    margin-left: auto;
+  }
+
+  .gs-lightbox {
+    margin: auto;
+    max-width: min(96vw, 1360px);
+    max-height: 94vh;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: #140b18;
+    color: #fafafa;
+  }
+
+  .gs-lightbox::backdrop {
+    background: rgba(5, 2, 8, 0.85);
+    backdrop-filter: blur(6px);
+  }
+
+  .gs-lightbox-inner {
+    padding: 16px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gs-lightbox-close {
+    align-self: flex-end;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: #fafafa;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .gs-lightbox-inner img {
+    max-width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #ffffff;
+  }
+
+  .gs-lightbox-inner p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #d8d1d9;
+  }
+
+  @media (max-width: 720px) {
+    .gs-article {
+      margin-top: 20px;
+    }
+    .gs-actions {
+      margin-left: 0;
+    }
+    .gs-lead {
+      padding: 18px;
+    }
+  }
+
+  @media print {
+    :global(body),
+    .gs-article * {
+      background: white !important;
+      color: black !important;
+      border-color: #d4d4d8 !important;
+    }
+    :global(body > header),
+    :global(body > footer),
+    .gs-tabs,
+    .gs-actions,
+    .gs-pager,
+    .gs-zoom-hint,
+    .gs-video-wrap {
+      display: none !important;
+    }
+    .gs-article {
+      width: 100%;
+      margin: 0;
+    }
+    .gs-panel.inactive {
+      display: block !important;
+    }
+    .gs-panel + .gs-panel {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #d4d4d8 !important;
+    }
+    .gs-figure,
+    .gs-block,
+    .gs-quote {
+      break-inside: avoid;
+    }
+  }
+</style>
