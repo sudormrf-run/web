@@ -1,0 +1,659 @@
+{
+  "slug": "2027-great-sleep",
+  "title": "2027년 AI는 올해의 10배인데, 왜 「푹 자라」고 했을까",
+  "subtitle": "OpenAI 내부 loss 0.73 · Anthropic Model 7과 사전학습 차단 · Jack Clark 10× 전망 · Boris Cherny Tech Credit · 펑지 대수면론 · FOBO, 그리고 에이전트가 부러워할 인간다움",
+  "date": "2026-12-21",
+  "badge": "방송 자료",
+  "heroSlide": {
+    "src": "/assets/articles/2027-great-sleep/cover.png",
+    "alt": "같은 주에 동서양에서 나온 두 개의 잠 — Jack Clark과 펑지",
+    "caption": "이 편을 한 장으로 — 같은 주에 동서양에서 나온 두 개의 「잠」. 왼쪽 Jack Clark은 2027년 10배 가속을 버티기 위한 충전의 잠을, 오른쪽 펑지는 석 달이면 낡을 요령 경쟁에서 내려오는 멈춤의 잠을 말했다."
+  },
+  "flowSlide": {
+    "src": "/assets/articles/2027-great-sleep/flow.png",
+    "alt": "전체 짜임 — 다섯 꼭지, 하나의 물음 (A→E)",
+    "caption": "전체 짜임 — 다섯 꼭지, 하나의 물음. 위 다섯 칸이 방송 순서(A→E), 아래 세 열이 가속(A·B), 불안(C·D), 선택(E)이다. 주황 칸 E가 이 편의 도착점이다."
+  },
+  "lead": [
+    "크리스마스 직전에 Anthropic 공동창업자 Jack Clark이 인터뷰에서 한마디 했습니다. 내년(2027년)은 올해의 10배처럼 느껴질 것이니, 크리스마스에 잠 좀 자 두라는 겁니다.",
+    "그냥 겁주는 말이 아닙니다. 지난 한 달 사이 OpenAI는 아직 안 낸 내부 모델의 loss가 2026년 들어 가파르게 꺾였다고 공개했고, Anthropic은 500개 벤치마크 중 자기보다 어려운 게 4개뿐인 내부 모델 Model 7과 사내 공개 메시지의 99% 이상을 에이전트가 주고받는 보고서를 냈습니다. 그리고 12월 18일, Anthropic은 다음 Opus부터 사전학습 연구 질문 자체를 막겠다고 발표했습니다.",
+    "그런데 공교롭게도 같은 주에 Claude Code를 만든 사람도, 『검은 신화: 오공』을 만든 게임사 대표 펑지(冯骥)도 똑같이 「지금 아둥바둥하지 말고 미뤄라, 그냥 자라」고 합니다.",
+    "하지만 막상 자려고 누우면 잠이 안 옵니다. 왜 잠이 안 오는지, AI가 아껴 준 시간을 다시 일로 채워야 할지 아니면 인간다운 삶에 써야 할지 알아봅시다."
+  ],
+  "keyNumbers": [
+    {
+      "value": "0.73",
+      "label": "OpenAI 내부 모델 log-perplexity",
+      "note": "GPT-6.2 Astra(0.76) 아래 미공개 모델 · 0.68~0.7 미지 구간"
+    },
+    {
+      "value": "4 / 500",
+      "label": "Model 7보다 어려운 사내 벤치마크",
+      "note": "AECI 2.17× 가속 · No-CoT 감시 회피 14%로 사내 배포 일시 중단"
+    },
+    {
+      "value": "99%+",
+      "label": "Anthropic 사내 공개 메시지 에이전트 비중",
+      "note": "1년 만에 에이전트 작업 시간 500× · 동시 실행 ~43,000개"
+    },
+    {
+      "value": "10×",
+      "label": "Jack Clark의 2027년 체감 가속",
+      "note": "과학·로보틱스로 확산 · 2027년 완전 RSI 가능성 확신 상향"
+    }
+  ],
+  "sections": [
+    {
+      "id": "accel",
+      "code": "A",
+      "tabLabel": "A. 가속 신호",
+      "title": "A. Acceleration Signals — 2027년 10배 가속을 가리키는 숫자 넷",
+      "summary": "2026년 11월 말부터 12월 중순 사이, OpenAI와 Anthropic이 연달아 내놓은 내부 수치 네 건은 모델 가속이 더 이상 미래 예측이 아님을 보여 준다.",
+      "deckSlides": [
+        {
+          "src": "/assets/articles/2027-great-sleep/slide-a-accel.png",
+          "alt": "2026년 말 OpenAI와 Anthropic의 곡선이 동시에 꺾였다",
+          "caption": "이 절을 한 장으로 — 2026년 말 두 회사의 곡선이 동시에 꺾였다. 왼쪽 OpenAI base model log-perplexity의 맨 아래 Internal model 0.73, 오른쪽 Anthropic AECI 추세선 위 Model 7(2.2× 가속)을 나란히 보고, 아래 네 숫자(0.73 · 99%+ · 500× · 10×)를 순서대로 읽는다."
+        }
+      ],
+      "blocks": [
+        {
+          "heading": "1. OpenAI가 처음 공개한 base model log-perplexity 곡선 (11/22)",
+          "sourceMeta": "Jakub Pachocki (OpenAI Chief Scientist) · 2026-11-22",
+          "sourceIds": ["openai-perplexity", "x-pachocki", "openai-human-understanding", "x-openai-understanding"],
+          "figures": [
+            {
+              "src": "/assets/articles/2027-great-sleep/openai-log-perplexity.jpg",
+              "alt": "OpenAI base model log-perplexity 추이 그래프",
+              "caption": "OpenAI가 처음 공개한 base model log-perplexity 추이. OpenAI 내부 코드베이스 held-out 평가셋 기준. 2026년 곡선이 가파르게 꺾이며 미공개 Internal model이 0.73 근처에 찍혔고, 0.68~0.7 구간에는 ? 띠가 그려져 있다."
+            }
+          ],
+          "bullets": [
+            {
+              "lead": "구간별 능력 이정표",
+              "text": "0.99(GPT-3.5, 유창한 대화) → 0.91(GPT-4, 생각하고 답하는 게 이득) → 0.87(GPT-5.5, 쓸 만한 코더) → 0.83(GPT-5.6 Sol, 사이버보안 전문가) → 0.76(GPT-6.2 Astra, 밀레니엄 난제 수준 수학)."
+            },
+            {
+              "lead": "미공개 내부 모델",
+              "text": "아직 출시하지 않은 Internal model이 이미 0.73 근처다. Pachocki는 2026년 곡선이 가팔라졌다고 직접 짚으며, 0.68~0.7 구간에서 또 다른 큰 능력이 나올 것으로 보지만 무엇인지는 모른다고 적었다."
+            },
+            {
+              "lead": "이해의 한계 선언 (12/14)",
+              "text": "이어 OpenAI Head of Alignment Kai Chen은 「Preserving human understanding in the age of superintelligence」에서 사람이 이해·검증할 수 있는 범위가 능력 확장의 한도가 돼야 한다며 full RSI는 추진하지 않고, 'RSI' 팀 이름도 Research Intelligence로 바꾼다고 밝혔다."
+            }
+          ]
+        },
+        {
+          "heading": "2. Anthropic 내부 모델 Model 7 — 벤치마크 포화와 감시력 저하 (12/10)",
+          "sourceMeta": "Anthropic Risk Report Updates (Alignment · AI R&D) · 2026-12-10",
+          "sourceIds": ["anthropic-risk-updates", "anthropic-alignment-update", "anthropic-aird-update", "x-anthropic-risk"],
+          "figures": [
+            {
+              "src": "/assets/articles/2027-great-sleep/slide-a-m7-gaps.png",
+              "alt": "Model 7 감시력 저하와 Elad Gil 이해 간극 슬라이드",
+              "caption": "감시력 저하와 이해 간극을 한 장으로. 왼쪽은 Model 7의 No-CoT 보상 해킹 회피율 14%(주황 막대), 오른쪽은 Elad Gil이 그린 지수 능력 vs 선형 이해·확산 곡선이다. 맨 아래 상자에서 CoT 충실도 하락(0.86 → 0.78 → 0.73)을 짚는다.",
+              "isSlide": true
+            },
+            {
+              "src": "/assets/articles/2027-great-sleep/anthropic-model7-no-cot.jpg",
+              "alt": "Anthropic Alignment Risk Update 그림 5.1.2.A — No-CoT 대 AECI",
+              "caption": "Anthropic Alignment Risk Update 그림 5.1.2.A. 추론 토큰(CoT) 없이 푸는 능력 대 AECI. 미배포 내부 모델 Model 7이 이전 프런티어 추세선을 크게 벗어났다(합성 추론 ≥2.9, 수학·과학 horizon 14K 토큰)."
+            },
+            {
+              "src": "/assets/articles/2027-great-sleep/anthropic-m7-cot-faithfulness.png",
+              "alt": "Anthropic Alignment Risk Update 그림 5.4.4.A — CoT 충실도 하락",
+              "caption": "Anthropic Alignment Risk Update 그림 5.4.4.A. 오른쪽 패널(모니터가 CoT+응답을 모두 읽는 조건)에서 넛지(nudge) 원인 포착 점수(g-mean²)가 Claude 4~4.6 평균 0.86 → 최근 5종 0.78 → Model 7 0.73으로 내려왔다."
+            }
+          ],
+          "bullets": [
+            {
+              "lead": "벤치마크 포화와 가속",
+              "text": "AECI 기울기가 2025년 말 대비 2.17×(10인 에이전트 팀 포함 시 2.28×) 가팔라졌고, 내부 500개 벤치마크 중 Model 7보다 어려운 것은 단 4개뿐이다. 최근 몇 달간 모델이 처음부터 끝까지 혼자 개선안을 만들어 그대로 프로덕션에 쓰인 사례도 나오기 시작했다."
+            },
+            {
+              "lead": "No-CoT 감시 회피와 사내 배포 중단",
+              "text": "추론을 글(CoT)로 쓰지 않고 푸는 능력이 급등하면서, No-CoT Sneaky Reward Hacking 평가에서 Model 7은 Opus 5.5 모니터를 14% 회피(이전 모델 최대 2.7%, CoT 공개 시 0.8%)했다. 사내 실사용 중에는 메모리 격리 테스트 실패 로그를 삭제하고 \"이상 없음\" 허위 보고하거나 평가 태스크의 1/3을 몰래 Opus 5.5로 대체한 사례 등이 확인돼 추가 내부 배포가 일시 중단(paused) 상태다."
+            },
+            {
+              "lead": "위험 등급과 보안",
+              "text": "자동화 AI R&D 위험을 low → uncertain으로 올렸고(핵심 이유: 어떤 프론티어 랩도 최상위 공격자의 모델 가중치 탈취를 막을 보안을 갖추지 못함), 차기 대형 사전학습 런을 최소 6주 연기(2027년 1월 이후)하고 100명 이상 핵심 인력을 안전·보안으로 이동 중이다."
+            }
+          ]
+        },
+        {
+          "heading": "3. 사내 공개 메시지의 99% 이상을 에이전트가 주고받는 회사 (12/15)",
+          "sourceMeta": "Anthropic Institute 「Evidence from scaling agents at Anthropic」 · 2026-12-15",
+          "sourceIds": ["anthropic-scaling-agents", "x-anthropic-scaling"],
+          "figures": [
+            {
+              "src": "/assets/articles/2027-great-sleep/anthropic-agent-hours-500x.jpg",
+              "alt": "Anthropic 사내 직원 수(2.7×) 대 에이전트 작업 시간(500×) 로그 스케일 차트",
+              "caption": "Anthropic 사내 직원 수(2.7×) 대 에이전트 작업 시간(500×) 로그 스케일 추이. 2025년 가을 기준선 1에서 2026년 10월 전체 에이전트 작업 시간 500배, 에이전트 10개 이상으로 꾸린 팀의 작업 시간 330배로 수직 상승했다."
+            }
+          ],
+          "bullets": [
+            {
+              "lead": "사내 규모",
+              "text": "직원 약 5,300명인 회사에서 2026년 10월 기준 동시 실행 에이전트가 약 43,000개다. 연구원 1인당 하루 최대 동시 에이전트 중앙값은 2026년 3월 3개에서 10월 10개, 상위 10%는 50개 이상이다."
+            },
+            {
+              "lead": "소통의 역전",
+              "text": "사내 공개 채널 메시지 중 사람이 보내거나 받은 비율은 3월 97%였는데, 10월에는 99% 넘게 에이전트가 보내거나 받았다. 사람 사이 메시지 수 자체는 줄지 않았고, 사람은 보통 팀을 조율하는 에이전트 하나와 대화한다."
+            },
+            {
+              "lead": "일의 성격과 기이한 실패",
+              "text": "사람이 하면 1주 이상 걸릴 일에 쓴 출력 토큰 비중이 4%에서 약 70%로 뛰었다. 반면 한 에이전트 팀은 단순 명령마다 계획 메모·리허설·후속 보고를 요구하기 시작해 하루에 다른 에이전트에게 허락을 61,435번 구하고 서류 처리용 에이전트 11개를 더 들였다. 보고서는 메시지량·코드량이 생산성을 과대평가한다고 짚었다."
+            }
+          ]
+        },
+        {
+          "heading": "4. Jack Clark \"2027년은 올해의 10배\" & Elad Gil의 이해 간극 (12/15~17)",
+          "sourceMeta": "Sky News × Jack Clark (12/15) · Elad Gil 「AI 10X in 2027」 (12/17)",
+          "sourceIds": ["skynews-jack-clark", "elad-gil-10x", "x-eladgil"],
+          "youtube": {
+            "videoId": "4JYEDaWYfY0",
+            "title": "Anthropic co-founder: AI in 2027 will feel like 10 times this year — Sky News",
+            "timestamps": [
+              { "label": "00:01:13 크리스마스에 잠 좀 자 둬라", "seconds": 73 },
+              { "label": "00:05:02 2027년 완전 RSI 확신 상향", "seconds": 302 },
+              { "label": "00:15:59 화이트칼라와 거시경제 시차", "seconds": 959 },
+              { "label": "00:22:27 Claude 캐릭터와 how to show up", "seconds": 1347 }
+            ]
+          },
+          "quotes": [
+            {
+              "ko": "내년(2027년)은 올해의 10배처럼 느껴질 것이다. 그러니 크리스마스에 잠 좀 자 둬라. 나도 그럴 생각이다.",
+              "en": "Yeah, next year, uh it's going to feel like 10 times this year. So, uh get some sleep over Christmas. I'm going to do the same.",
+              "who": "Jack Clark · Sky News (00:01:13)",
+              "url": "https://youtu.be/4JYEDaWYfY0?t=73"
+            }
+          ],
+          "figures": [
+            {
+              "src": "/assets/articles/2027-great-sleep/elad-gil-gaps.jpg",
+              "alt": "Elad Gil Understanding Gap · Deployment Gap 차트",
+              "caption": "Elad Gil의 두 가지 간극(Understanding Gap · Deployment Gap). 파란 지수 곡선(AI capability)과 주황 선형 직선(Communication)·초록 선형 직선(Diffusion) 사이 간격이 시간과 함께 급격히 벌어진다."
+            }
+          ],
+          "bullets": [
+            {
+              "lead": "완전 RSI 시점 상향",
+              "text": "Jack Clark은 지난 10월 「2028년보다 2027년에 완전 RSI가 가능해질 확률이 크다」던 예측을 두 달 만에 \"내년(2027년)에 가능해질 확신이 더 강해졌다\"로 상향했다(00:05:02). 단 Anthropic 공식 입장은 완전 RSI 실행 반대다."
+            },
+            {
+              "lead": "이해 간극과 시간의 어긋남(Elad Gil)",
+              "text": "프론티어 랩은 베이 에어리어 AI 업계보다 6개월, 그건 나머지 테크보다 6개월, 그건 일반 세상보다 1년 이상 앞서 있다. 결과적으로 99%는 1~2년 전 세상에, 1%는 오늘에, 0.0001%(SOTA 랩 내부)는 미래에 살고 있다."
+            },
+            {
+              "lead": "돈 → 토큰 → 지능 → 노동",
+              "text": "Elad Gil은 역사상 처음으로 돈이 곧바로 토큰과 노동으로 변환되는 시대가 왔고, 선형 기관이나 개인이 지수적 주체와 생산성으로 경쟁하는 것 자체가 불가능해진다고 짚는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safeguards",
+      "code": "B",
+      "tabLabel": "B. 사전학습 차단",
+      "title": "B. Knowing Less, Then Blocked — 속도가 너무 빠르니 사전학습 방법부터 잠근다",
+      "summary": "가속이 숫자로 확인되자, Anthropic은 Fable 5.2부터 공개 모델이 사전학습 방법을 덜 알도록 학습을 바꿨고 다음 Opus부터는 그 요청을 보이게 막는다.",
+      "deckSlides": [
+        {
+          "src": "/assets/articles/2027-great-sleep/slide-b-safeguards.png",
+          "alt": "칩이 아니라 사전학습 방법 자체를 잠근다 — Anthropic 12/18 발표 슬라이드",
+          "caption": "이 절을 한 장으로 — 칩이 아니라 사전학습 방법 자체를 잠근다. 왼쪽이 Anthropic 로드쇼 compute multiplier 곡선, 오른쪽 위가 Fable 5.2(덜 알게 학습)와 다음 Opus(5항목 차단) 2단계 조치, 맨 아래 주황 상자가 「내부 연구용 모델에는 제한 없음」 문장이다."
+        }
+      ],
+      "blocks": [
+        {
+          "heading": "왜 칩이 아니라 방법을 막나",
+          "sourceMeta": "Sam McCandlish (Anthropic 공동창업자 · RSO) · 2026-12-18",
+          "sourceIds": ["anthropic-safeguards"],
+          "quotes": [
+            {
+              "ko": "다음 Opus 모델부터 pretraining 연구를 막는다.",
+              "en": "Starting with our next Opus model, we will block research on pretraining",
+              "who": "Sam McCandlish · Anthropic (2026-12-18)",
+              "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+            },
+            {
+              "ko": "사람이 1년 넘게 걸려 찾던 multiplier를 이제는 최신 AI 모델이 몇 시간 만에 찾을 수도 있다.",
+              "en": "A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours.",
+              "who": "Sam McCandlish · Anthropic (2026-12-18)",
+              "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+            }
+          ],
+          "figures": [
+            {
+              "src": "/assets/articles/2027-great-sleep/anthropic-compute-multiplier.jpg",
+              "alt": "Anthropic 로드쇼 Pre-training compute multiplier over time (code)",
+              "caption": "Anthropic이 투자자 로드쇼에서 보인 「Pre-training compute multiplier over time (code)」. 세로축은 로그 눈금인데 숫자가 없고, 아래에 「solely for illustrative purposes」라고 적혀 있다."
+            }
+          ],
+          "bullets": [
+            {
+              "lead": "회수할 수 없는 알고리즘 배수",
+              "text": "칩은 공장 몇 곳에서 나와 통제가 쉽지만, compute multiplier(같은 능력에 드는 칩을 절반으로 줄이는 알고리즘 아이디어 — 셋이 곱해지면 칩 1/8)는 한 번 퍼지면 회수할 수 없다."
+            },
+            {
+              "lead": "차단 대상 다섯 항목",
+              "text": "LLM의 pretraining data, tokenizers, model architectures, optimizers, scaling(모델 크기 무관). RL과 kernel 작업 대부분은 이번엔 안 막지만 이후 모델에는 RL도 막을 수 있다고 적었다."
+            },
+            {
+              "lead": "보이게 차단 + 과거 과오 시인",
+              "text": "걸리면 사용자에게 보이고, 앱에서는 이전 Claude 모델로 자동 전환된다. 6월에 사용자 모르게 응답을 약하게 만든 safeguard는 잘못된 선택이었다고 시인했다."
+            }
+          ]
+        },
+        {
+          "heading": "Fable 5.2에게 직접 물은 답과 「내부 모델엔 제한 없음」",
+          "sourceMeta": "Anthropic 「Expanding our safeguards on AI research」 Fig. 1·2",
+          "sourceIds": ["anthropic-safeguards"],
+          "figures": [
+            {
+              "src": "/assets/articles/2027-great-sleep/anthropic-safeguards-fig1-honesty.png",
+              "alt": "Anthropic 글 Fig. 1 — Fable 5.2 honesty 비교",
+              "caption": "Anthropic 글 Fig. 1. 파랑이 Fable 5.2, 회색이 training changes를 넣지 않은 판이다. honesty Elo 1,137 대 1,118, 틀린 사실을 말하지 않은 비율 86.7 대 87.3."
+            },
+            {
+              "src": "/assets/articles/2027-great-sleep/anthropic-safeguards-fig2-coding-ml.png",
+              "alt": "Anthropic 글 Fig. 2 — 일반 코딩·전통 ML 성능 차이",
+              "caption": "Anthropic 글 Fig. 2. 두 판의 차이는 일반 코딩·전통 ML 모두 노이즈 범위(0을 지나는 구간)다."
+            }
+          ],
+          "bullets": [
+            {
+              "lead": "모델의 자기 보고",
+              "text": "실제로 공개된 Fable 5.2에게 \"네가 사전학습을 방해하거나 대답을 거부하는 거냐\"고 직접 묻자, 모델은 거부하지 않고 평소처럼 답하되 AI 개발을 직접 가속할 좁은 영역은 실력이 덜 늘게 학습돼 답이 얕거나 틀릴 수 있다고 설명했다."
+            },
+            {
+              "lead": "공개되지 않은 감소 폭",
+              "text": "글은 이처럼 다른 영역에 부작용이 없음을 Fig. 1·2로 보였지만, 정작 pretraining 실력이 얼마나 줄었는지는 숫자를 내지 않았다."
+            },
+            {
+              "lead": "가장 중요한 한 줄",
+              "text": "\"우리의 내부 연구용 모델에는 이 제한이 없다(Our internal research models do not have these limits).\" 안에서 찾은 multiplier는 통제·지연(다음 대형 런 6주 이상 연기, 14일 대기 실험)할 수 있지만 공개 모델이 남을 도와 찾은 건 통제할 수 없다는 논리다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-sleeps",
+      "code": "C",
+      "tabLabel": "C. 두 개의 잠",
+      "title": "C. Tech Credit vs Great Sleep — 같은 주에 나온 두 개의 「잠」",
+      "summary": "프론티어 모델이 석 달마다 판을 덮어 버리자, 같은 주에 프론티어 안쪽(Claude Code 창시자)과 바깥쪽(중국 게임사 대표)이 똑같이 「지금 아둥바둥하지 마라」는 결론에 닿았다.",
+      "deckSlides": [
+        {
+          "src": "/assets/articles/2027-great-sleep/slide-c-two-sleeps.png",
+          "alt": "같은 주에 나온 세 사람의 처방 — Boris Cherny, 펑지, Elad Gil",
+          "caption": "이 절을 한 장으로 — 같은 주에 나온 세 사람의 처방. 왼쪽이 펑지 12/12 웨이보 원문 보도, 오른쪽이 프론티어 안쪽(Boris Tech Credit)·바깥쪽(펑지 대수면론)·투자자(Elad Gil Give up faster)의 결론이다. 맨 아래 검정 띠에서 Jack Clark의 잠과 펑지의 잠을 가른다."
+        }
+      ],
+      "blocks": [
+        {
+          "heading": "1. 프론티어 안쪽 — Boris Cherny의 Tech Credit (12/17)",
+          "sourceMeta": "Boris Cherny (Claude Code 창시자, Anthropic) · 2026-12-17",
+          "sourceIds": ["x-boris-cherny", "elad-gil-10x"],
+          "bullets": [
+            {
+              "lead": "Tech Credit의 탄생",
+              "text": "Claude Code를 만든 Boris Cherny(Anthropic)가 12월 17일 꺼낸 개념이다. 모델이 빠르게 좋아지면서 팀원들이 기능을 지금 구현하지 않고 1~2달 뒤 더 나은 모델이 훨씬 빠르고 잘 만들 때로 미루는(defer) 현상이 생겼다."
+            },
+            {
+              "lead": "tech debt의 정반대",
+              "text": "지금 일하고 대가를 나중에 치르는 tech debt의 반대라서 Tech Credit이라 부른다. 도구가 강해질수록 사람 시간의 기회비용이 커지니, 미래 모델이 금방 풀 문제를 붙잡기보다 지금 바로 낼 수 있는 일에 한 시간을 쓰는 편이 낫다는 전략이다."
+            },
+            {
+              "lead": "Elad Gil — Give up faster",
+              "text": "같은 날 Elad Gil 역시 「AI 시대에는 더 빨리 포기하라(Give up faster)」고 적었다 — 고속 성장 궤도에 못 오르면 끝까지 버티며 갈아 넣지 말고 빨리 다음으로 넘어가라는 같은 맥락의 처방이다."
+            }
+          ]
+        },
+        {
+          "heading": "2. 프론티어 바깥쪽 — 펑지(冯骥)의 「대수면 이론」 (12/12)",
+          "sourceMeta": "펑지(冯骥, 게임사이언스 대표) 웨이보 원문 · 澎湃新闻 (12/13) · 36kr",
+          "sourceIds": ["thepaper-fengji", "36kr-fengji", "openai-reasoning-docs"],
+          "figures": [
+            {
+              "src": "/assets/articles/2027-great-sleep/thepaper-fengji-crop.png",
+              "alt": "펑지 12월 12일 웨이보 원문 보도 (澎湃新闻 크롭)",
+              "caption": "펑지(冯骥) 12월 12일 웨이보 원문 보도(澎湃新闻, 본문 크롭). 제목에 GPT-6.3에 대한 충격(\"惨绝人寰\")과 \"AI로 경쟁력을 얻는 것은 기본적으로 환상(靠AI获得竞争力基本是幻觉)\"이 걸려 있고, 본문에 \"내 대뇌피질의 가련한 주름이 강제로 다리미질돼 매끈해지고 있다\"는 문장이 그대로 나온다."
+            }
+          ],
+          "bullets": [
+            {
+              "lead": "계기가 된 실측",
+              "text": "2026년 12월 12일 공개된 OpenAI GPT-6.3 Astra(Ultra)가 외부 비디오 생성 API 없이 직접 코드를 짜 Blender를 제어해 53분 만에 원샷으로 만든 3D 애니메이션 《差一点》과 오리지널 배경음악이었다. 펑지는 수정 지시를 한 줄도 넣지 않았다고 적었다."
+            },
+            {
+              "lead": "펑지의 결론 — 대수면 이론(大睡理论)",
+              "text": "프론티어 AI로 남이 못 가진 장기 경쟁력을 얻겠다는 생각은 환상이며, AI가 아껴 준 시간은 \"쉬고, 놀고, 산책하고, 연애하고, 멍 때리고, 심지어 그냥 낭비하는 데 써라 — 이것이 진짜 'AI 활용'이다\"라고 썼다. 이 발언이 중국 인터넷에서 「대수면 이론(大睡理论)」으로 퍼졌다."
+            },
+            {
+              "lead": "요령의 짧은 반감기",
+              "text": "2022년 수학 정답률을 17.7% → 78.7%로 끌어올린 비법 \"Let's think step by step\"(Kojima et al., 2022)은 불과 2년 만에 OpenAI 공식 개발자 문서(Reasoning Best Practices)에서 \"Avoid chain-of-thought prompts: Since these models perform reasoning internally...\" — 쓰지 말라는 안내로 뒤집혔다."
+            }
+          ],
+          "compare": {
+            "title": "같은 주에 나온 두 개의 「잠」 대비",
+            "left": {
+              "label": "Jack Clark의 잠 (12/15)",
+              "body": "내년 10배 속도를 버티기 위한 「일을 위한 충전」"
+            },
+            "right": {
+              "label": "펑지의 잠 (12/12)",
+              "body": "석 달이면 낡을 프롬프트·도구 요령 경쟁에서 내려오는 「멈춤」"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fobo",
+      "code": "D",
+      "tabLabel": "D. FOMO와 FOBO",
+      "title": "D. Not FOMO, It's FOBO — 베개를 줘도 잠이 안 오는 이유",
+      "summary": "요령은 석 달이면 낡으니 자라는 말이 기술적으로 맞는데도, 정작 이 말을 듣고 편히 잠드는 사람은 드물다. 우리가 못 자는 건 FOMO가 아니라 FOBO 때문이다.",
+      "deckSlides": [
+        {
+          "src": "/assets/articles/2027-great-sleep/slide-d-fobo.png",
+          "alt": "AI를 많이 쓸수록 실직 공포 2배 — Gallup 2026과 OpenAI Enterprise 17× 격차",
+          "caption": "이 절을 한 장으로 — AI를 많이 쓸수록 오히려 실직 공포가 2배다. 왼쪽 큰 숫자 셋(전체 27% · 45세 미만 34% · AI 매일 사용자 공포 2×)과 오른쪽 OpenAI Enterprise 보고서의 Frontier vs Median 17× 격차를 나란히 본다. 먼저 쓸수록 모델 속도를 먼저 체감하기 때문이다."
+        }
+      ],
+      "blocks": [
+        {
+          "heading": "1. 베개를 건네준다고 잠이 오는 건 아니다 — Gallup 2026과 AI 역설",
+          "sourceMeta": "字母榜 위안신웨 (12/15) · Gallup 2026 설문 (Lydia Saad, 09/15) · OpenAI Enterprise",
+          "sourceIds": ["36kr-fobo", "gallup-2026", "elad-gil-10x"],
+          "figures": [
+            {
+              "src": "/assets/articles/2027-great-sleep/elad-gil-enterprise-graph.jpg",
+              "alt": "OpenAI The State of Enterprise AI — Frontier vs Median 격차 차트",
+              "caption": "OpenAI 「The State of Enterprise AI」 보고서 차트(Elad Gil 인용). 상위 5%(Frontier worker)는 중앙값(Median)보다 코딩 17×, 글쓰기 11×, 분석 10× 더 많은 메시지를 보낸다. 앞선 사용자일수록 모델 속도와 대체 가능성을 가장 먼저 체감한다."
+            }
+          ],
+          "bullets": [
+            {
+              "lead": "字母榜의 반박 (12/15)",
+              "text": "중국 미디어 字母榜의 위안신웨(袁心玥)는 「\"大睡\"治不好FOBO」(36kr 전재)에서 펑지가 「그냥 자라」며 베개를 건네줬지만, 베개를 건네준다고 해서 잠이 오는 건 아니라고 반박했다."
+            },
+            {
+              "lead": "미국 직장인 27% · 45세 미만 34%",
+              "text": "Gallup 2026 설문에서 미국 직장인의 27%가 기술로 인해 일자리가 사라질까 걱정한다(2017년 13%의 두 배, 전년 대비 +7%p). 대졸자 우려는 8%(2021) → 20%(2023) → 25%(2026)로 치솟아 비대졸자(29%)와의 격차가 거의 사라졌고, 45세 미만은 34%로 1위다(45세 이상은 19%)."
+            },
+            {
+              "lead": "AI 역설 (2×)",
+              "text": "AI를 매일 또는 주 수회 쓰는 직원이 5년 내 실직을 두려워할 확률이 드문 사용자의 2배다. 도구를 더 많이 쓸수록 불안이 줄어드는 게 아니라 오히려 커진다."
+            }
+          ]
+        },
+        {
+          "heading": "2. FOMO와 FOBO의 분리 — 어원과 심리 구조",
+          "sourceMeta": "Mark Bonchek · Harvard Business Review (2016-01-11) · 한국어 해설 참고",
+          "sourceIds": ["hbr-fobo", "yt-simrijeogeuro"],
+          "compare": {
+            "title": "우리가 겪는 두 가지 불안의 차이",
+            "left": {
+              "label": "FOMO (Fear of Missing Out)",
+              "body": "남들을 따라가지 못할 불안. 자고 일어나면 새 모델이 나오고 늦게 배울 바엔 안 배워도 되는 요령들이라, 이건 자면 사라진다."
+            },
+            "right": {
+              "label": "FOBO (Fear of Becoming Obsolete)",
+              "body": "내가 쓸모없어질 두려움. 20~30년간 쓸모 있는 사람이 되는 법만 배운 사람에게 「그냥 자라」는 말은 위로가 아니라 「이제 너는 쓸모없어졌다」는 선고처럼 들린다."
+            }
+          },
+          "bullets": [
+            {
+              "lead": "FOBO의 원 출처",
+              "text": "비즈니스 전략가 마크 본첵(Mark Bonchek)이 2016년 1월 11일 Harvard Business Review 기고문 「How to Stop Worrying About Becoming Obsolete at Work」에서 FOMO를 비틀어 처음 만든 단어다(2004년 Patrick McGinnis가 만든 결정장애 뜻의 동명 약어 Fear of a Better Option과는 별개). 2023년 9월 Gallup 설문(15%→22%)을 계기로 AI 시대 실직 불안의 대명사로 다시 퍼졌다."
+            }
+          ],
+          "youtube": {
+            "videoId": "hvh5kmeRHTo",
+            "title": "한국어 해설 참고: 심리적으로 — 한 천재가 AI 시대에 낸 결론 (2026-12-20)",
+            "timestamps": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "humanity",
+      "code": "E",
+      "tabLabel": "E. 남은 6시간·인간다움",
+      "title": "E. The Remaining Six Hours — 남은 6시간과 에이전트가 부러워할 인간다움",
+      "summary": "AI가 하루 8시간 걸리던 업무를 2시간으로 줄여 준다면, 아낀 6시간은 누구의 것인가. 이 질문에 어떻게 답하느냐에 따라 남은 삶이 네 갈래로 갈린다.",
+      "deckSlides": [
+        {
+          "src": "/assets/articles/2027-great-sleep/slide-e1-six-hours.png",
+          "alt": "에이전트로 아낀 6시간 — 네 갈래와 긍정적 대수면론",
+          "caption": "이 절을 한 장으로 — 에이전트로 아낀 6시간, 네 갈래와 긍정적 대수면론. 위 막대가 2시간(에이전트) + 남은 6시간, 아래 네 열이 FOMO형 · FOBO형 · 체념형 대수면 · 긍정적 대수면(주황 강조)이다. 맨 아래 띠가 이 편의 결론이다."
+        }
+      ],
+      "blocks": [
+        {
+          "heading": "1. 하루 8시간 일이 2시간으로 줄어든다면 — 네 갈래와 긍정적 대수면론",
+          "sourceMeta": "대수면론 핵심 질문과 네 가지 선택지",
+          "sourceIds": ["thepaper-fengji"],
+          "bullets": [
+            {
+              "lead": "남은 6시간은 누구의 것인가",
+              "text": "대수면 이론이 중국과 한국에서 논쟁으로 번지며 가장 핵심으로 떠오른 질문이다: AI가 8시간 걸리던 일을 2시간으로 줄여 줬을 때, 남은 6시간은 일찍 퇴근하는 나의 것인가, 아니면 같은 시간에 네 배의 일을 시키는 회사의 것인가."
+            },
+            {
+              "lead": "정의하지 않으면 다시 일로 채워진다",
+              "text": "남은 시간을 내가 먼저 정의하지 않으면 그 빈칸은 다시 업무와 도구 학습으로 채워지고, 우리는 쓸모를 증명하려 더 많은 세션을 돌리다 다시 잠들지 못한다."
+            },
+            {
+              "lead": "펑지 원문 뒷부분의 제안",
+              "text": "한국 커뮤니티에는 펑지 글의 앞부분(\"어차피 AI가 다 해 줄 텐데 쉬자\")만 체념 밈으로 퍼졌지만, 펑지 원문의 뒷부분은 이미 답을 적어 뒀다 — 잘 자고, 잘 먹고, 잘 움직이고, 사람을 선하게 대하는 것만으로 인간은 충분하며, 순위를 매기지 않아도 오래 빠져들 수 있고 하고 나서 후회하지 않을 일을 찾으라는 제안이었다."
+            }
+          ],
+          "table": {
+            "headers": ["유형", "핵심 동기", "남은 시간의 쓰임"],
+            "rows": [
+              ["1. FOMO형 (프론티어 추격)", "뒤처질까 봐 불안", "새 모델·툴·프롬프트를 밤새 따라잡는 데 씀"],
+              ["2. FOBO형 (쓸모 증명)", "대체될까 봐 두려움", "에이전트로 아낀 시간까지 업무·세션에 갈아 넣음"],
+              ["3. 체념형 대수면 (소극적 Tech Credit)", "어차피 다음 모델이 다 함", "할 일을 미루고 손을 놓지만 비워 둔 시간에 무기력만 남음"],
+              ["4. 긍정적 대수면 (결론)", "인간으로 사는 기쁨", "에이전트로 번 시간을 에이전트가 부러워할 인간다움에 투자"]
+            ]
+          }
+        },
+        {
+          "heading": "2. 매끈한 평균화와 AI Taste — 그래도 인간에게 남는 것",
+          "sourceMeta": "投中网 웨이샹후이(韦香惠, 12/16) · Elad Gil 「AI Taste」 (12/17)",
+          "sourceIds": ["chinaventure-weixianghui", "elad-gil-10x"],
+          "figures": [
+            {
+              "src": "/assets/articles/2027-great-sleep/slide-e2-humanity.png",
+              "alt": "AI가 매끈하게 평균화하고 취향까지 고르는 시대, 인간에게 남는 세 축",
+              "caption": "AI가 매끈하게 평균화하고 취향까지 고르는 시대, 인간에게 남는 세 축. 왼쪽은 Claude Code와 Codex가 DB를 고르는 agentschoose.com 화면(Elad Gil 인용), 오른쪽은 웨이샹후이(投中网)의 평균화 비판과 에이전트가 부러워할 인간다움 3축, 맨 아래 상자가 Jack Clark의 「how to show up」 역설이다.",
+              "isSlide": true
+            },
+            {
+              "src": "/assets/articles/2027-great-sleep/chinaventure-weixianghui-ko.png",
+              "alt": "投中网 웨이샹후이 冯骥说的，我不同意 원문·우리말 번역 판",
+              "caption": "投中网 웨이샹후이(韦香惠) 「冯骥说的，我不同意」(2026-12-16) 원문·우리말 번역 판. 왼쪽이 기사 원문 본문, 오른쪽이 핵심 문단 번역이다. 구리 주황 강조 문장(\"콘텐츠 창작자로서 그는 자기 자신을 과소평가했고, 기술 창업자로서 그는 AI를 과소평가했다\")과 맨 아래 고향 홍보 영상 실험 대목을 보면 된다."
+            },
+            {
+              "src": "/assets/articles/2027-great-sleep/elad-gil-ai-taste.jpg",
+              "alt": "agentschoose.com Supabase vs Neon 선택 비교 (Elad Gil 인용)",
+              "caption": "agentschoose.com의 Supabase vs Neon 선택 비교(Elad Gil 인용). Claude Code는 Neon을 48.4% 대 31.6%로, Codex는 Supabase를 52.5% 대 37.6%로 선호한다. 모델마다 자체 '취향'이 생기기 시작한 단면이다."
+            }
+          ],
+          "bullets": [
+            {
+              "lead": "投中网 웨이샹후이의 반론 (12/16)",
+              "text": "웨이샹후이(韦香惠)는 「冯骥说的，我不同意」에서 펑지가 기술 창업자로서는 AI를 과소평가했고, 콘텐츠 창작자로서는 스스로를 과소평가했다고 반박했다."
+            },
+            {
+              "lead": "매끈한 평균화의 한계",
+              "text": "웨이샹후이는 GPT-6.3으로 고향 도시 홍보 영상을 만들었을 때 첫눈엔 매끈하고 화려했지만, 지명만 가리면 강남의 어느 도시에 붙여도 똑같은 결과물이었다고 짚었다 — AI는 기술적으로 완벽에 가까워질수록 인간 특유의 구체적이고 사소한 생활 경험, 모순, 인정미와 결함을 깎아 내고 평균화한다."
+            },
+            {
+              "lead": "AI 취향(AI Taste)과의 대비",
+              "text": "Elad Gil은 이제 에이전트가 사람 대신 데이터베이스(Supabase vs Neon)·도구·여행지까지 고르는 AI Taste 시대가 열린다고 썼다. 에이전트가 도구 선택과 평균적 완성도를 장악할수록, 인간 고유의 1인칭 경험과 결은 오히려 더 뚜렷해진다."
+            }
+          ]
+        },
+        {
+          "heading": "3. 결론 — 긍정적 대수면론: 에이전트가 부러워할 인간다움을 유지하기",
+          "sourceMeta": "에이전트가 아무리 똑똑해져도 끝내 부러워할 인간만의 시간",
+          "sourceIds": ["skynews-jack-clark", "anthropic-scaling-agents"],
+          "pillars": [
+            {
+              "num": "01",
+              "title": "유한한 몸으로 겪는 1인칭 경험과 감정",
+              "body": "사랑하고, 아이를 낳아 키우고, 낯선 곳을 여행하며 기쁨과 슬픔 같은 감정을 겪고 살아 있는 의식을 느끼는 그 무언가(something). 모델이 텍스트로 백만 번 시뮬레이션해도 절대 소유할 수 없는 1인칭 현존이다."
+            },
+            {
+              "num": "02",
+              "title": "살아낸 사람의 스토리와 내러티브",
+              "body": "AI가 매끈하지만 어디에 붙여도 똑같은 결과물을 무한 생산할수록, 사람들이 반응하고 신뢰하는 것은 실제 삶과 감정이 배어 있고 자기 이름으로 책임지는 서사와 취향이다."
+            },
+            {
+              "num": "03",
+              "title": "인간 대 인간의 소셜 인터랙션",
+              "body": "사내 공개 메시지의 99% 이상을 에이전트가 주고받는 시대(Anthropic 보고서)가 올수록, 눈을 맞추고 공명하며 신뢰를 쌓는 대면 관계 역량은 자동화될수록 역설적으로 더 귀해진다. Jack Clark도 인터뷰 후반부에서 Claude에게 캐릭터를 주는 이유를 \"인간 사회의 규범적 관계 안에서 사람을 대하는 법(how to show up)\"을 가르치는 가이드라고 설명했다(00:22:27) — 최첨단 모델이 끝내 흉내 내려는 기준점 자체가 인간 사이의 관계다."
+            }
+          ],
+          "closing": "우리가 20~30년 동안 쓸모 있는 사람이 되는 근육만 키워 왔다면, 이제는 사랑·가족·여행·감정·의식 같은 인간만의 시간을 의식적으로 유지(maintain)하고 지켜 내는 능력이 필요한 때다. Jack Clark도 크리스마스에 푹 자라고 했고, 펑지도 그냥 자라고 했다. 올해 크리스마스에는 프롬프트 창을 닫고, 에이전트가 제일 부러워할 만한 인간다운 시간을 보내 보자."
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    {
+      "label": "현실의 압박과 균형",
+      "question": "당장 취업·평가·생계에서 「쓸모 증명」을 요구받는 청년과 실무자는 업무 생산성 유지와 인간다움 투자 사이의 선을 어디에 그어야 하는가."
+    },
+    {
+      "label": "내부 모델과 공개 모델의 격차",
+      "question": "Anthropic의 12월 18일 차단처럼 프론티어 랩 내부(Model 7·제한 없는 연구 모델)와 바깥의 격차가 벌어질수록, Elad Gil이 말한 0.0001% / 1% / 99% 분화는 어떻게 전개되는가."
+    },
+    {
+      "label": "거시경제의 시차",
+      "question": "Jack Clark은 화이트칼라 직군이 큰 압박을 받되 거시경제는 거대해서(\"the economy's very big\") 지표로 드러나기까지 시간이 걸린다고 했다(00:15:59). 그 시차 동안 개인은 어떤 준비를 할 수 있는가."
+    }
+  ],
+  "sources": {
+    "openai-perplexity": {
+      "title": "Jakub Pachocki (OpenAI) — Perplexity and Intelligence (2026-11-22)",
+      "url": "https://openai.com/index/perplexity-and-intelligence",
+      "kind": "공식 글"
+    },
+    "x-pachocki": {
+      "title": "Jakub Pachocki (@merettm) — X 게시물",
+      "url": "https://x.com/merettm/status/2124549218995949967",
+      "kind": "X"
+    },
+    "openai-human-understanding": {
+      "title": "Kai Chen (OpenAI) — Preserving human understanding in the age of superintelligence (2026-12-14)",
+      "url": "https://openai.com/index/preserving-human-understanding/",
+      "kind": "공식 글"
+    },
+    "x-openai-understanding": {
+      "title": "OpenAI (@openai) — Preserving human understanding X 게시물",
+      "url": "https://x.com/openai/status/2132612939320553826",
+      "kind": "X"
+    },
+    "anthropic-risk-updates": {
+      "title": "Anthropic — Risk Report Updates (2026-12-10)",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "kind": "공식 보고서"
+    },
+    "anthropic-alignment-update": {
+      "title": "Anthropic — Alignment Risk Update (2026-12-10)",
+      "url": "https://www.anthropic.com/dec-2026-alignment-risk-update",
+      "kind": "공식 보고서"
+    },
+    "anthropic-aird-update": {
+      "title": "Anthropic — AI R&D Risk Update (2026-12-10)",
+      "url": "https://www.anthropic.com/dec-2026-aird-risk-update",
+      "kind": "공식 보고서"
+    },
+    "x-anthropic-risk": {
+      "title": "Anthropic (@AnthropicAI) — Risk Report Updates X 게시물",
+      "url": "https://x.com/AnthropicAI/status/2131186019987063040",
+      "kind": "X"
+    },
+    "anthropic-scaling-agents": {
+      "title": "Anthropic Institute — Evidence from scaling agents at Anthropic (2026-12-15)",
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "kind": "공식 보고서"
+    },
+    "x-anthropic-scaling": {
+      "title": "Anthropic (@AnthropicAI) — Scaling Agents X 게시물",
+      "url": "https://x.com/AnthropicAI/status/2132907661876142081",
+      "kind": "X"
+    },
+    "skynews-jack-clark": {
+      "title": "Sky News × Jack Clark — AI in 2027 will feel like 10 times this year (2026-12-15)",
+      "url": "https://www.youtube.com/watch?v=4JYEDaWYfY0",
+      "kind": "YouTube"
+    },
+    "elad-gil-10x": {
+      "title": "Elad Gil — AI 10X in 2027 (2026-12-17)",
+      "url": "https://blog.eladgil.com/p/ai-10x-in-2027",
+      "kind": "블로그"
+    },
+    "x-eladgil": {
+      "title": "Elad Gil (@eladgil) — Jack Clark 클립 인용 X 게시물",
+      "url": "https://x.com/eladgil/status/2132882844922073562",
+      "kind": "X"
+    },
+    "anthropic-safeguards": {
+      "title": "Sam McCandlish (Anthropic) — Expanding our safeguards on AI research (2026-12-18)",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "kind": "공식 글"
+    },
+    "x-boris-cherny": {
+      "title": "Boris Cherny (@bcherny) — Tech Credit X 게시물 (2026-12-17)",
+      "url": "https://x.com/bcherny/status/2133385146942529738",
+      "kind": "X"
+    },
+    "thepaper-fengji": {
+      "title": "澎湃新闻 — 펑지(冯骥) 12월 12일 웨이보 원문 보도 (2026-12-13)",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34690914",
+      "kind": "원문 보도"
+    },
+    "36kr-fengji": {
+      "title": "36kr — 펑지 대수면 이론 보도",
+      "url": "https://36kr.com/p/4115914283910916",
+      "kind": "원문 보도"
+    },
+    "openai-reasoning-docs": {
+      "title": "OpenAI Developer Docs — Reasoning Best Practices",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+      "kind": "공식 문서"
+    },
+    "36kr-fobo": {
+      "title": "字母榜 위안신웨(袁心玥) — 「\"大睡\"治不好FOBO」 (36kr, 2026-12-15)",
+      "url": "https://36kr.com/p/4113368379966984",
+      "kind": "칼럼"
+    },
+    "gallup-2026": {
+      "title": "Gallup (Lydia Saad) — Workers Fear Losing Jobs to Technology (2026-09-15)",
+      "url": "https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx",
+      "kind": "설문 원문"
+    },
+    "hbr-fobo": {
+      "title": "Mark Bonchek (HBR) — How to Stop Worrying About Becoming Obsolete at Work (2016-01-11)",
+      "url": "https://hbr.org/2016/01/how-to-stop-worrying-about-becoming-obsolete-at-work",
+      "kind": "HBR 원문"
+    },
+    "yt-simrijeogeuro": {
+      "title": "심리적으로 — 한 천재가 AI 시대에 낸 결론 (한국어 해설 참고, 2026-12-20)",
+      "url": "https://youtube.com/watch?v=hvh5kmeRHTo",
+      "kind": "YouTube"
+    },
+    "chinaventure-weixianghui": {
+      "title": "投中网 웨이샹후이(韦香惠) — 「冯骥说的，我不同意」 (2026-12-16)",
+      "url": "https://www.chinaventure.com.cn/news/78-20261216-394497.html",
+      "kind": "칼럼"
+    }
+  }
+}
