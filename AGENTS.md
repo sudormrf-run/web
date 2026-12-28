@@ -59,6 +59,7 @@ src/
 - `/events/`, `/en/events/` - 행사. 영어 route는 현재 한국어 events collection을 사용
 - `/projects/`, `/en/projects/` - 프로젝트 목록(현재 항목: 기술 사상검증구역)
 - `/tech-ideology-test/` - 기술 사상검증구역 테스트. `public/` 아래 정적 파일이라 Astro 라우팅·레이아웃 밖에서 돈다. 원본은 별도 저장소(`~/gotgan/tech_ideology_test/`)이고 여기 파일은 복사본이므로 직접 고치지 않는다
+- `/knowledge/articles/ai-news-top10-2026/` - 2026 AI 뉴스 Top 10 보드. `public/` 아래 자립형 정적 HTML이라 Astro 레이아웃 밖에서 돈다
 - `/about/`, `/en/about/` - 소개
 
 ## i18n
