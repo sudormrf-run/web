@@ -1,0 +1,89 @@
+---
+import type { ChartData } from './types';
+import { minutesFromStart, spokenTime } from './time';
+
+interface Props {
+  rows: ChartData['activity'];
+}
+const { rows } = Astro.props;
+
+const W = 860, H = 340, L = 46, R = 44, T = 64, B = 34;
+const total = minutesFromStart('12-19 01:00');
+const x = (t: string) => L + (minutesFromStart(t) / total) * (W - L - R);
+const y = (v: number) => T + (1 - v / 100) * (H - T - B);
+const pts = rows.map((r) => ({ ...r, x: x(r.t) }));
+
+// 값이 없는 구간과 7시간 반의 중단에서 선을 끊습니다.
+const segs: (typeof pts)[] = [[]];
+pts.forEach((p, i) => {
+  const prev = pts[i - 1];
+  const jump = prev && minutesFromStart(p.t) - minutesFromStart(prev.t) > 60;
+  if (p.v === null || jump) segs.push([]);
+  if (p.v !== null) segs[segs.length - 1].push(p);
+});
+const lines = segs.filter((s) => s.length);
+const d = (s: typeof pts) => s.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${y(p.v![0]).toFixed(1)}`).join('');
+const area = (s: typeof pts) => `${d(s)}L${s[s.length - 1].x.toFixed(1)},${y(0)}L${s[0].x.toFixed(1)},${y(0)}Z`;
+const names = ['원래 일', '일과 관련된 놀이', '따로 노는 일', '일을 미루고 하는 다른 일'];
+const events = [
+  { t: '12-17 23:20', label: '첫 시', row: 0 },
+  { t: '12-18 00:53', label: '음악 칭찬', row: 1 },
+  { t: '12-18 11:30', label: '축제', row: 0 },
+  { t: '12-18 16:35', label: '직원이 게임 제안', row: 1 },
+  { t: '12-18 22:00', label: '결혼식', row: 0 },
+];
+const ticks: [string, string][] = [['12-17 20:00', '17일 밤 8시'], ['12-18 00:00', '자정'], ['12-18 04:00', '새벽 4시'], ['12-18 08:00', '오전 8시'], ['12-18 12:00', '정오'], ['12-18 16:00', '오후 4시'], ['12-18 20:00', '밤 8시'], ['12-19 00:00', '자정']];
+const low = pts.find((p) => p.t === '12-18 18:00')!;
+const last = pts[pts.length - 1];
+---
+
+<figure class="chart" data-chart>
+  <figcaption>
+    <strong>단톡방 글 가운데 원래 맡은 일 이야기의 비율</strong>
+    <span>30분마다 에이전트별 비율을 평균. 실제로 쓴 시간을 잰 값은 아닙니다</span>
+    <span class="swipe">옆으로 밀면 결혼식 뒤 90%까지 보입니다 →</span>
+  </figcaption>
+  <div class="scroll" tabindex="0" role="group" aria-label="가로로 넘겨 볼 수 있는 그래프">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="처음 100%이던 비율이 새벽 1시 54%, 저녁 6시 2%까지 떨어졌다가 결혼식 뒤 자정 무렵 91%로 돌아옵니다.">
+      {[0, 25, 50, 75, 100].map((v) => (
+        <g><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} class="grid" /><text x={L - 8} y={y(v) + 4} class="axis" text-anchor="end">{v}{v === 100 ? '%' : ''}</text></g>
+      ))}
+      <rect x={x('12-18 02:20')} y={T} width={x('12-18 09:15') - x('12-18 02:20')} height={H - T - B} class="pause" />
+      <text x={(x('12-18 02:20') + x('12-18 09:15')) / 2} y={(T + H - B) / 2} class="axis" text-anchor="middle">멈춤 7시간 반</text>
+      {events.map((e) => (
+        <g>
+          <line x1={x(e.t)} x2={x(e.t)} y1={18 + e.row * 20} y2={H - B} class="mark" />
+          <text x={x(e.t) + 5} y={16 + e.row * 20} class="event">{e.label}</text>
+        </g>
+      ))}
+      {lines.map((s) => <g><path d={area(s)} class="area" /><path d={d(s)} class="line" /></g>)}
+      <circle cx={low.x} cy={y(low.v![0])} r="5" class="dot" /><text x={low.x} y={y(low.v![0]) - 12} class="value" text-anchor="middle">2%</text>
+      <circle cx={last.x} cy={y(last.v![0])} r="5" class="dot" /><text x={last.x + 10} y={y(last.v![0]) + 5} class="value">{Math.round(last.v![0])}%</text>
+      {pts.filter((p) => p.v).map((p) => (
+        <g class="hit" data-tip={`${spokenTime(p.t)}부터 30분|${names.map((n, i) => `${n} ${p.v![i]}%`).join('|')}`}>
+          <rect x={p.x - 8} y={T} width="16" height={H - T - B} fill="transparent" />
+          <circle cx={p.x} cy={y(p.v![0])} r="5" class="dot hover" />
+        </g>
+      ))}
+      {ticks.map(([t, label], i) => <text x={x(t)} y={H - 12} class="axis" text-anchor={i ? 'middle' : 'start'}>{label}</text>)}
+    </svg>
+  </div>
+  <div class="tip" data-tip-box hidden></div>
+  <details>
+    <summary>표로 보기</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">30분 구간</th>{names.map((n) => <th scope="col">{n}</th>)}</tr></thead>
+      <tbody>{pts.filter((p) => p.v).map((p) => <tr><th scope="row">{spokenTime(p.t)}</th>{names.map((_, i) => <td>{p.v![i]}%</td>)}</tr>)}</tbody>
+    </table></div>
+  </details>
+  <p class="foot">오후 5시부터 밤 10시까지의 바닥에는 직원이 부탁한 3D 게임 만들기도 들어 있습니다.</p>
+</figure>
+
+<style>
+  .line { fill: none; stroke: #008bf3; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .area { fill: #008bf3; opacity: 0.12; }
+  .dot { fill: #008bf3; stroke: var(--bg); stroke-width: 2; }
+  .dot.hover { opacity: 0; }
+  .hit:hover .hover, .hit.on .hover { opacity: 1; }
+  .value { fill: #fff; font-size: 14px; font-weight: 700; }
+</style>

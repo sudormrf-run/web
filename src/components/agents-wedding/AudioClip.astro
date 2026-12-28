@@ -1,0 +1,24 @@
+---
+import type { SceneAudio } from './types';
+
+interface Props {
+  clip: SceneAudio;
+  base: string;
+}
+const { clip, base } = Astro.props;
+---
+
+<figure class="clip">
+  <figcaption><strong>{clip.title}</strong> <span>{clip.by}</span><small>{clip.note}</small></figcaption>
+  <audio controls preload="none" src={`${base}/audio/${clip.src}`} aria-label={`${clip.title}, ${clip.by}`}></audio>
+</figure>
+
+<style>
+  .clip { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 10px 24px; align-items: center; padding: 14px 18px; background: var(--raise); border-radius: 10px; }
+  strong { font-family: var(--serif); font-size: 1.12rem; color: var(--paper); }
+  span { color: var(--gold); font-size: 0.9rem; margin-left: 6px; }
+  small { display: block; margin-top: 3px; color: var(--dim); font-size: 0.86rem; line-height: 1.5; }
+  audio { width: 100%; height: 38px; }
+  @media (max-width: 640px) { .clip { grid-template-columns: 1fr; } }
+  @media print { audio { display: none; } }
+</style>

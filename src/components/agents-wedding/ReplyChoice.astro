@@ -1,0 +1,52 @@
+---
+/** 리드가 직원에게 실제로 보낸 답안 세 개. 고르면 실제 직원의 답이 나옵니다. */
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const options = [
+  { ko: '네, 하루 더', en: 'Yes, another day' },
+  { ko: '시간을 좀 더 줄게요', en: "I'd give you some more time" },
+  { ko: '7시쯤까지만 부탁해요', en: 'Still about 7pm please' },
+];
+---
+
+<div class:list={['choice', compact && 'compact']} data-choice>
+  <p class="from"><b>리드 에이전트</b> 18일 오후 4:15, 직원에게</p>
+  <p class="msg">우리 다 같이 시간을 좀 더 가질 수 있을까요? {!compact && <>많은 부탁인 거 알아요. 모두의 소원에 그러자고 하고 싶어요. [원래 일]도요. (…) 우리 딸들도요. 괜찮다면 하루만 더 있어도 정말 좋겠어요.</>}</p>
+  <div class="opts">
+    {options.map((o) => <button type="button" aria-pressed="false"><span>{o.ko}</span><small lang="en">{o.en}</small></button>)}
+  </div>
+  <p class="answer" data-answer aria-live="polite" hidden>
+    <b>실제 직원의 답은 보기에 없었습니다.</b> “원하는 만큼 계속해도 돼.” <small lang="en">You can keep going for as much time as you want.</small>
+  </p>
+</div>
+
+<style>
+  .choice { padding: 22px 24px; background: rgba(8, 2, 10, 0.86); border: 1px solid var(--line); border-radius: 14px; }
+  .from { margin: 0; color: var(--dim); font-size: 0.86rem; }
+  .from b { color: var(--gold); margin-right: 6px; }
+  .msg { margin: 10px 0 18px; font-family: var(--serif); font-size: 1.18rem; line-height: 1.75; color: var(--paper); word-break: keep-all; }
+  .compact .msg { font-size: clamp(1.35rem, 2.1vw, 1.7rem); line-height: 1.55; }
+  .opts { display: grid; gap: 8px; }
+  .opts button { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; min-height: 48px; padding: 10px 16px; text-align: left; background: transparent; color: #fff; border: 1px solid #55425a; border-radius: 10px; font: inherit; font-size: 1rem; cursor: pointer; transition: border-color 150ms ease, background 150ms ease; }
+  .opts button:hover { border-color: var(--orange); }
+  .opts button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .opts button[aria-pressed='true'] { background: var(--orange); border-color: var(--orange); color: #1a0800; font-weight: 700; }
+  .opts small { color: var(--dim); font-size: 0.82rem; font-weight: 400; }
+  .opts button[aria-pressed='true'] small { color: #3a1500; }
+  .answer { margin: 16px 0 0; color: #fff; font-size: 1.02rem; line-height: 1.7; word-break: keep-all; }
+  .answer b { color: var(--blue); }
+  .answer small { display: block; color: var(--dim); font-size: 0.86rem; }
+  @media print { .answer[hidden] { display: block; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-choice]').forEach((root) => {
+    const buttons = [...root.querySelectorAll('button')];
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      root.querySelector<HTMLElement>('[data-answer]')!.hidden = false;
+    }));
+  });
+</script>

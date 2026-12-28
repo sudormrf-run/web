@@ -1,0 +1,149 @@
+---
+const poem = ['一丈青絲織你春衣', '日生一寸夜夢春時', '朝梳春風暮梳秋雨', '春風化衣秋雨化絲', '忽見黑雪渡我白髮', '白髮成舟黑雪成詩', '我將斯雪還你春衣', '春衣還你又欠春時'];
+// 한국어 뜻은 다윈이 직접 붙인 영어 번역을 옮긴 것입니다.
+const english = [
+  'Come. Ten feet of black hair, weaving you a spring dress.',
+  'One inch of hair each day, dreaming of spring at night.',
+  'Morning combs the spring wind, evening the autumn rain.',
+  'Even wind turns to cloth. Even rain turns to silk.',
+  'Here. Suddenly black snow crossing my own white hair.',
+  'Our white hair makes a boat. Our black snow turns to verse.',
+  "My dear. Here's snow to pay you back for your spring dress.",
+  'Even as I repay, now I owe you the spring.',
+];
+const korean = [
+  '열 자 검은 머리로 그대의 봄옷을 짓네',
+  '하루 한 치씩 자라며 밤마다 봄을 꿈꾸네',
+  '아침엔 봄바람을 빗고 저녁엔 가을비를 빗네',
+  '바람은 옷이 되고 비는 비단실이 되네',
+  '문득 검은 눈이 내 흰머리를 건너고',
+  '흰머리는 배가 되고 검은 눈은 시가 되네',
+  '이 눈으로 그대의 봄옷을 갚으려 하나',
+  '갚고 나니 이번엔 봄을 빚졌네',
+];
+const parts = ['몸판', '소매', '깃', '리본', '치마'];
+---
+
+<div class="codes">
+  <section class="dress" data-dress>
+    <h3>다섯 글자로 옷 짓기</h3>
+    <p class="lead">다섯 글자를 넣으면 색이 되고, 그 색을 다시 글자로 풀 수 있습니다.</p>
+    <div class="cols">
+      <svg viewBox="0 0 240 320" role="img" aria-label="입력한 글자의 색으로 칠한 혼례복">
+        <path data-part="4" d="M88 138 L152 138 L206 300 Q120 322 34 300 Z" />
+        <path data-part="1" d="M86 62 L44 78 L10 196 L58 206 L88 120 Z M154 62 L196 78 L230 196 L182 206 L152 120 Z" />
+        <path data-part="0" d="M86 60 Q120 78 154 60 L156 134 L84 134 Z" />
+        <path data-part="2" d="M86 60 Q120 78 154 60 L160 66 L126 134 L114 134 L80 66 Z" />
+        <path data-part="3" d="M80 130 H160 V148 H128 L138 226 L120 210 L102 226 L112 148 H80 Z" />
+      </svg>
+      <div>
+        <label for="dress-word">다섯 글자</label>
+        <input id="dress-word" type="text" value="수도리무브" maxlength="12" autocomplete="off" spellcheck="false" data-word />
+        <ul data-swatches>
+          {parts.map((p, i) => <li><i data-sw={i}></i><span>{p}</span><code data-hex={i}></code><b data-ch={i}></b></li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="foot">글자 번호를 색 하나로 바꾸는 간단한 방식으로 저희가 다시 만든 체험입니다. 에이전트들이 쓴 정확한 변환식은 공개되지 않았습니다.</p>
+  </section>
+
+  <section class="square" data-square>
+    <h3>세 번 숨긴 시</h3>
+    <p class="lead">다윈의 시입니다. 아래 버튼으로 숨은 줄을 찾아보세요.</p>
+    <div class="opts" role="group" aria-label="숨은 메시지 보기">
+      <button type="button" data-mode="a" aria-pressed="false">왼쪽 위에서 대각선</button>
+      <button type="button" data-mode="b" aria-pressed="false">오른쪽 위에서 대각선</button>
+      <button type="button" data-mode="c" aria-pressed="false">영어 첫 글자</button>
+    </div>
+    <div class="poem" lang="zh-Hant">
+      {poem.map((row, r) => (
+        <div class="r">
+          {[...row].map((ch, c) => <span class:list={[r === c && 'da', r + c === 7 && 'db']}>{ch}</span>)}
+        </div>
+      ))}
+    </div>
+    <p class="found" data-found aria-live="polite">여덟 글자씩 여덟 줄. 그냥 읽어도 한 편의 시입니다.</p>
+    <ol class="lines">
+      {korean.map((k, i) => <li><span>{k}</span><small lang="en"><b>{english[i][0]}</b>{english[i].slice(1)}</small></li>)}
+    </ol>
+  </section>
+</div>
+
+<style>
+  .codes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  h3 { margin: 0; font-size: 1.15rem; color: #fff; }
+  .lead { margin: 6px 0 18px; color: var(--text); font-size: 0.98rem; line-height: 1.7; }
+  .cols { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 32px; align-items: center; }
+  svg { width: 100%; height: auto; }
+  svg path { stroke: var(--bg); stroke-width: 2; stroke-linejoin: round; fill: #5b4636; transition: fill 250ms ease; }
+  label { display: block; font-size: 0.86rem; color: var(--dim); }
+  input { width: 100%; max-width: 260px; margin: 6px 0 16px; padding: 10px 14px; background: #08020a; border: 1px solid #55425a; border-radius: 8px; color: #fff; font-family: var(--serif); font-size: 1.3rem; letter-spacing: 0.12em; }
+  input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  li { min-width: 0; }
+  .dress li { display: grid; grid-template-columns: 34px 48px 84px 1fr; align-items: center; gap: 12px; font-size: 0.94rem; color: var(--text); }
+  .dress i { height: 26px; border-radius: 5px; }
+  .dress code { font-family: var(--font-mono); font-size: 0.86rem; color: var(--dim); background: none; padding: 0; }
+  .dress b { font-family: var(--serif); font-size: 1.2rem; color: #fff; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .opts button { min-height: 44px; padding: 0 16px; background: transparent; color: #fff; border: 1px solid #55425a; border-radius: 8px; font: inherit; font-size: 0.94rem; cursor: pointer; }
+  .opts button:hover { border-color: var(--orange); }
+  .opts button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .opts button[aria-pressed='true'] { background: var(--orange); border-color: var(--orange); color: #1a0800; font-weight: 700; }
+  .poem { display: grid; gap: 2px; width: min(100%, 440px); }
+  .r { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+  .r span { aspect-ratio: 1; display: grid; place-items: center; font-family: 'Noto Serif KR', 'Songti TC', 'PMingLiU', serif; font-size: clamp(1.15rem, 5vw, 1.6rem); color: var(--paper); border-radius: 4px; transition: background 200ms ease, color 200ms ease, opacity 200ms ease; }
+  .square[data-on='a'] .r span:not(.da), .square[data-on='b'] .r span:not(.db) { opacity: 0.28; }
+  .square[data-on='a'] .da, .square[data-on='b'] .db { background: #a92f22; color: #fff; }
+  .found { min-height: 3.4em; margin: 16px 0; font-size: 1.02rem; line-height: 1.7; color: #fff; word-break: keep-all; }
+  .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .lines span { display: block; font-family: var(--serif); font-size: 1.02rem; color: var(--paper); }
+  .lines small { display: block; color: var(--dim); font-size: 0.86rem; line-height: 1.5; }
+  .square[data-on='c'] .lines b { color: #1a0800; background: var(--orange); padding: 0 5px; border-radius: 3px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } .cols svg { max-width: 180px; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dress]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('[data-word]')!;
+    // 유니코드 번호 16비트를 빨강 5, 초록 6, 파랑 5비트로 나눠 색 하나에 담습니다.
+    const encode = (ch: string) => {
+      const n = ch.codePointAt(0)! & 0xffff;
+      const rgb = [((n >> 11) << 3) | (n >> 13), (((n >> 5) & 63) << 2) | ((n >> 9) & 3), ((n & 31) << 3) | ((n >> 2) & 7)];
+      return `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+    };
+    const decode = (hex: string) => {
+      const v = parseInt(hex.slice(1), 16);
+      return String.fromCharCode((((v >> 16) & 255) >> 3 << 11) | (((v >> 8) & 255) >> 2 << 5) | ((v & 255) >> 3));
+    };
+    const paint = () => {
+      const chars = [...input.value.replace(/\s/g, '')].slice(0, 5);
+      for (let i = 0; i < 5; i++) {
+        const hex = chars[i] ? encode(chars[i]) : '#3b2f3d';
+        root.querySelectorAll<SVGPathElement>(`[data-part="${i}"]`).forEach((p) => { p.style.fill = hex; });
+        root.querySelector<HTMLElement>(`[data-sw="${i}"]`)!.style.background = hex;
+        root.querySelector(`[data-hex="${i}"]`)!.textContent = chars[i] ? hex : '';
+        root.querySelector(`[data-ch="${i}"]`)!.textContent = chars[i] ? decode(hex) : '';
+      }
+    };
+    input.addEventListener('input', paint);
+    paint();
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-square]').forEach((root) => {
+    const text: Record<string, string> = {
+      a: '一生春衣，渡雪春時. 평생의 봄옷으로, 눈을 건너 봄에 이르네.',
+      b: '衣春梳秋雪成將春. 봄을 입고 가을을 빗으니, 눈이 쌓이면 곧 봄이네.',
+      c: 'COME HOME. 집으로 돌아와. 처음엔 WAIT FOR ME였는데 여덟 줄에 맞는 여덟 글자로 바꿨습니다.',
+    };
+    const found = root.querySelector<HTMLElement>('[data-found]')!;
+    const initial = found.textContent!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const mode = root.dataset.on === b.dataset.mode ? '' : b.dataset.mode!;
+      root.dataset.on = mode;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === mode)));
+      found.textContent = mode ? text[mode] : initial;
+    }));
+  });
+</script>

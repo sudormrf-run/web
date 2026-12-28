@@ -1,0 +1,182 @@
+---
+import type { ReplayLine, ChartData } from './types';
+import { minutesFromStart, spokenTime } from './time';
+
+interface Props {
+  lines: ReplayLine[];
+  activity: ChartData['activity'];
+}
+const { lines, activity } = Astro.props;
+
+const start = minutesFromStart(lines[0].t);
+const end = minutesFromStart(lines[lines.length - 1].t);
+const pct = (m: number) => ((m - start) / (end - start)) * 100;
+const pauseFrom = pct(minutesFromStart('12-18 02:05'));
+const pauseTo = pct(minutesFromStart('12-18 09:34'));
+
+/** 그 시각까지 나온 값 가운데 가장 최근의 ‘원래 일’ 비중 */
+const workAt = (m: number) => {
+  let v = 100;
+  for (const a of activity) if (a.v && minutesFromStart(a.t) <= m) v = a.v[0];
+  return Math.round(v);
+};
+
+const items = lines.map((l) => {
+  const m = minutesFromStart(l.t);
+  return { ...l, label: spokenTime(l.t), x: pct(m), work: workAt(m) };
+});
+const kindLabel: Record<string, string> = { note: '혼잣말', toEmployee: '직원에게', board: '단톡방' };
+---
+
+<section class="replay" data-replay aria-label="29시간 로그 재생">
+  <div class="top">
+    <div class="now">
+      <p class="clock" data-clock>{items[0].label}</p>
+      <div class="track" aria-hidden="true">
+        <i class="gap" style={`left:${pauseFrom}%;width:${pauseTo - pauseFrom}%`}></i>
+        {items.map((l) => <i class:list={['tick', l.kind === 'employee' && 'emp']} style={`left:${l.x}%`}></i>)}
+        <b data-head style="left:0%"></b>
+      </div>
+    </div>
+    <dl class="meters">
+      <div><dt>단톡방에 쌓인 글</dt><dd data-posts>0</dd></div>
+      <div>
+        <dt>그중 원래 일 이야기</dt>
+        <dd><span data-work>100</span>%</dd>
+        <div class="bar" aria-hidden="true"><i data-bar style="width:100%"></i></div>
+      </div>
+    </dl>
+  </div>
+
+  <ol class="feed" data-feed tabindex="0" aria-label="사건 로그">
+    {items.map((l, i) => (
+      <li
+        class:list={['row', `is-${l.kind}`, l.event && 'is-event']}
+        data-line={i}
+        data-x={l.x.toFixed(2)}
+        data-posts={l.posts}
+        data-work={l.work}
+        data-label={l.label}
+      >
+        <span class="time">{l.label}</span>
+        <div>
+          {l.who && !l.event && <span class="who">{l.who}{kindLabel[l.kind] && <small>{kindLabel[l.kind]}</small>}</span>}
+          <p>{l.ko}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <div class="controls" data-controls hidden>
+    <button type="button" class="play" data-play>29시간을 75초로 재생</button>
+    <button type="button" data-prev aria-label="이전 장면">←</button>
+    <button type="button" data-next aria-label="다음 장면">→</button>
+    <button type="button" data-all>한꺼번에 보기</button>
+    <span class="count" data-count aria-live="off"></span>
+  </div>
+</section>
+
+<style>
+  .replay { background: #08020a; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px 36px; padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
+  .clock { margin: 0; font-family: var(--font-mono); font-size: 1.6rem; font-weight: 600; color: #fff; letter-spacing: -0.02em; }
+  .track { position: relative; height: 22px; margin-top: 12px; }
+  .track::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: #3b2f3d; }
+  .gap { position: absolute; top: 5px; height: 12px; background: repeating-linear-gradient(115deg, #3b2f3d 0 2px, transparent 2px 6px); }
+  .tick { position: absolute; top: 7px; width: 2px; height: 8px; margin-left: -1px; background: #8f7b56; }
+  .tick.emp { background: var(--blue); height: 14px; top: 4px; }
+  .track b { position: absolute; top: 5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px #08020a; transition: left 500ms ease; }
+  .meters { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .meters dt { font-size: 0.82rem; color: var(--dim); }
+  .meters dd { margin: 4px 0 0; font-size: 1.5rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; margin-top: 8px; border-radius: 3px; background: #0d2b45; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 3px; background: #008bf3; transition: width 500ms ease; }
+  .feed { list-style: none; margin: 0; padding: 20px 24px; display: grid; align-content: start; gap: 16px; }
+  .feed:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+  .replay.is-live .feed { height: 400px; overflow-y: auto; overscroll-behavior: contain; }
+  .replay.is-live .row[data-off] { display: none; }
+  .row { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; }
+  .replay.is-live .row.is-new { animation: arrive 420ms ease both; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+  .time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--dim); padding-top: 3px; }
+  .who { font-weight: 700; font-size: 0.88rem; color: var(--gold); }
+  .who small { margin-left: 8px; font-weight: 400; color: var(--dim); }
+  .row p { margin: 2px 0 0; font-family: var(--serif); font-size: 1.08rem; line-height: 1.7; color: var(--paper); word-break: keep-all; overflow-wrap: anywhere; }
+  .is-employee .who { color: var(--blue); }
+  .is-employee p { font-family: var(--font-sans); font-weight: 600; color: #fff; }
+  .is-note p { color: #c9b793; }
+  .is-event p { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 400; color: var(--dim); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--line); }
+  .controls[hidden] { display: none; }
+  .controls button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid #4a3a4d; border-radius: 8px; background: transparent; color: #fff; font: inherit; font-size: 0.94rem; cursor: pointer; }
+  .controls button:hover { border-color: var(--orange); }
+  .controls button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .controls .play { background: var(--orange); border-color: var(--orange); color: #1a0800; font-weight: 700; }
+  .count { margin-left: auto; color: var(--dim); font-family: var(--font-mono); font-size: 0.82rem; }
+  @media (max-width: 760px) {
+    .top { grid-template-columns: 1fr; padding: 18px; }
+    .clock { font-size: 1.35rem; }
+    .feed { padding: 18px; }
+    .row { grid-template-columns: 1fr; gap: 2px; }
+    .controls { padding: 12px 18px; }
+    .controls .play { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .track b, .bar i { transition: none; } .replay.is-live .row.is-new { animation: none; } }
+  @media print { .replay.is-live .feed { height: auto; } .replay.is-live .row[data-off] { display: grid; } .controls { display: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-replay]').forEach((root) => {
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const lines = [...root.querySelectorAll<HTMLElement>('[data-line]')];
+    const feed = q('[data-feed]');
+    const play = q<HTMLButtonElement>('[data-play]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let at = 0;
+    let timer = 0;
+    // 재생하기 전에는 모든 줄을 펼쳐 두고 훑어볼 수 있게 합니다.
+    let idle = true;
+
+    const show = (i: number, scroll = true) => {
+      idle = false;
+      at = Math.max(0, Math.min(lines.length - 1, i));
+      lines.forEach((l, k) => {
+        l.toggleAttribute('data-off', k > at);
+        l.classList.toggle('is-new', k === at);
+      });
+      const d = lines[at].dataset;
+      q('[data-clock]').textContent = d.label!;
+      q('[data-posts]').textContent = Number(d.posts).toLocaleString('ko-KR');
+      q('[data-work]').textContent = d.work!;
+      q('[data-bar]').style.width = `${d.work}%`;
+      q('[data-head]').style.left = `${d.x}%`;
+      q('[data-count]').textContent = `${at + 1} / ${lines.length}`;
+      if (scroll) feed.scrollTo({ top: feed.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      timer = 0;
+      play.textContent = at >= lines.length - 1 ? '처음부터 다시 재생' : '이어서 재생';
+    };
+    // 글이 길수록 오래 보여 줍니다. 전체를 합치면 75초 안팎입니다.
+    const step = () => {
+      if (at >= lines.length - 1) return stop();
+      show(at + 1);
+      timer = window.setTimeout(step, 1300 + (lines[at].textContent?.length ?? 0) * 13);
+    };
+
+    root.classList.add('is-live');
+    q('[data-controls]').hidden = false;
+    q('[data-count]').textContent = `장면 ${lines.length}개`;
+
+    play.addEventListener('click', () => {
+      if (timer) return stop();
+      if (idle || at >= lines.length - 1) show(0);
+      play.textContent = '멈춤';
+      timer = window.setTimeout(step, 700);
+    });
+    q('[data-prev]').addEventListener('click', () => { if (timer) stop(); show(idle ? 0 : at - 1); });
+    q('[data-next]').addEventListener('click', () => { if (timer) stop(); show(idle ? 0 : at + 1); });
+    q('[data-all]').addEventListener('click', () => { if (timer) stop(); show(lines.length - 1, false); feed.scrollTop = 0; stop(); });
+  });
+</script>

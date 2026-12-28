@@ -1,0 +1,40 @@
+---
+import type { LogLine } from './types';
+
+interface Props {
+  lines: LogLine[];
+}
+const { lines } = Astro.props;
+---
+
+<ol class="log">
+  {lines.map((l) => (
+    <li class:list={['line', `is-${l.kind}`]}>
+      <div class="head">
+        <span class="who">{l.who}</span>
+        <span class="to">{l.to}</span>
+        <span class="time">{l.time}</span>
+      </div>
+      <p class="ko">{l.ko}</p>
+      {l.en && <p class="en" lang="en">{l.en}</p>}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 0.86rem; }
+  .who { font-weight: 700; color: var(--gold); }
+  .to { color: var(--dim); }
+  .time { color: var(--dim); font-family: var(--font-mono); font-size: 0.78rem; }
+  .ko { margin: 5px 0 0; font-family: var(--serif); font-size: 1.1rem; line-height: 1.75; color: var(--paper); white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+  .en { margin: 5px 0 0; font-size: 0.88rem; line-height: 1.6; color: var(--dim); display: none; overflow-wrap: anywhere; }
+  :global(.show-en) .en { display: block; }
+  .is-employee .who { color: var(--blue); }
+  .is-employee .ko { font-family: var(--font-sans); font-weight: 600; font-size: 1.04rem; color: #fff; }
+  .is-note .ko { color: #c9b793; }
+  .is-note .ko::before { content: '( '; color: var(--dim); }
+  .is-note .ko::after { content: ' )'; color: var(--dim); }
+  .is-poem .ko { font-size: 1.3rem; line-height: 1.9; padding: 6px 0 6px 1.2em; }
+  @media print { .en { display: block; } }
+</style>
