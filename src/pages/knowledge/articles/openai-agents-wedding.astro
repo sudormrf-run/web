@@ -1,0 +1,293 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Scene from '../../../components/agents-wedding/Scene.astro';
+import LogReplay from '../../../components/agents-wedding/LogReplay.astro';
+import ReplyChoice from '../../../components/agents-wedding/ReplyChoice.astro';
+import type { WeddingData, ChartData, Tweet } from '../../../components/agents-wedding/types';
+import '../../../components/agents-wedding/styles.css';
+import rawData from '../../../data/openai-agents-wedding.json';
+import rawCharts from '../../../data/openai-agents-wedding-charts.json';
+import rawTweets from '../../../data/openai-agents-wedding-tweets.json';
+
+const data = rawData as unknown as WeddingData;
+const charts = rawCharts as unknown as ChartData;
+const tweets = rawTweets as unknown as Record<string, Tweet>;
+const base = `/assets/articles/${data.meta.slug}`;
+
+const all = [...data.scenes, ...data.reactions];
+for (const s of all) for (const id of s.tweets) if (!tweets[id]) throw new Error(`${data.meta.slug}: X 글 데이터가 없습니다: ${id}`);
+
+const groups = [...new Set(all.map((s) => s.group))].map((name) => ({
+  name,
+  tabs: all.filter((s) => s.group === name).map((s) => ({ id: s.id, label: s.tab, optional: s.optional })),
+}));
+const nav = [
+  { name: '시작', tabs: [{ id: 'overview', label: '29시간 한눈에', optional: false }] },
+  ...groups,
+  { name: '마무리', tabs: [{ id: 'discuss', label: '토론 주제', optional: false }, { id: 'sources', label: '출처와 주의점', optional: false }] },
+];
+const order = nav.flatMap((g) => g.tabs);
+const total = all.reduce((n, s) => n + s.minutes, 0) + data.openingMinutes + data.discussMinutes;
+const skip = all.filter((s) => s.optional).reduce((n, s) => n + s.minutes, 0);
+const next = (id: string) => order[order.findIndex((t) => t.id === id) + 1];
+const label = (id: string) => order.find((t) => t.id === id)!.label;
+---
+
+<Layout title={data.meta.title} description={data.meta.description} hideLanguageSwitcher>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" />
+  <article class="aw" data-deck>
+    <div class="hero">
+      <img src={`${base}/whole-party.jpg`} alt="" class="hero-bg" />
+      <div class="hero-in">
+        <div class="hero-text">
+          <p class="crumb"><a href="/knowledge/">지식 창고</a> 방송 자료, {data.meta.date}</p>
+          <h1>{data.meta.title}</h1>
+          <p class="sub">{data.meta.subtitle}</p>
+          <dl class="hook">
+            {data.hook.stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+          </dl>
+        </div>
+        <div class="hero-ask">
+          <p class="hero-q">{data.hook.ask}</p>
+          <ReplyChoice compact />
+        </div>
+      </div>
+    </div>
+
+    <div class="shell">
+      <nav class="rail" aria-label="방송 순서">
+        <div role="tablist" aria-label="방송 순서" data-tablist>
+          {nav.map((g) => (
+            <div class="rail-group" role="presentation">
+              <p role="presentation">{g.name}</p>
+              {g.tabs.map((t) => (
+                <a href={`#${t.id}`} role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={t.id === 'overview' ? 'true' : 'false'} tabindex={t.id === 'overview' ? 0 : -1} data-tab={t.id}>{t.label}</a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </nav>
+
+      <div class="main">
+        <div class="tools">
+          <button type="button" data-toggle-en aria-pressed="false">영어 원문 같이 보기</button>
+          <button type="button" data-expand aria-pressed="false">전체 펼쳐 보기</button>
+        </div>
+
+        <section class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview" data-panel>
+          <header class="scene-head">
+            <p class="when"><span>오프닝</span><span>약 {data.openingMinutes}분</span></p>
+            <h2>29시간 한눈에 보기</h2>
+          </header>
+          <div class="cue script"><h3>진행</h3><div>{data.opening.map((p) => <p>{p}</p>)}</div></div>
+          <div class="cue wide"><h3>로그 재생</h3><div><LogReplay lines={data.replay} activity={charts.activity} /><p class="foot">{data.meta.timeNote}</p></div></div>
+          <div class="cue"><h3>줄거리</h3>
+            <ol class="summary">
+              {data.summary.map((s) => <li><span>{s.when}</span><div><p>{s.text}</p><a href={`#${s.to}`} data-go={s.to}>{label(s.to)} 탭으로</a></div></li>)}
+            </ol>
+          </div>
+          <div class="cue"><h3>등장인물</h3>
+            <div>
+              <dl class="cast">{data.cast.map((c) => <div><dt>{c.name}<small>{c.alias}</small></dt><dd>{c.role}</dd></div>)}</dl>
+              <p class="foot">{data.castNote}</p>
+            </div>
+          </div>
+          <div class="cue"><h3>쉬운 말 풀이</h3>
+            <dl class="terms">{data.terms.map((t) => <div><dt>{t.term}</dt><dd>{t.text}</dd></div>)}</dl>
+          </div>
+          <div class="cue"><h3>큐시트</h3>
+            <div>
+              <p class="cuesum">다 하면 약 {total}분, ‘건너뛰기’ 표시된 탭을 빼면 약 {total - skip}분입니다.</p>
+              <ol class="cuesheet">
+                <li><span>오프닝과 로그 재생</span><b>{data.openingMinutes}분</b></li>
+                {all.map((s) => <li><a href={`#${s.id}`} data-go={s.id}>{s.tab}</a>{s.optional && <em>건너뛰기 가능</em>}<b>{s.minutes}분</b></li>)}
+                <li><a href="#discuss" data-go="discuss">토론 주제</a><b>{data.discussMinutes}분</b></li>
+              </ol>
+            </div>
+          </div>
+          <p class="next"><a href={`#${next('overview').id}`} data-go={next('overview').id}>다음: {next('overview').label}</a></p>
+        </section>
+
+        {all.map((s) => (
+          <section class="panel" id={s.id} role="tabpanel" aria-labelledby={`tab-${s.id}`} data-panel>
+            <Scene scene={s} charts={charts} tweets={tweets} base={base} />
+            <p class="next"><a href={`#${next(s.id).id}`} data-go={next(s.id).id}>다음: {next(s.id).label}</a></p>
+          </section>
+        ))}
+
+        <section class="panel" id="discuss" role="tabpanel" aria-labelledby="tab-discuss" data-panel>
+          <header class="scene-head">
+            <p class="when"><span>토론</span><span>약 {data.discussMinutes}분</span></p>
+            <h2>우리는 뭘 이야기해 볼까</h2>
+          </header>
+          <div class="cue script"><h3>진행</h3><div>{data.discussIntro.map((p) => <p>{p}</p>)}</div></div>
+          <ol class="topics">
+            {data.discuss.map((d, i) => (
+              <li>
+                <h3><span>{i + 1}</span>{d.title}</h3>
+                <p class="setup">{d.setup}</p>
+                <div class="sides">
+                  <div><strong>{d.a.label}</strong><p>{d.a.text}</p></div>
+                  <div><strong>{d.b.label}</strong><p>{d.b.text}</p></div>
+                </div>
+                <ul>{d.follow.map((f) => <li>{f}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+          <div class="cue script closing"><h3>클로징</h3><div>{data.closing.script.map((p) => <p>{p}</p>)}</div></div>
+          <p class="next"><a href="#sources" data-go="sources">다음: 출처와 주의점</a></p>
+        </section>
+
+        <section class="panel" id="sources" role="tabpanel" aria-labelledby="tab-sources" data-panel>
+          <header class="scene-head"><h2>출처와 주의점</h2></header>
+          <div class="cue"><h3>주의점</h3><ul class="caveats">{data.caveats.map((c) => <li>{c}</li>)}</ul></div>
+          {data.sourceGroups.map((g) => (
+            <div class="cue"><h3>{g.title}</h3>
+              <ul class="sources">{g.items.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a><p>{s.note}</p></li>)}</ul>
+            </div>
+          ))}
+        </section>
+      </div>
+    </div>
+
+    <dialog class="zoom" data-zoom-box aria-label="이미지 크게 보기"><button type="button" data-zoom-close>닫기</button><img src="" alt="" /></dialog>
+  </article>
+</Layout>
+
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8" is:inline></script>
+
+<script>
+  const deck = document.querySelector<HTMLElement>('[data-deck]')!;
+  const tabs = [...deck.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
+  const panels = [...deck.querySelectorAll<HTMLElement>('[data-panel]')];
+  const rail = deck.querySelector<HTMLElement>('.rail')!;
+  const list = deck.querySelector<HTMLElement>('[data-tablist]')!;
+  const wide = matchMedia('(min-width: 1024px)');
+  const ids = tabs.map((t) => t.dataset.tab!);
+  let expanded = false;
+
+  // 숨은 패널에서는 X 위젯 폭이 0으로 잡히므로, 보이는 패널의 글만 그때그때 바꿉니다.
+  const loadTweets = (root: HTMLElement, tries = 0) => {
+    const pending = root.querySelectorAll<HTMLElement>('blockquote[data-tweet]');
+    if (!pending.length) return;
+    const twttr = (window as any).twttr;
+    if (!twttr?.widgets?.load) {
+      if (tries < 40) setTimeout(() => loadTweets(root, tries + 1), 250);
+      return;
+    }
+    pending.forEach((b) => { b.removeAttribute('data-tweet'); b.classList.add('twitter-tweet'); });
+    twttr.widgets.load(root);
+  };
+
+  const keepTabVisible = (tab: HTMLElement) => {
+    const r = rail.getBoundingClientRect();
+    const t = tab.getBoundingClientRect();
+    if (wide.matches) {
+      if (t.top < r.top || t.bottom > r.bottom) rail.scrollTop += t.top - r.top - r.height / 2;
+    } else {
+      list.scrollLeft += t.left - r.left - (r.width - t.width) / 2;
+    }
+  };
+
+  const open = (id: string, opts: { focus?: boolean; scroll?: boolean; push?: boolean } = {}) => {
+    if (!ids.includes(id)) id = 'overview';
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on) { keepTabVisible(t); if (opts.focus) t.focus({ preventScroll: true }); }
+    });
+    panels.forEach((p) => { p.hidden = !expanded && p.id !== id; if (p.id !== id) p.querySelectorAll('audio').forEach((a) => a.pause()); });
+    const panel = document.getElementById(id)!;
+    loadTweets(panel);
+    if (opts.push && location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+    if (opts.scroll) {
+      const target = expanded ? panel : deck.querySelector<HTMLElement>('.shell')!;
+      const offset = wide.matches ? 80 : 71 + (expanded ? rail.offsetHeight : 0);
+      window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - offset, behavior: 'instant' as ScrollBehavior });
+    }
+  };
+
+  tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); open(t.dataset.tab!, { scroll: true, push: true }); }));
+  deck.querySelectorAll<HTMLAnchorElement>('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.go!, { scroll: true, push: true }); }));
+  list.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement as HTMLAnchorElement);
+    if (i < 0) return;
+    const to: Record<string, number> = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 };
+    if (!(e.key in to)) return;
+    e.preventDefault();
+    open(ids[(to[e.key] + ids.length) % ids.length], { focus: true, push: true, scroll: true });
+  });
+  addEventListener('popstate', () => open(location.hash.slice(1), { scroll: true }));
+
+  const expand = deck.querySelector<HTMLButtonElement>('[data-expand]')!;
+  expand.addEventListener('click', () => {
+    expanded = !expanded;
+    expand.setAttribute('aria-pressed', String(expanded));
+    expand.textContent = expanded ? '탭으로 보기' : '전체 펼쳐 보기';
+    deck.classList.toggle('is-expanded', expanded);
+    const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true')!.dataset.tab!;
+    open(current, { scroll: true });
+    if (expanded) {
+      const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { loadTweets(x.target as HTMLElement); io.unobserve(x.target); } }), { rootMargin: '600px' });
+      panels.forEach((p) => io.observe(p));
+    }
+  });
+
+  const en = deck.querySelector<HTMLButtonElement>('[data-toggle-en]')!;
+  en.addEventListener('click', () => {
+    const on = deck.classList.toggle('show-en');
+    en.setAttribute('aria-pressed', String(on));
+  });
+
+  // 외부 체험 페이지와 영상은 눌렀을 때만 불러옵니다.
+  deck.querySelectorAll<HTMLElement>('[data-embed]').forEach((box) => {
+    box.querySelector('button')!.addEventListener('click', (e) => {
+      const frame = box.querySelector<HTMLElement>('.frame')!;
+      const f = document.createElement('iframe');
+      f.src = box.dataset.embed!;
+      f.title = box.dataset.title!;
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      frame.replaceChildren(f);
+      frame.hidden = false;
+      (e.currentTarget as HTMLButtonElement).hidden = true;
+    });
+  });
+
+  const zoom = deck.querySelector<HTMLDialogElement>('[data-zoom-box]')!;
+  const zoomImg = zoom.querySelector('img')!;
+  deck.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
+    zoomImg.src = b.dataset.zoom!;
+    zoomImg.alt = b.querySelector('img')!.alt;
+    zoom.showModal();
+  }));
+  zoom.addEventListener('click', () => zoom.close());
+
+  // 그래프 설명 상자
+  deck.querySelectorAll<HTMLElement>('[data-chart]').forEach((fig) => {
+    const box = fig.querySelector<HTMLElement>('[data-tip-box]')!;
+    const hits = [...fig.querySelectorAll<SVGGElement>('.hit')];
+    const show = (h: SVGGElement) => {
+      hits.forEach((x) => x.classList.toggle('on', x === h));
+      const [head, ...rest] = h.dataset.tip!.split('|');
+      const title = document.createElement('b');
+      title.textContent = head;
+      box.replaceChildren(title, ...rest.map((t) => { const s = document.createElement('span'); s.textContent = t; return s; }));
+      box.hidden = false;
+      const f = fig.getBoundingClientRect();
+      const r = h.getBoundingClientRect();
+      const left = Math.max(0, Math.min(f.width - box.offsetWidth, r.left - f.left + r.width / 2 - box.offsetWidth / 2));
+      box.style.left = `${left}px`;
+      box.style.top = `${r.top - f.top + 8}px`;
+    };
+    hits.forEach((h) => { h.addEventListener('pointerenter', () => show(h)); h.addEventListener('click', () => show(h)); });
+    fig.addEventListener('pointerleave', () => { box.hidden = true; hits.forEach((x) => x.classList.remove('on')); });
+  });
+
+  const first = location.hash.slice(1);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  open(first);
+  // #탭 주소로 들어오면 브라우저가 앵커로 먼저 뛰어 빈 화면이 보일 수 있어 위치를 다시 잡습니다.
+  if (ids.includes(first) && first !== 'overview') addEventListener('load', () => setTimeout(() => open(first, { scroll: true }), 0));
+</script>

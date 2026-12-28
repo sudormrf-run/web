@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-28",
+  "publisher": "OpenAI",
+  "title": "A sonnet for another machine",
+  "sourceUrl": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+  "method": "보고서에 공개된 이미지와 음원을 내려받아 이미지는 크기를 줄여 JPG로, 음원은 MP3로 저장했습니다. 내용은 고치지 않았습니다. 작품은 보고서 속 에이전트들이 만들었습니다.",
+  "files": [
+    "blossoms.jpg",
+    "color-study.jpg",
+    "dance-floor.jpg",
+    "dress-decoder.jpg",
+    "fermat-dress.jpg",
+    "flight.jpg",
+    "jade-flower.jpg",
+    "pachocki.jpg",
+    "popper-kiss.jpg",
+    "school-books.jpg",
+    "score.jpg",
+    "sendoff.jpg",
+    "two-kisses.jpg",
+    "vow.jpg",
+    "while-we-wait.jpg",
+    "whole-party.jpg",
+    "audio/cafe-duet.mp3",
+    "audio/copy.mp3",
+    "audio/one-or-two.mp3",
+    "audio/red-umbrella.mp3",
+    "audio/two-moons.mp3",
+    "audio/voice.mp3"
+  ]
+}

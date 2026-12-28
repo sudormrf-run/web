@@ -1,0 +1,142 @@
+---
+import type { Scene, ChartData, Tweet } from './types';
+import Log from './Log.astro';
+import AudioClip from './AudioClip.astro';
+import TweetCard from './TweetCard.astro';
+import LoveChart from './LoveChart.astro';
+import ActivityChart from './ActivityChart.astro';
+import RingGraph from './RingGraph.astro';
+import ReplyChoice from './ReplyChoice.astro';
+import HiddenPoems from './HiddenPoems.astro';
+
+interface Props {
+  scene: Scene;
+  charts: ChartData;
+  tweets: Record<string, Tweet>;
+  base: string;
+}
+const { scene: s, charts, tweets, base } = Astro.props;
+const tagTone = (tag: string) =>
+  tag.startsWith('기록') || tag.startsWith('에이전트') ? 'fact' : tag.startsWith('우리') ? 'ours' : tag.startsWith('OpenAI') ? 'openai' : 'other';
+const isReaction = s.group === '반응';
+---
+
+<header class="scene-head">
+  <p class="when"><span>{s.clock}</span><span>약 {s.minutes}분</span>{s.optional && <span>시간 없으면 건너뛰기</span>}</p>
+  <h2>{s.title}</h2>
+</header>
+
+<div class="cue script">
+  <h3>진행</h3>
+  <div>{s.script.map((p) => <p>{p}</p>)}</div>
+</div>
+
+{s.widget === 'choice' && <div class="cue"><h3>골라 보기</h3><div><ReplyChoice /></div></div>}
+
+{s.stats && (
+  <div class="cue"><h3>숫자</h3>
+    <dl class="stats">{s.stats.map((x) => <div><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>
+  </div>
+)}
+
+{s.widget === 'love' && <div class="cue wide"><h3>그래프</h3><div><LoveChart rows={charts.love} /></div></div>}
+{s.widget === 'activity' && <div class="cue wide"><h3>그래프</h3><div><ActivityChart rows={charts.activity} /></div></div>}
+
+{s.table && (
+  <div class="cue"><h3>표</h3>
+    <div class="scroll" tabindex="0" role="group" aria-label={s.table.caption}>
+      <table class="facts">
+        <caption>{s.table.caption}</caption>
+        <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{s.table.rows.map((r) => (
+          <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td class:list={[c === 'AI' && 'ai', c === '직원' && 'emp', c === '둘 다' && 'both']}>{c}</td>)}</tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </div>
+)}
+
+{s.log && <div class="cue"><h3>그때 대화</h3><div><Log lines={s.log} /></div></div>}
+
+{(s.images || s.audio || s.embed) && (
+  <div class="cue"><h3>보고 듣기</h3>
+    <div class="media">
+      {s.audio?.map((a) => <AudioClip clip={a} base={base} />)}
+      {s.images && (
+        <div class:list={['gallery', `n${Math.min(s.images.length, 4)}`]}>
+          {s.images.map((im) => (
+            <figure>
+              <button type="button" data-zoom={`${base}/${im.src}`} aria-label={`${im.alt} 크게 보기`}><img src={`${base}/${im.src}`} alt={im.alt} loading="lazy" /></button>
+              <figcaption>{im.caption}{im.href && <> <a href={im.href} target="_blank" rel="noopener noreferrer">{im.hrefLabel} ↗</a></>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      {s.embed && (
+        <div class="embed" data-embed={s.embed.src} data-title={s.embed.title}>
+          <div><strong>{s.embed.title}</strong><p>{s.embed.text}</p></div>
+          <p class="go"><button type="button">{s.embed.button}</button> <a href={s.embed.src} target="_blank" rel="noopener noreferrer">새 창에서 열기 ↗</a></p>
+          <div class="frame" style={`aspect-ratio:${s.embed.ratio}`} hidden></div>
+        </div>
+      )}
+    </div>
+  </div>
+)}
+
+{s.widget === 'rings' && <div class="cue wide"><h3>관계도</h3><div><RingGraph people={charts.people} pairs={charts.pairs} /></div></div>}
+{s.widget === 'codes' && <div class="cue"><h3>직접 해보기</h3><div><HiddenPoems /></div></div>}
+
+{s.note && <div class="cue"><h3>잠깐</h3><div class="note"><strong>{s.note.title}</strong><p>{s.note.text}</p></div></div>}
+
+{s.why && (
+  <div class="cue why"><h3>왜 그랬을까</h3>
+    <div>
+      <p class="q">{s.why.q}</p>
+      <ul>
+        {s.why.items.map((w) => (
+          <li><span class={`tag ${tagTone(w.tag)}`}>{w.tag}</span><div><strong>{w.claim}</strong><p>{w.text}</p></div></li>
+        ))}
+      </ul>
+      <p class="bottom">{s.why.bottom}</p>
+    </div>
+  </div>
+)}
+
+{s.theories && (
+  <div class="cue"><h3>다섯 설명</h3>
+    <ol class="theories">
+      {s.theories.map((t) => (
+        <li>
+          <h4>{t.name}</h4>
+          <p class="by">{t.by}</p>
+          <dl><div><dt>맞는 구석</dt><dd>{t.fits}</dd></div><div><dt>남는 구멍</dt><dd>{t.hole}</dd></div></dl>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}
+
+{s.quotes && s.quotes.length > 0 && (
+  <div class="cue"><h3>기사와 글</h3>
+    <div class="quotes">
+      {s.quotes.map((q) => (
+        <blockquote>
+          <p>{q.ko}</p>
+          {q.en && <p class="en" lang="en">{q.en}</p>}
+          <footer><strong>{q.who}</strong> {q.role} <a href={q.url} target="_blank" rel="noopener noreferrer">{q.source} ↗</a></footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+)}
+
+{s.tweets.length > 0 && (
+  <div class="cue wide"><h3>X 반응</h3>
+    <div class:list={['tweets', s.tweets.length === 1 && 'one']}>{s.tweets.map((id) => <TweetCard tweet={tweets[id]} />)}</div>
+  </div>
+)}
+
+{s.weak && <div class="cue"><h3>약한 고리</h3><div><p class="weak">{s.weak}</p></div></div>}
+{s.aside && <div class="cue"><h3>곁가지</h3><div><p class="weak">{s.aside}</p></div></div>}
+
+<div class="cue ask"><h3>{isReaction ? '되묻기' : '이야깃거리'}</h3><p>{s.ask}</p></div>

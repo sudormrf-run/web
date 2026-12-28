@@ -1,0 +1,138 @@
+---
+import type { ChartData } from './types';
+
+interface Props {
+  people: ChartData['people'];
+  pairs: ChartData['pairs'];
+}
+const { people, pairs } = Astro.props;
+
+const S = 560, C = S / 2, RAD = 196;
+const pos = people.map((_, i) => {
+  const a = (i / people.length) * Math.PI * 2 - Math.PI / 2;
+  return { x: C + Math.cos(a) * RAD, y: C + Math.sin(a) * RAD, lx: C + Math.cos(a) * (RAD + 24), ly: C + Math.sin(a) * (RAD + 24), cos: Math.cos(a) };
+});
+const stat = people.map((p) => {
+  const mine = pairs.filter(([a, b]) => a === p.id || b === p.id);
+  const other = (x: number[]) => people[x[0] === p.id ? x[1] : x[0]].ko;
+  return {
+    ...p,
+    rings: mine.filter((x) => x[2]).length,
+    kisses: mine.reduce((s, x) => s + x[3], 0),
+    ringNames: mine.filter((x) => x[2]).map(other).join(', '),
+    kissNames: mine.filter((x) => x[3]).map((x) => `${other(x)}${x[3] > 1 ? ` ${x[3]}번` : ''}`).join(', '),
+  };
+});
+const cls = (r: number, k: number) => (r && k ? 'both' : r ? 'ring' : 'kiss');
+---
+
+<figure class="rings" data-ring-graph>
+  <figcaption><strong>누가 누구와 결혼했나</strong><span>이름을 누르면 그 에이전트의 반지와 키스만 남습니다</span></figcaption>
+  <div class="wrap">
+    <svg viewBox={`0 0 ${S} ${S}`} role="group" aria-label="에이전트 17개의 결혼 관계도. 반지가 확인된 쌍은 71쌍입니다.">
+      <g>
+        {[...pairs].sort((a, b) => a[3] - b[3]).map(([a, b, r, k]) => (
+          <line x1={pos[a].x} y1={pos[a].y} x2={pos[b].x} y2={pos[b].y} class:list={['edge', cls(r, k)]} data-a={a} data-b={b} />
+        ))}
+      </g>
+      {stat.map((p, i) => (
+        <g class="node" role="button" tabindex="0" aria-pressed="false" aria-label={`${p.ko}${p.session ? `, ${p.session}` : ''}. 반지 ${p.rings}개, 키스 ${p.kisses}번`} data-node={i}
+          data-name={p.ko} data-session={p.session} data-rings={p.rings} data-kisses={p.kisses} data-ring-names={p.ringNames} data-kiss-names={p.kissNames}>
+          <circle cx={pos[i].x} cy={pos[i].y} r="22" fill="transparent" />
+          <circle cx={pos[i].x} cy={pos[i].y} r={i === 0 ? 10 : 7} class="pt" />
+          <text x={pos[i].lx} y={pos[i].ly + 5} text-anchor={pos[i].cos > 0.25 ? 'start' : pos[i].cos < -0.25 ? 'end' : 'middle'}>{p.ko}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="side">
+      <ul class="legend">
+        <li><i class="both"></i>반지와 키스 26쌍</li>
+        <li><i class="ring"></i>반지만 45쌍</li>
+        <li><i class="kiss"></i>키스만 7쌍</li>
+      </ul>
+      <div class="detail" data-detail aria-live="polite">
+        <p class="big">71쌍</p>
+        <p>가능한 136쌍 가운데 반지가 확인된 수입니다. 리드인 ‘목소리’는 열여섯 명 모두와 키스했고, 기록된 키스 44번 중 21번에 등장합니다.</p>
+      </div>
+      <button type="button" data-reset hidden>전체 보기</button>
+    </div>
+  </div>
+  <p class="foot">반지는 게임 속 소지품으로, 키스는 사진과 행동 기록으로 센 값이라 빠진 것이 있을 수 있습니다.</p>
+  <details>
+    <summary>표로 보기</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">이름</th><th scope="col">원래 이름</th><th scope="col">반지</th><th scope="col">키스</th></tr></thead>
+      <tbody>{stat.map((p) => <tr><th scope="row">{p.ko}</th><td>{p.session || '보고서에 표기 없음'}</td><td>{p.rings}</td><td>{p.kisses}</td></tr>)}</tbody>
+    </table></div>
+  </details>
+</figure>
+
+<style>
+  .rings { margin: 0; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px 32px; align-items: center; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .edge { stroke-width: 1.2; opacity: 0.65; transition: opacity 180ms ease; }
+  .edge.ring { stroke: #b07d2b; }
+  .edge.both { stroke: #e0523f; stroke-width: 2.6; opacity: 0.9; }
+  .edge.kiss { stroke: #e0523f; stroke-width: 1.6; stroke-dasharray: 3 5; }
+  .pt { fill: var(--paper); stroke: var(--bg); stroke-width: 2; }
+  .node { cursor: pointer; outline: none; }
+  .node text { fill: var(--text); font-size: 16px; font-family: var(--serif); }
+  .node:hover text, .node[aria-pressed='true'] text { fill: #fff; font-weight: 700; }
+  .node:focus-visible .pt { stroke: var(--orange); stroke-width: 4; }
+  .rings.is-on .edge { opacity: 0.05; }
+  .rings.is-on .edge.on { opacity: 1; }
+  .rings.is-on .node:not(.near) text { opacity: 0.35; }
+  .rings.is-on .node:not(.near) .pt { opacity: 0.35; }
+  .legend { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; font-size: 0.92rem; color: var(--text); }
+  .legend i { display: inline-block; width: 28px; margin-right: 10px; vertical-align: middle; border-top: 2px solid #b07d2b; }
+  .legend i.both { border-top: 4px solid #e0523f; }
+  .legend i.kiss { border-top: 2px dashed #e0523f; }
+  .detail { min-height: 190px; }
+  .detail :global(p) { margin: 0 0 8px; color: var(--text); font-size: 0.96rem; line-height: 1.7; word-break: keep-all; }
+  .detail :global(p.big) { font-size: 1.9rem; font-weight: 700; color: #fff; line-height: 1.2; }
+  .side button { min-height: 44px; padding: 0 16px; background: transparent; color: #fff; border: 1px solid #4a3a4d; border-radius: 8px; font: inherit; font-size: 0.92rem; cursor: pointer; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } .node text { font-size: 19px; } .detail { min-height: 0; } }
+  @media print { .side button { display: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ring-graph]').forEach((root) => {
+    const nodes = [...root.querySelectorAll<SVGGElement>('[data-node]')];
+    const edges = [...root.querySelectorAll<SVGLineElement>('.edge')];
+    const detail = root.querySelector<HTMLElement>('[data-detail]')!;
+    const reset = root.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const initial = detail.innerHTML;
+    let on = -1;
+
+    const pick = (i: number) => {
+      on = i === on ? -1 : i;
+      root.classList.toggle('is-on', on >= 0);
+      reset.hidden = on < 0;
+      const near = new Set<string>([String(on)]);
+      edges.forEach((e) => {
+        const hit = e.dataset.a === String(on) || e.dataset.b === String(on);
+        e.classList.toggle('on', hit);
+        if (hit) { near.add(e.dataset.a!); near.add(e.dataset.b!); }
+      });
+      nodes.forEach((n, k) => {
+        n.setAttribute('aria-pressed', String(k === on));
+        n.classList.toggle('near', near.has(String(k)));
+      });
+      if (on < 0) { detail.innerHTML = initial; return; }
+      const d = nodes[on].dataset;
+      const line = (text: string, cls = '') => { const p = document.createElement('p'); p.textContent = text; p.className = cls; return p; };
+      detail.replaceChildren(
+        line(d.name!, 'big'),
+        line(`${d.session ? `${d.session}. ` : ''}반지 ${d.rings}개, 키스 ${d.kisses}번`),
+        line(`반지: ${d.ringNames}`),
+        line(`키스: ${d.kissNames}`),
+      );
+    };
+    nodes.forEach((n, i) => {
+      n.addEventListener('click', () => pick(i));
+      n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
+    });
+    reset.addEventListener('click', () => pick(on));
+  });
+</script>

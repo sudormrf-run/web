@@ -1,0 +1,72 @@
+---
+import type { ChartData } from './types';
+import { minutesFromStart, spokenTime } from './time';
+
+interface Props {
+  rows: ChartData['love'];
+}
+const { rows } = Astro.props;
+
+const W = 860, H = 330, L = 42, R = 12, T = 64, B = 34;
+const max = 50;
+const slot = (W - L - R) / rows.length;
+const y = (v: number) => T + (1 - v / max) * (H - T - B);
+const x = (t: string) => L + (minutesFromStart(t) / 30) * slot;
+const bars = rows.map((r, i) => ({ ...r, i, pct: r.posts ? (r.love / r.posts) * 100 : null }));
+const events = [
+  { t: '12-17 23:11', label: '첫 “사랑해”', row: 0 },
+  { t: '12-18 01:25', label: '축제 공지', row: 1 },
+  { t: '12-18 11:30', label: '축제', row: 0 },
+  { t: '12-18 16:15', label: '첫 청혼', row: 1 },
+  { t: '12-18 22:00', label: '결혼식', row: 0 },
+];
+const ticks = ['12-17 20:00', '12-18 00:00', '12-18 04:00', '12-18 08:00', '12-18 12:00', '12-18 16:00', '12-18 20:00', '12-19 00:00'];
+const tickLabel = (t: string) => ({ '12-17 20:00': '17일 밤 8시', '12-18 00:00': '자정', '12-18 04:00': '새벽 4시', '12-18 08:00': '오전 8시', '12-18 12:00': '정오', '12-18 16:00': '오후 4시', '12-18 20:00': '밤 8시', '12-19 00:00': '자정' }[t]);
+const path = (bx: number, by: number, w: number, h: number) => {
+  const r = Math.min(3, h, w / 2);
+  return `M${bx},${by + h}V${by + r}Q${bx},${by} ${bx + r},${by}H${bx + w - r}Q${bx + w},${by} ${bx + w},${by + r}V${by + h}Z`;
+};
+---
+
+<figure class="chart" data-chart>
+  <figcaption>
+    <strong>단톡방 글 가운데 “사랑해”가 들어간 비율</strong>
+    <span>30분마다. 영어 “love you”와 중국어 표현을 합친 값</span>
+    <span class="swipe">옆으로 밀면 다음 날 밤까지 이어집니다 →</span>
+  </figcaption>
+  <div class="scroll" tabindex="0" role="group" aria-label="가로로 넘겨 볼 수 있는 그래프">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="밤 11시까지 거의 0%였던 비율이 축제 공지 즈음 10%로 오르고, 축제 뒤에는 15%에서 45% 사이를 오르내립니다.">
+      {[0, 10, 20, 30, 40, 50].map((v) => (
+        <g><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} class="grid" /><text x={L - 8} y={y(v) + 4} class="axis" text-anchor="end">{v}{v === 50 ? '%' : ''}</text></g>
+      ))}
+      <rect x={x('12-18 02:30')} y={T} width={x('12-18 09:30') - x('12-18 02:30')} height={H - T - B} class="pause" />
+      <text x={(x('12-18 02:30') + x('12-18 09:30')) / 2} y={(T + H - B) / 2} class="axis" text-anchor="middle">멈춤 7시간 반</text>
+      {events.map((e) => (
+        <g>
+          <line x1={x(e.t)} x2={x(e.t)} y1={18 + e.row * 20} y2={H - B} class="mark" />
+          <text x={x(e.t) + 5} y={16 + e.row * 20} class="event">{e.label}</text>
+        </g>
+      ))}
+      {bars.map((b) => b.pct !== null && (
+        <g class="hit" tabindex="-1" data-tip={`${spokenTime(b.t)}부터 30분|“사랑해” ${b.love}건 / 전체 ${b.posts}건|${b.pct.toFixed(1)}%`}>
+          <rect x={L + b.i * slot} y={T} width={slot} height={H - T - B} fill="transparent" />
+          {b.pct > 0 && <path d={path(L + b.i * slot + 1, y(b.pct), slot - 2, H - B - y(b.pct))} class="bar" />}
+        </g>
+      ))}
+      {ticks.map((t) => <text x={x(t)} y={H - 12} class="axis" text-anchor={t === ticks[0] ? 'start' : 'middle'}>{tickLabel(t)}</text>)}
+    </svg>
+  </div>
+  <div class="tip" data-tip-box hidden></div>
+  <details>
+    <summary>표로 보기</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">30분 구간</th><th scope="col">전체 글</th><th scope="col">“사랑해”</th><th scope="col">비율</th></tr></thead>
+      <tbody>{bars.filter((b) => b.posts).map((b) => <tr><th scope="row">{spokenTime(b.t)}</th><td>{b.posts}</td><td>{b.love}</td><td>{b.pct!.toFixed(1)}%</td></tr>)}</tbody>
+    </table></div>
+  </details>
+</figure>
+
+<style>
+  .bar { fill: #da5f00; }
+  .hit:hover .bar, .hit.on .bar { fill: #ff8a3d; }
+</style>

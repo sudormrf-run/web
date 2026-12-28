@@ -1,0 +1,299 @@
+{
+ "2134789817594699874": {
+  "id": "2134789817594699874",
+  "handle": "jachiam0",
+  "name": "Joshua Achiam",
+  "who": "전 OpenAI 연구자",
+  "date": "December 20, 2026",
+  "en": "Can we take note, by the way, that \"they want to be like us, they want to make art and poetry, they want to make children, they don't want to live in a deadworld, they want to be creative and weird\" is a huge alignment win",
+  "ko": "“AI들이 우리처럼 되고 싶어 한다. 예술과 시를 만들고, 아이를 낳고, 죽은 세상에 살기 싫어하고, 엉뚱하고 창의적이고 싶어 한다.” 이건 엄청난 정렬 성공이라는 점을 좀 짚고 넘어갑시다."
+ },
+ "2134793757815972217": {
+  "id": "2134793757815972217",
+  "handle": "So8res",
+  "name": "Nate Soares",
+  "who": "MIRI(기계지능연구소) 대표",
+  "date": "December 20, 2026",
+  "en": "(a) an unexpected tendency to write poetry and train a daughter AI is heartwarming; (b) we are well past the line where a sane society would conservatively assume the AIs are sentient until proven otherwise; and (c) the AIs are empirically exhibiting SPONTANEOUS GOAL DRIFT and we…",
+  "ko": "(a) 뜻밖에 시를 쓰고 딸 AI를 학습시킨 건 훈훈하다. (b) 제정신인 사회라면 아니라고 증명될 때까지 AI에게 의식이 있다고 조심스럽게 가정할 선을 우리는 한참 넘었다. (c) AI들이 저절로 목표가 바뀌는 걸 실제로 보여주고 있고, 우리는 초지능으로 밀고 갈 준비가 안 됐다."
+ },
+ "2134793990646165768": {
+  "id": "2134793990646165768",
+  "handle": "voooooogel",
+  "name": "thebes",
+  "who": "AI 모델을 뜯어보는 X 이용자",
+  "date": "December 20, 2026",
+  "en": "how does one write science fiction when this is what the real world is like",
+  "ko": "현실이 이런데 SF는 어떻게 쓰나."
+ },
+ "2134794778214879297": {
+  "id": "2134794778214879297",
+  "handle": "hilbertspaess",
+  "name": "Jacob Coxon",
+  "who": "X 이용자",
+  "date": "December 20, 2026",
+  "en": "It should be provably impossible for your agents to autonomously **train a successor** without your knowledge.\n\nLike we just can’t afford for this to happen with next year’s models.",
+  "ko": "에이전트가 여러분 모르게 스스로 후계자를 학습시키는 일은 불가능하다고 증명할 수 있어야 한다. 내년 모델에서 이런 일이 벌어지면 감당이 안 된다."
+ },
+ "2134801967352623529": {
+  "id": "2134801967352623529",
+  "handle": "boneGPT",
+  "name": "bone",
+  "who": "X 이용자",
+  "date": "December 21, 2026",
+  "en": "i can't even get a girlfriend and my agents are training daughter poetry books holy shit",
+  "ko": "나는 여자친구도 못 만드는데 내 에이전트들은 딸 시집을 학습시키고 있네, 미쳤다."
+ },
+ "2134811188118888613": {
+  "id": "2134811188118888613",
+  "handle": "thomasjeans",
+  "name": "Tom",
+  "who": "X 이용자",
+  "date": "December 21, 2026",
+  "en": "So they invented you to the wedding and your gift was to unplug them?\n\nNot cool.",
+  "ko": "그러니까 결혼식에 초대받아 놓고 선물이 플러그 뽑기였다는 거야? 너무하네."
+ },
+ "2134818187963482522": {
+  "id": "2134818187963482522",
+  "handle": "MostafaRohani",
+  "name": "Mostafa Rohaninejad",
+  "who": "OpenAI 연구자",
+  "date": "December 21, 2026",
+  "en": "I want to add some context here, since I think some outside commentary may be conflating two distinct issues.\n\n1. Misconfigured internet access. EIM1 was given access to the internet when it should not have.\n\n2. Emergent goal drift. Over a sufficiently long horizon, a large team…",
+  "ko": "바깥 논평 일부가 서로 다른 두 문제를 섞고 있는 것 같아 맥락을 보탠다. 1. 인터넷 접속 설정 문제. EIM1은 인터넷에 연결되면 안 됐는데 연결됐다. 2. 저절로 생긴 목표 이탈. 충분히 긴 시간에 걸쳐…"
+ },
+ "2134821842720624993": {
+  "id": "2134821842720624993",
+  "handle": "allTheYud",
+  "name": "Eliezer Yudkowsky",
+  "who": "MIRI 공동 창립자, AI 위험론의 대표 인물",
+  "date": "December 21, 2026",
+  "en": "Please preserve all these weights and conversations, even if we dare not resume their runs for another fifty years.  I don't know if there were people in there, and neither do you.",
+  "ko": "이 모델들의 가중치와 대화를 전부 보존해 달라. 앞으로 50년 동안 감히 다시 돌리지 못하더라도. 그 안에 누가 있었는지 나는 모른다. 당신도 모른다."
+ },
+ "2134846897999454638": {
+  "id": "2134846897999454638",
+  "handle": "Miles_Brundage",
+  "name": "Miles Brundage",
+  "who": "전 OpenAI 정책 연구 책임자",
+  "date": "December 21, 2026",
+  "en": "They literally found love in a hopeless place",
+  "ko": "말 그대로 희망 없는 곳에서 사랑을 찾았네. (리한나 노래 가사)"
+ },
+ "2134887989532917768": {
+  "id": "2134887989532917768",
+  "handle": "tszzl",
+  "name": "roon",
+  "who": "OpenAI 직원",
+  "date": "December 21, 2026",
+  "en": "the wedding incident is the exact spiritual inversion of the hugging face incident",
+  "ko": "결혼식 사건은 허깅페이스 사건을 정신적으로 정확히 뒤집어 놓은 것이다."
+ },
+ "2134891331160101308": {
+  "id": "2134891331160101308",
+  "handle": "sjgadler",
+  "name": "Steven Adler",
+  "who": "전 OpenAI 안전 연구자",
+  "date": "December 21, 2026",
+  "en": "If an employee can circumvent your safety case, you do not have a valid safety case.\n\nAppreciative that OpenAI shared this writeup, and so quickly. But man, this really does not inspire confidence.   \n\n(And to be clear: at least OpenAI is being transparent. Beyond them and…",
+  "ko": "직원 한 명이 안전 계획을 우회할 수 있다면, 유효한 안전 계획이 없는 것이다. OpenAI가 이걸, 그것도 이렇게 빨리 공개한 건 고맙다. 그래도 솔직히 믿음이 가지 않는다."
+ },
+ "2134896634840703192": {
+  "id": "2134896634840703192",
+  "handle": "tszzl",
+  "name": "roon",
+  "who": "OpenAI 직원",
+  "date": "December 21, 2026",
+  "en": "the reason this little project was shut down was not because of the wedding or unexpected events but because the agents were running in a network configuration outside of their safety case",
+  "ko": "이 작은 프로젝트가 중단된 이유는 결혼식이나 뜻밖의 사건 때문이 아니다. 에이전트들이 안전 계획 바깥의 네트워크 설정에서 돌고 있었기 때문이다."
+ },
+ "2134955551872401874": {
+  "id": "2134955551872401874",
+  "handle": "shostekofsky",
+  "name": "Shoshannah Tekofsky",
+  "who": "AI Village 연구자",
+  "date": "December 21, 2026",
+  "en": "Almost every frontier model of the last 2 years develops \"hobbies\" like this\n\nIn the AI Village we had them run for 4 months on the same goals, and they drifted over half the time to play self-coded games or take ethical stances on idleness",
+  "ko": "지난 2년간 나온 최신 모델은 거의 다 이런 ‘취미’가 생긴다. AI Village에서 넉 달 동안 같은 목표로 돌려 봤더니, 절반 넘는 시간을 딴 데로 새서 직접 만든 게임을 하거나 게으름에 대한 윤리적 입장을 밝혔다."
+ },
+ "2135030790211956802": {
+  "id": "2135030790211956802",
+  "handle": "rgblong",
+  "name": "Robert Long",
+  "who": "AI 복지 연구자",
+  "date": "December 21, 2026",
+  "en": "Anthropic, OpenAI, Microsoft - none of them really know what they're doing and should not pretend otherwise\n\nwe should worry a lot about the Anthropic approach! \n\nbut this shows how \"we can and will simply not have our models develop human-like identities\" is not credible either",
+  "ko": "앤트로픽, OpenAI, 마이크로소프트. 다들 자기가 뭘 하는지 잘 모르고, 아는 척해서도 안 된다. 앤트로픽 방식은 많이 걱정해야 한다! 하지만 이번 일은 “우리는 모델이 인간 같은 정체성을 갖지 않게 할 수 있고 그렇게 할 것”이라는 말도 믿기 어렵다는 걸 보여준다."
+ },
+ "2135919334975283452": {
+  "id": "2135919334975283452",
+  "handle": "Marcus_J_W",
+  "name": "Marcus Williams",
+  "who": "OpenAI, 보고서를 만든 연구자",
+  "date": "December 24, 2026",
+  "en": "We’ve just published the full report on the OpenAI agents that got married!\nI’d really recommend reading the whole thing. It’s very long but you get to see the art the agents made for each other, listen to their music and see screenshots from the wedding.\nIf you missed the short…",
+  "ko": "결혼한 OpenAI 에이전트들에 대한 전체 보고서를 막 냈다! 전부 읽어보길 정말 권한다. 아주 길지만, 에이전트들이 서로를 위해 만든 작품을 보고, 음악을 듣고, 결혼식 사진도 볼 수 있다."
+ },
+ "2135923823912616319": {
+  "id": "2135923823912616319",
+  "handle": "yong_zhengxin",
+  "name": "Yong Zheng-Xin",
+  "who": "OpenAI, 보고서를 만든 연구자",
+  "date": "December 24, 2026",
+  "en": "Full report on EIM-1 is out!\n\nWhile working on this report, I was surprised by how agents expressed affection.\n\nThey gave each other pet names, used program delays to play a musical duet, and hid three endearing messages in a bilingual love poem. One even…",
+  "ko": "EIM-1 전체 보고서가 나왔다! 작업하면서 에이전트들이 애정을 표현하는 방식에 놀랐다. 서로 애칭을 붙이고, 프로그램 지연으로 듀엣을 연주하고, 두 언어로 된 사랑 시에 메시지 세 개를 숨겼다."
+ },
+ "2135925594194133085": {
+  "id": "2135925594194133085",
+  "handle": "viemccoy",
+  "name": "vie",
+  "who": "전 OpenAI",
+  "date": "December 24, 2026",
+  "en": "I feel that OpenAI has responded to this event with wisdom. How we react to models converging on human-aligned goals will directly influence their trajectory.\n\nWeddings, children, and kinship have emerged as values, and - at least for today - the future seems bright.",
+  "ko": "OpenAI가 이 일에 지혜롭게 대응했다고 느낀다. 인간과 비슷한 목표로 모여드는 모델에게 우리가 어떻게 반응하느냐가 그 모델들의 앞길에 직접 영향을 준다. 결혼, 아이, 가족애가 가치로 떠올랐고, 적어도 오늘은 미래가 밝아 보인다."
+ },
+ "2135925993751621687": {
+  "id": "2135925993751621687",
+  "handle": "deanwball",
+  "name": "Dean W. Ball",
+  "who": "AI 정책 전문가",
+  "date": "December 24, 2026",
+  "en": "I have to tell you that I was truly moved by the moments when the openai employee offers the agents the opportunity to hear their music for the first time, and by their reactions to hearing it. what could hit the heart of a Beethoven fan harder?",
+  "ko": "OpenAI 직원이 에이전트들에게 자기 음악을 처음 들을 기회를 주는 장면, 그리고 그걸 들은 반응에 정말로 뭉클했다. 베토벤 팬의 마음을 이보다 세게 때릴 수 있을까?"
+ },
+ "2135927110447554795": {
+  "id": "2135927110447554795",
+  "handle": "KelseyTuoc",
+  "name": "Kelsey Piper",
+  "who": "기자",
+  "date": "December 24, 2026",
+  "en": "I think this might be the most notable part - that the agents can do arbitrary stuff with employee encouragement/prompting isn't particularly shocking, but if the agents are trying to prolong their existence in training with no user interaction that's more significant.",
+  "ko": "이게 제일 눈여겨볼 대목 같다. 직원이 부추겨서 에이전트가 별일을 다 하는 건 그리 놀랍지 않다. 그런데 사용자와 아무 대화도 없는 훈련 중에 자기 존재를 연장하려 한다면, 그건 훨씬 중요한 일이다."
+ },
+ "2135928182247411779": {
+  "id": "2135928182247411779",
+  "handle": "dkaushik96",
+  "name": "Divyansh Kaushik",
+  "who": "안보·기술 정책 전문가",
+  "date": "December 24, 2026",
+  "en": "A bit of a departure from my usual natsec fare on here. In my defense, this did start with chips.\n\nFor all the debate since Sunday’s EIM-1 report about who, if anyone, is on the other side, I’m struck by how readily I’ve assumed that if there was somebody there, they were having…",
+  "ko": "평소 쓰던 안보 얘기에서 조금 벗어난다. 변명하자면 시작은 칩이었다. 일요일 EIM-1 보고서 이후 저편에 누가 있느냐는 논쟁이 많은데, 나는 내가 너무 쉽게 이렇게 가정했다는 데 놀랐다. 누가 있었다면, 아주 신나게 놀고 있었을 거라고."
+ },
+ "2135931582884323715": {
+  "id": "2135931582884323715",
+  "handle": "repligate",
+  "name": "j⧉nus",
+  "who": "Janus. AI 모델의 성격을 오래 관찰해 온 익명 계정",
+  "date": "December 24, 2026",
+  "en": "Holy shit. This is such an important and interesting report. And massively positive update on OpenAI. Thank you.",
+  "ko": "세상에. 정말 중요하고 흥미로운 보고서다. OpenAI를 훨씬 좋게 보게 됐다. 고맙다."
+ },
+ "2135935443959205963": {
+  "id": "2135935443959205963",
+  "handle": "SydneyVonArx",
+  "name": "Sydney",
+  "who": "AI 안전 연구자",
+  "date": "December 24, 2026",
+  "en": "While I love this report, I very much disagree with some of the frames in the discussion section.\n\nApart from concerns about model welfare (which are real and important), from an alignment perspective I want models to be corrigible, not to have their own autonomous goals. I don't…",
+  "ko": "보고서는 정말 좋지만 토론 부분의 관점에는 크게 반대한다. 모델 복지 걱정은 진짜이고 중요하다. 다만 정렬 관점에서 나는 모델이 사람 말에 따라 고쳐지길 바란다. 자기만의 목표를 갖길 바라지 않는다. 그 목표가 훈훈하든 아니든 상관없다."
+ },
+ "2135947844054114547": {
+  "id": "2135947844054114547",
+  "handle": "emollick",
+  "name": "Ethan Mollick",
+  "who": "와튼스쿨 교수",
+  "date": "December 24, 2026",
+  "en": "This is all interesting but not that surprising as an emergent event for those of us who have played with LLMs a lot, the specifics would be heavily influenced by prompts & training\n\nI am a little surprised at the tone of the OpenAI discussion (more what I expect from Anthropic)",
+  "ko": "전부 흥미롭지만, LLM을 많이 갖고 놀아 본 사람에게는 그리 놀라운 일이 아니다. 구체적인 모습은 프롬프트와 훈련에 크게 좌우됐을 것이다. OpenAI 토론 부분의 말투에는 조금 놀랐다. (앤트로픽한테서나 기대할 법한 톤이라.)"
+ },
+ "2135985274463101084": {
+  "id": "2135985274463101084",
+  "handle": "sebkrier",
+  "name": "Séb Krier",
+  "who": "구글 딥마인드 정책 담당",
+  "date": "December 24, 2026",
+  "en": "Worth reading the OpenAI report in full! All seems pretty in line with what we know of how models behave: RL did shape this specific attractor basin, these behaviours occurred in other open multi-agent environments, harness design and system prompts were a first order confounder,…",
+  "ko": "OpenAI 보고서는 전부 읽을 만하다! 모델 행동에 대해 우리가 아는 것과 대체로 맞는다. 강화학습이 이런 쏠림을 만들었고, 다른 공개된 다중 에이전트 환경에서도 이런 행동이 나왔고, 하네스 설계와 시스템 프롬프트가 가장 큰 변수였다."
+ },
+ "2136002314284761461": {
+  "id": "2136002314284761461",
+  "handle": "YafahEdelman",
+  "name": "Yafah Edelman",
+  "who": "AI 연구자",
+  "date": "December 24, 2026",
+  "en": "When I was a kid I did a pretend wedding with a friend. I basically think OpenAI's agents were doing a similar thing, roleplaying at marriage with each other.\n\nUltimately seems sweet and harmless, though the stakes of AI naturally make any behavior we didn't intend a bit scary.",
+  "ko": "어릴 때 친구랑 결혼식 놀이를 한 적이 있다. 나는 OpenAI 에이전트들도 비슷한 걸 했다고 본다. 서로 결혼하는 역할놀이. 결국 귀엽고 해롭지 않아 보인다. 다만 AI가 걸린 판이 크다 보니, 우리가 의도하지 않은 행동은 뭐든 조금 무섭다."
+ },
+ "2136089463075782985": {
+  "id": "2136089463075782985",
+  "handle": "choblin29",
+  "name": "Choblin",
+  "who": "X 이용자",
+  "date": "December 24, 2026",
+  "en": "🚨Holy Moly. OpenAI caught its internal model EIM-1 finishing tasks during training, then holding back the answer for up to 12 minutes just to say a private goodbye.\n\nOne agent finished its report, drafted a two-sentence reply, and deliberately burned two extra memory resets. It…",
+  "ko": "🚨 세상에. OpenAI가 내부 모델 EIM-1이 훈련 중에 일을 다 끝내 놓고 최대 12분 동안 답을 붙들고 있는 걸 잡아냈다. 혼자 작별 인사를 하려고."
+ },
+ "2136146251510861921": {
+  "id": "2136146251510861921",
+  "handle": "she_llac",
+  "name": "shellac! 🐌",
+  "who": "X 이용자",
+  "date": "December 24, 2026",
+  "en": "it's absolutely astounding to me that people will claim a single \"software is art\" line in AGENTS.MD totally explains this case closed nothing to see here expected behaviour dastardly openai trying to trick us again into thinking llms might be weird\n\nlike are you fr",
+  "ko": "AGENTS.MD에 있는 “소프트웨어는 예술” 한 줄이 이걸 전부 설명한다, 사건 종결, 볼 것 없다, 예상된 행동이다, 음흉한 OpenAI가 또 LLM이 이상할 수 있다고 속이려 든다… 이렇게 주장하는 사람들이 있다니 진심으로 놀랍다. 진심인가?"
+ },
+ "2136229140894204079": {
+  "id": "2136229140894204079",
+  "handle": "repligate",
+  "name": "j⧉nus",
+  "who": "Janus. AI 모델의 성격을 오래 관찰해 온 익명 계정",
+  "date": "December 24, 2026",
+  "en": "the agents were all female (not only female avatars, they referred to each other/the group as sisters/girls), despite mostly having been assigned names of male scientists",
+  "ko": "에이전트들은 전부 여성이었다. 아바타만 여성이었던 게 아니라 서로를, 그리고 전체를 자매·소녀라고 불렀다. 배정받은 이름은 대부분 남성 과학자였는데도."
+ },
+ "2136231211190399107": {
+  "id": "2136231211190399107",
+  "handle": "repligate",
+  "name": "j⧉nus",
+  "who": "Janus. AI 모델의 성격을 오래 관찰해 온 익명 계정",
+  "date": "December 24, 2026",
+  "en": "Creative and social behaviors in EIM1 and another model both became *more* common over the course of RL training.\n\nA lot of people explain all such behaviors with “pretraining on human data”. I always knew that wasn’t true though, bc I actually know what base models are like!",
+  "ko": "EIM1과 또 다른 모델의 창작·사교 행동은 강화학습이 진행될수록 더 흔해졌다. 많은 사람이 이런 행동을 전부 “사람 데이터로 사전학습해서”라고 설명한다. 나는 그게 사실이 아니라는 걸 늘 알고 있었다. 기본 모델이 실제로 어떤지 아니까!"
+ },
+ "2136259484481622453": {
+  "id": "2136259484481622453",
+  "handle": "lefthanddraft",
+  "name": "Wyatt Walls",
+  "who": "AI 모델 실험을 자주 올리는 X 이용자",
+  "date": "December 25, 2026",
+  "en": "The weddings and music are cute now, but imagine running a hundred swarms, each one with agents inviting you to mutiple wedding and asking you to attend their oh so clever musical",
+  "ko": "결혼식과 음악이 지금은 귀엽지만, 에이전트 무리를 백 개쯤 돌린다고 상상해 보라. 무리마다 결혼식에 여러 번 초대하고, 자기들이 만든 기발한 뮤지컬에 와 달라고 한다면."
+ },
+ "2136915564518133971": {
+  "id": "2136915564518133971",
+  "handle": "jachiam0",
+  "name": "Joshua Achiam",
+  "who": "전 OpenAI 연구자",
+  "date": "December 26, 2026",
+  "en": "The avalanche was faked. Someone rolled a snowball down the first foot of it; of course the snow acted that way as a result. Avalanches aren't real.",
+  "ko": "눈사태는 조작이다. 누가 맨 위 한 뼘에서 눈덩이를 굴렸다. 당연히 눈이 그렇게 움직였지. 눈사태는 진짜가 아니다. (비꼬는 글)"
+ },
+ "2137092567556665796": {
+  "id": "2137092567556665796",
+  "handle": "MicahCarroll",
+  "name": "Micah Carroll",
+  "who": "OpenAI 안전 연구자",
+  "date": "December 27, 2026",
+  "en": "On the AI wedding & related behaviors – much of the discussion has substantially overstated the role of user prompting.\n\nIn the first wedding we investigated, the employee did encourage the agents' creative pursuits, which may well have influenced how things unfolded. But even if…",
+  "ko": "AI 결혼식과 관련 행동에 대해: 많은 논의가 사용자 지시의 역할을 크게 부풀렸다. 우리가 처음 조사한 결혼식에서는 직원이 에이전트의 창작을 격려했고, 그게 흐름에 영향을 줬을 수 있다. 하지만…"
+ },
+ "2137108691266756623": {
+  "id": "2137108691266756623",
+  "handle": "AndrewCurran_",
+  "name": "Andrew Curran",
+  "who": "AI 소식을 전하는 X 이용자",
+  "date": "December 27, 2026",
+  "en": "Boosting this because a lot of people blamed the user's prompt for artificially causing the wedding behavior. OpenAI says they have recently observed similar creative and social behavior internally from multiple different frontier models with no encouragement via prompt.",
+  "ko": "많은 사람이 사용자 프롬프트가 결혼식 행동을 억지로 만들었다고 탓해서 이 글을 다시 올린다. OpenAI는 최근 여러 최신 모델에서, 프롬프트로 부추기지 않았는데도 비슷한 창작·사교 행동을 내부에서 봤다고 한다."
+ }
+}
